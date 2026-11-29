@@ -690,7 +690,7 @@ Targeted historical follow-up remains queued; neither evidence work nor a new
 publication begins with this synthesis. The next cycle should receive its own
 scope and decision criteria before activation.
 
-## Third Research Cycle — Active
+## Third Research Cycle — Complete
 
 **Activated:** 2026-09-16 on the owner's instruction, in the dedicated “3rd
 Cycle” task. The [activation and decision plan](research/decisions/third-cycle-plan.md)
@@ -726,12 +726,34 @@ merged on 2026-11-10. Access and executable integrity pass; identifiability
 fails at all horizons; G3 and causal comparisons are not reached. All claims
 remain C1, with CM-04's observational mapping narrowed for this design.
 
-The [item 5 synthesis](research/decisions/third-cycle-synthesis.md) is complete
-for review and proposes closing the cycle through this registered stop. The
-cycle remains active until owner acceptance. The next proposed item is writing
-a prospective observability-pilot registration to test whether a fixed new
-intake can yield independently dated receiving acts across the eligible receiver
-set. Any capture software would be a conditional, separate code item; executing
-the pilot would be research/evidence work. No fourth cycle or collection is
-activated by this proposal. The print/Reformation follow-up, wider revision
-queue and publication remain deferred.
+The [item 5 synthesis](research/decisions/third-cycle-synthesis.md) was accepted
+through [PR #21](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/21),
+merged on 2026-11-10, closing the third cycle through the registered G2 stop.
+All five deliverables are accepted. Coding stability and causal comparisons
+remain unreached; cycle closure supplies no new evidence or confidence increase.
+
+## Fourth Research Cycle — Proposed
+
+The [fourth-cycle plan](research/decisions/fourth-cycle-plan.md) proposes ten full,
+source-checked blog drafts. The first two come from the existing publication
+sequence. The other eight develop topics from the Mutualism conversations.
+Each essay is a separate writing and source-research item.
+
+1. **“Marx against the Philosophy of Misery”** — paired close reading.
+2. **“the base has a topology”** — communication as a material constraint.
+3. **“Uber, financialization, and premature deindustrialization.”**
+4. **“Temporal sovereignty.”**
+5. **“What would a revolution look like now?”**
+6. **“The real limits of public spending.”**
+7. **“What would actually trigger a fiscal adjustment in Brazil?”**
+8. **“Industrial policy that can learn from failure.”**
+9. **“Can Europe replace the infrastructure it uses up?”**
+10. **“What the economic simulator actually tests.”**
+
+Research design is the other Cycle 4 deliverable. The essays feed project
+briefs that identify questions, rivals, candidate sources, and first tests.
+The cycle closes with ten accepted drafts and a prioritized research handoff.
+The prospective observability pilot enters as a brief. Its formal
+preregistration, any necessary capture code, intake, and feasibility report
+move to a later cycle, alongside model reproduction and new empirical
+comparisons. Live publication remains a separate owner decision.

@@ -1,0 +1,130 @@
+# Fourth Research Cycle: Essays and Research Design
+
+- **Proposed:** 2026-11-10. **Scope revised:** 2026-11-29 at the owner's request.
+- **Status:** Proposed, awaiting owner review.
+- **Entry decision:** The [third-cycle synthesis](third-cycle-synthesis.md) was
+  accepted through [PR #21](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/21)
+  and merged at `793ad8596ed6c184508b63708bf64768be43fa67`.
+- **Deliverables:** Ten complete blog-essay drafts and a set of research briefs
+  that turn the essays' open questions into projects a later cycle can evaluate.
+  The ten essays include the two previously planned Roadmap pieces and all eight
+  topics drawn from the Mutualism conversations.
+
+## Essay Sequence
+
+Begin with the paired Marx/Proudhon essay. Follow it with the communication essay
+and a separate platform-labor case. Pair temporal sovereignty with the essay on
+revolution. Introduce the economic framework before its Brazilian and European
+applications, then end with the simulator essay. This is an editorial order.
+Each essay has its own branch and pull request, and independent drafts can
+advance while another essay's sources are being checked. Titles are working
+titles.
+
+| Order | Essay | Argument and source work | Research brief |
+| --- | --- | --- | --- |
+| 1 | **“Marx against the *Philosophy of Misery*”** | Pair Marx's 1847 critique with Proudhon's 1846 text. Choose a manageable set of economic and dialectical objections, check the passages on both sides in identified editions or translations, and explain what the strongest objection requires Cybernetic Mutualism to revise. Treat later Proudhon as a separate stage of his argument. | R1 |
+| 2 | **“the base has a topology”** | Explain how the structure of a communication network constrains what people can do. Distinguish physical substrate, feasible connections, ownership and routing authority, and actual use. Give a worked example with defined nodes and edges, and a rival sequence in which production or political authority shapes the network. Use the print/Reformation traces and ASF records only within the limits established in their reports. | R2 |
+| 3 | **“Uber, financialization, and premature deindustrialization”** | Start from the question of platform profitability and separate the firm's accounts, workers' net earnings, and the economy's sectoral capacity. Test the chronology before discussing whether gig work absorbs displaced labor or reinforces structural change. This is a full essay alongside “the base has a topology.” | R3 |
+| 4 | **“Temporal sovereignty”** | Trace the Milton Santos passage sampled in Black Pantera's “Continental” to its source. Develop the project's concept of collective power to choose and realize alternative futures, and distinguish regulation, adaptation, and transformation. Attribute Santos's argument separately from the project's reconstruction. Connect it to the Roadmap's “direction without destiny.” | R4 |
+| 5 | **“What would a revolution look like now?”** | Separate the seizure or acquisition of political power, changes to property and production, and the durability of new institutions. Compare a small set of trajectories and examine the hypothesis that institutional change can accumulate and be punctuated by ruptures. Explain what cases would challenge the argument. | R4 |
+| 6 | **“The real limits of public spending”** | Introduce the dynamic productive constraint and fiscal-productive sustainability. Explain the near-term demand effect and the lag before investment expands supply, then examine the debt-as-money objection and the roles of distribution, exchange rates, and imports. Distinguish accounting identities from empirical claims. | R5 |
+| 7 | **“What would actually trigger a fiscal adjustment in Brazil?”** | Explain the proposed *Constituição Macroeconômica Simétrica* through one bounded decision about expanding, restraining, or redirecting spending. Include financing costs, inflation, debt dynamics, and the distribution of costs. Use mandatory spending, debt rollover, the Selic, inflation targets, and the Lara Resende proposal where they bear directly on the chosen decision. Identify exploratory backtests and hypothetical budgets as such. | R5 |
+| 8 | **“Industrial policy that can learn from failure”** | Use a concrete Brazilian bottleneck, such as fertilizers, to examine how public investment and incentives for private investment could be evaluated and revised. Compare one relevant policy mechanism with China or Vietnam. Treat the interpretation of Brazil's *Nova Matriz Econômica*, implementation lags, and effects on trading partners as questions to examine. | R6 |
+| 9 | **“Can Europe replace the infrastructure it uses up?”** | Develop the material-reproduction question through a bounded Eurozone case. Explain what monetary and fiscal institutions can affect, specify how replacement and depreciation would be measured, and identify rival explanations for underinvestment or a maintenance backlog. | R7 |
+| 10 | **“What the economic simulator actually tests”** | Write a standalone essay about what a stock-flow consistent model can establish, using the reported prototype and the distinction between installed capacity and its use. Trace any example to available documentation or inspectable code. Attribute unverified runs to the project notes, explain the gap between accounting closure and an estimated empirical effect, and identify what reproduction must check. | R5 |
+
+### Editorial Acceptance
+
+Each item delivers a full local draft in `posts/` with stable draft front matter,
+a short source record, and a rendered preview verified with the publisher's dry
+run. Check central attributions and quotations against source editions, and
+verify empirical examples against primary or authoritative records. Mark the
+status of hypotheses, illustrations, and model results in the prose. Narrow the
+argument when a decisive source is unavailable. Keep the strongest relevant rival
+or difficulty in the essay. Apply the repository's [blog style guide](../../docs/STYLE.md)
+and [post format](../../posts/README.md). Owner review accepts each draft for
+editorial purposes. Live publication is a separate decision governed by the
+[publishing runbook](../../docs/PUBLISHING.md).
+
+Use the Mutualism conversations as an idea record. The two documents labeled
+v2.1 enter the source record as separate working drafts, one on fiscal dynamics
+and the simulator, the other adding temporal sovereignty. Identify each by title,
+date, and scope when consulting it. Carry the texts into the research briefs only
+where their contents can be checked. Treat claims about prototype behavior as
+reported results pending reproduction.
+
+## Research Groundwork
+
+Alongside each essay, capture the questions the writing raises. Before cycle
+close, consolidate them into short, reviewable project briefs in the repository.
+The seven briefs below give the initial groupings. Several essays can share a
+brief when they raise the same research question. Add or split a brief if source
+work reveals a distinct question, and record the reason in the handoff.
+
+| Brief | Essays | Question and first test to design |
+| --- | --- | --- |
+| **R1. Marx/Proudhon textual inquiry** | 1 | Identify which disagreements turn on passages, translations, or historical assumptions. Specify a passage and edition comparison that could revise the chosen interpretation, with later texts marked separately. |
+| **R2. Communication topology and receiver observability** | 2 | Preserve the third-cycle handoff as a prospective pilot brief. Ask whether independently dated sender and receiving acts can be documented across a fixed intended receiver set. List candidate public channels, source-access risks, and the future decisions on intake, follow-up, and feasibility. Keep the topology and causal-ordering questions for a subsequent design informed by the pilot. |
+| **R3. Platforms, labor, and structural change** | 3 | Lay out a chronology and a comparison that can distinguish labor absorption from reinforcement of deindustrialization. Specify separate firm-account, worker-income, and sectoral measures, with an initial inventory of public sources and their coverage. |
+| **R4. Temporal sovereignty and institutional transformation** | 4, 5 | Define what would count as a collective ability to revise goals and realize alternatives. Outline a comparison that distinguishes acquisition of power, changes in how it is reproduced, and institutional durability, with cases selected by an explicit rule. |
+| **R5. Fiscal-productive sustainability and model verification** | 6, 7, 10 | Separate the simulator's accounting checks from tests of the capacity, inflation, exchange-rate, and fiscal mechanisms. Identify files and inputs needed for a later reproduction, candidate Brazilian data and policy comparisons, and a baseline that could outperform the proposed feedback rule. |
+| **R6. Adaptive industrial policy** | 8 | Choose a candidate sector or bottleneck, specify a dated intervention and observable capacity outcome, and outline a comparison of public provision and private-investment incentives that can distinguish delivery problems from a flawed policy mechanism. |
+| **R7. Eurozone material reproduction** | 9 | Specify one asset class and an initial comparison across jurisdictions or periods. Separate gross investment, depreciation, maintenance, and observed service capacity. Identify the evidence needed to distinguish fiscal and monetary constraints from domestic policy or implementation limits. |
+
+Each brief links to the passages or claims that motivate it. It states a bounded
+question, the unit and scope, the strongest rival or interpretive difficulty,
+candidate data or texts and access gaps, and the smallest next step that would
+distinguish the accounts. It also states an estimated effort ceiling,
+dependencies, the proposed stopping decision, and what a positive, negative, or
+inconclusive result would warrant. Estimates and candidate methods remain
+proposals. Where a question depends on an unavailable source or an unverified
+model artifact, record the dependency and the smallest way to check it. Review
+the briefs together as a handoff and rank the projects for a later cycle by
+discriminating value, feasibility, and effort.
+
+## Later-Cycle Queue
+
+Carry forward the previously proposed observability-pilot sequence. A later
+cycle can turn R2 into a preregistration and codebook, decide whether existing
+tools suffice, add and freeze capture or validation code if needed, and then run
+the fixed intake and follow-up. Report the reached feasibility decision,
+including insufficient intake and missingness. Its registration should define
+sender-based intake independently of receiver outcomes, keep the full intended
+receiver set, distinguish nonresponse from undocumented conduct, and specify
+dates, a budget, denominators, shared-family rules, and stops before collection.
+The accepted ASF result is the motivation for a new design. See the
+[third-cycle handoff](third-cycle-synthesis.md#ordered-handoff-and-next-discriminator).
+
+Schedule formal preregistrations, new collection, historical backtests,
+simulator reproduction and development, and full empirical comparisons as
+later-cycle items with their own scope. The Cycle 4 writing items include the
+source checks needed to support their arguments. Their closing handoff records
+the new projects and their next tests. The deferred print/Reformation evidence
+pass and wider model and manifesto queues also remain available for later
+selection.
+
+## Completion Criteria
+
+1. The owner accepts all ten complete essay drafts, with their source records
+   and preview checks. The ten topics receive ten essays.
+2. The owner accepts the research briefs and a prioritized handoff. Every essay
+   links to the project questions it motivates, and each proposed project has
+   a concrete first step and a decision that step can inform.
+3. The Roadmap records the essay outcomes and classifies later work by writing
+   and design, research and evidence, or conditional code. The closeout records
+   what the essays changed in the public argument and what the proposed tests
+   could establish. Cycle 3's access pass, G2 stop, and unreached G3 remain the
+   accepted empirical record, with all four ASF claims at C1.
+
+## Conclusions and Next Steps
+
+The proposed cycle turns ten writing topics into reviewable essays and gives
+later research cycles a prioritized set of projects with bounded first steps.
+It carries the ASF observability question forward as a design brief and connects
+the newer Mutualism arguments to specific textual, comparative, and model
+questions. Empirical confidence stays tied to the evidence in the claim registry.
+
+The next action is review of this plan. Once the owner activates the cycle, the
+first item is writing and source research for the Marx/Proudhon essay. Each
+essay contributes its open questions to the handoff as it is reviewed. Follow
+the repository's [cycle and item workflow](../../docs/WORKFLOW.md).
