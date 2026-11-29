@@ -13,6 +13,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -108,21 +109,34 @@ def render_html(markdown_body: str) -> str:
 def build_payload(
     document: Document,
     status_override: str | None = None,
+    *,
+    publish_at: datetime | None = None,
 ) -> dict[str, Any]:
     """Build a WordPress.com REST API post payload."""
     status = status_override or document.metadata.get("status", "draft")
     if status not in ALLOWED_STATUSES:
         raise ValueError(f"unsupported WordPress status: {status}")
+    if publish_at is not None and (
+        status != "publish"
+        or publish_at.utcoffset() is None
+        or publish_at <= datetime.now(UTC) + timedelta(minutes=1)
+    ):
+        raise ValueError(
+            "--publish-at requires publish status and a timezone-aware date "
+            "more than one minute in the future"
+        )
 
     payload: dict[str, Any] = {
         "title": document.metadata["title"],
         "slug": document.metadata["slug"],
         "status": status,
         "content": render_html(document.markdown_body),
-        # WordPress.com uses this field to hand a newly published post to
-        # Jetpack Social. Drafts and non-public posts must never be shared.
+        # Request Jetpack Social when the post first goes live.
         "publicize": status == "publish",
     }
+    if publish_at is not None:
+        payload["date"] = publish_at.isoformat()
+        payload["status"] = "future"
 
     for source, target in (
         ("excerpt", "excerpt"),
@@ -175,6 +189,8 @@ def upsert_post(
     site_id: str,
     token: str,
     payload: dict[str, Any],
+    *,
+    keep_schedule: bool = False,
 ) -> tuple[str, dict[str, Any]]:
     """Create or update a post, using its slug as the stable identity."""
     posts_url = f"{API_ROOT}/{urllib.parse.quote(site_id, safe='')}/posts"
@@ -189,11 +205,21 @@ def upsert_post(
     request_payload = payload.copy()
     if existing:
         post_id = existing["ID"]
+        if payload["status"] == "future" and existing.get("status") == "publish":
+            raise ValueError("cannot schedule a post that is already public")
+        if (
+            keep_schedule
+            and payload["status"] == "publish"
+            and existing.get("status") == "future"
+        ):
+            request_payload["status"] = "future"
+            request_payload["date"] = existing["date"]
         # Jetpack Social should run exactly once: on the first transition from
         # a non-public status to publish. Ordinary edits must not create a
         # second Facebook post.
         request_payload["publicize"] = (
-            payload["status"] == "publish" and existing.get("status") != "publish"
+            payload["status"] in {"publish", "future"}
+            and existing.get("status") != "publish"
         )
         result = api_request("POST", f"{posts_url}/{post_id}", token, request_payload)
         return "updated", result
@@ -214,6 +240,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="override the status declared in front matter",
     )
     parser.add_argument(
+        "--publish-at",
+        type=datetime.fromisoformat,
+        help="schedule publication at a future ISO 8601 time with a UTC offset",
+    )
+    parser.add_argument(
+        "--keep-schedule",
+        action="store_true",
+        help="preserve an existing release time when publishing an approved revision",
+    )
+    parser.add_argument(
         "--site-id",
         default=os.environ.get("WORDPRESS_SITE_ID", DEFAULT_SITE_ID),
         help="WordPress.com numeric site ID",
@@ -232,7 +268,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         document = load_document(args.path)
-        payload = build_payload(document, args.status)
+        payload = build_payload(document, args.status, publish_at=args.publish_at)
 
         if args.dry_run:
             print(
@@ -255,7 +291,14 @@ def main(argv: list[str] | None = None) -> int:
                 "WORDPRESS_ACCESS_TOKEN is required unless --dry-run is used"
             )
 
-        action, result = upsert_post(args.site_id, token, payload)
+        action, result = upsert_post(
+            args.site_id, token, payload, keep_schedule=args.keep_schedule
+        )
+        if args.publish_at is not None and (
+            result.get("status") != "future"
+            or datetime.fromisoformat(str(result.get("date", ""))) != args.publish_at
+        ):
+            raise RuntimeError("WordPress did not confirm the requested schedule")
         print(
             json.dumps(
                 {
@@ -263,6 +306,7 @@ def main(argv: list[str] | None = None) -> int:
                     "id": result.get("ID"),
                     "status": result.get("status"),
                     "slug": result.get("slug"),
+                    "date": result.get("date"),
                     "link": result.get("URL"),
                 },
                 indent=2,

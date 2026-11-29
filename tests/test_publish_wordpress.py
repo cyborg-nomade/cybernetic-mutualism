@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import tempfile
 import unittest
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import call, patch
 
@@ -80,6 +81,37 @@ text
         )
 
         self.assertFalse(build_payload(load_document(path))["publicize"])
+
+    def test_schedule_preserves_time_and_requests_sharing_at_publication(self) -> None:
+        """A future public post carries its requested time and future status."""
+        path = self.write_document(
+            '+++\ntitle = "a title"\nslug = "a-title"\n+++\ntext\n'
+        )
+        when = datetime.now(UTC) + timedelta(days=1)
+
+        payload = build_payload(load_document(path), "publish", publish_at=when)
+
+        self.assertEqual(payload["status"], "future")
+        self.assertEqual(payload["date"], when.isoformat())
+        self.assertTrue(payload["publicize"])
+
+    def test_schedule_requires_public_status_offset_and_future_time(self) -> None:
+        """An invalid schedule should fail before reaching WordPress."""
+        path = self.write_document(
+            '+++\ntitle = "a title"\nslug = "a-title"\n+++\ntext\n'
+        )
+        document = load_document(path)
+        now = datetime.now(UTC)
+        for status, when in (
+            ("draft", now + timedelta(days=1)),
+            ("publish", (now + timedelta(days=1)).replace(tzinfo=None)),
+            ("publish", now - timedelta(days=1)),
+        ):
+            with (
+                self.subTest(status=status, when=when),
+                self.assertRaisesRegex(ValueError, "--publish-at"),
+            ):
+                build_payload(document, status, publish_at=when)
 
     def test_invalid_slug_is_rejected(self) -> None:
         """A slug outside the repository convention should fail validation."""
@@ -171,6 +203,30 @@ text
         self.assertEqual(result, updated)
         update_payload = request.call_args_list[1].args[3]
         self.assertFalse(update_payload["publicize"])
+
+    @patch("scripts.publish_wordpress.api_request")
+    def test_schedule_leaves_already_public_post_in_place(self, request) -> None:
+        """A retry after publication must not move the post into the future."""
+        request.return_value = {"ID": 42, "status": "publish"}
+
+        with self.assertRaisesRegex(ValueError, "already public"):
+            upsert_post("123", "token", {"slug": "a-title", "status": "future"})
+
+        request.assert_called_once()
+
+    @patch("scripts.publish_wordpress.api_request")
+    def test_approved_revision_can_preserve_a_schedule(self, request) -> None:
+        """An approved revision should keep an existing planned publication time."""
+        existing = {"ID": 42, "status": "future", "date": "2030-01-01T12:00:00+00:00"}
+        payload = {"slug": "a-title", "status": "publish", "content": "<p>revision</p>"}
+        request.side_effect = [existing, existing]
+
+        upsert_post("123", "token", payload, keep_schedule=True)
+
+        update = request.call_args_list[1].args[3]
+        self.assertEqual(update["status"], "future")
+        self.assertEqual(update["date"], existing["date"])
+        self.assertEqual(update["content"], "<p>revision</p>")
 
     @patch("scripts.publish_wordpress.api_request")
     def test_publishing_existing_draft_requests_social_sharing(self, request) -> None:
