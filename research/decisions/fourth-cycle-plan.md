@@ -1,7 +1,10 @@
 # Fourth Research Cycle: Essays and Research Design
 
 - **Proposed:** 2026-11-10. **Scope revised:** 2026-11-29 at the owner's request.
-- **Status:** Proposed, awaiting owner review.
+- **Status:** Active. The owner approved [PR #22](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/22)
+  and authorized item 1 on 2026-11-29. The plan was merged at
+  `e9331719075b4e60f7a07073f9004b2c61e15a79`. The [item 1 draft](../../posts/marx-against-the-philosophy-of-misery.md)
+  and [source record](marx-proudhon-source-record.md) are submitted for review.
 - **Entry decision:** The [third-cycle synthesis](third-cycle-synthesis.md) was
   accepted through [PR #21](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/21)
   and merged at `793ad8596ed6c184508b63708bf64768be43fa67`.
@@ -124,7 +127,6 @@ It carries the ASF observability question forward as a design brief and connects
 the newer Mutualism arguments to specific textual, comparative, and model
 questions. Empirical confidence stays tied to the evidence in the claim registry.
 
-The next action is review of this plan. Once the owner activates the cycle, the
-first item is writing and source research for the Marx/Proudhon essay. Each
-essay contributes its open questions to the handoff as it is reviewed. Follow
+Review the Marx/Proudhon draft and its source record as item 1. Each essay
+contributes its open questions to the handoff as it is reviewed. Follow
 the repository's [cycle and item workflow](../../docs/WORKFLOW.md).
