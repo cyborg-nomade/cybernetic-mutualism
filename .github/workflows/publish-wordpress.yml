@@ -1,6 +1,10 @@
 name: Publish to WordPress
 
 on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+    paths: ["posts/*.md"]
   workflow_dispatch:
     inputs:
       path:
@@ -23,39 +27,86 @@ on:
         required: true
         default: true
         type: boolean
+      publish_at:
+        description: Optional future publish time in ISO 8601 with a UTC offset
+        type: string
+      reviewed_blob:
+        description: Optional Git blob ID of the approved Markdown file
+        type: string
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   publish:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged &&
+       github.event.pull_request.merged_by.login == github.repository_owner)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         with:
           version: "0.11.28"
           python-version: "3.13"
           enable-cache: true
       - run: uv sync --locked --no-dev
-      - name: Validate and render
-        if: ${{ inputs.dry_run }}
+      - name: Verify approved merge contents
+        if: github.event_name == 'pull_request'
         env:
-          POST_PATH: ${{ inputs.path }}
-          POST_STATUS: ${{ inputs.status }}
-        run: >-
-          uv run --locked --no-dev python scripts/publish_wordpress.py
-          "$POST_PATH"
-          --status "$POST_STATUS"
-          --dry-run
-      - name: Create or update WordPress post
-        if: ${{ !inputs.dry_run }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" \
+            --jq '.[] | select(.status != "removed" and (.filename | test("^posts/[a-z0-9-]+[.]md$"))) | [.sha, .filename] | @tsv' \
+            > "$RUNNER_TEMP/reviewed-posts"
+          while IFS=$'\t' read -r blob post; do
+            if [[ ! -f "$post" || -L "$post" ||
+                  "$(git hash-object --no-filters -- "$post")" != "$blob" ||
+                  "$(git rev-parse "origin/main:$post")" != "$blob" ]]; then
+              printf 'Reviewed, merged, and current content must agree for %s\n' "$post" >&2
+              exit 1
+            fi
+            uv run --locked --no-dev python scripts/publish_wordpress.py \
+              "$post" --status publish --dry-run > /dev/null
+          done < "$RUNNER_TEMP/reviewed-posts"
+      - name: Publish essays from the approved merge
+        if: github.event_name == 'pull_request'
         env:
-          POST_PATH: ${{ inputs.path }}
-          POST_STATUS: ${{ inputs.status }}
           WORDPRESS_ACCESS_TOKEN: ${{ secrets.WORDPRESS_ACCESS_TOKEN }}
           WORDPRESS_SITE_ID: "109675820"
-        run: >-
-          uv run --locked --no-dev python scripts/publish_wordpress.py
-          "$POST_PATH"
-          --status "$POST_STATUS"
+        run: |
+          while IFS=$'\t' read -r blob post; do
+            printf 'Publishing %s from approved blob %s\n' "$post" "$blob"
+            uv run --locked --no-dev python scripts/publish_wordpress.py \
+              "$post" --status publish --keep-schedule
+          done < "$RUNNER_TEMP/reviewed-posts"
+      - name: Run manual publication or preview
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          POST_PATH: ${{ inputs.path }}
+          POST_STATUS: ${{ inputs.status }}
+          PUBLISH_AT: ${{ inputs.publish_at }}
+          REVIEWED_BLOB: ${{ inputs.reviewed_blob }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          WORDPRESS_ACCESS_TOKEN: ${{ !inputs.dry_run && secrets.WORDPRESS_ACCESS_TOKEN || '' }}
+          WORDPRESS_SITE_ID: "109675820"
+        run: |
+          if [[ -n "$REVIEWED_BLOB" && "$(git hash-object --no-filters -- "$POST_PATH")" != "$REVIEWED_BLOB" ]]; then
+            echo 'Selected file differs from the approved revision.' >&2
+            exit 1
+          fi
+          args=("$POST_PATH" --status "$POST_STATUS")
+          if [[ -n "$PUBLISH_AT" ]]; then
+            args+=(--publish-at "$PUBLISH_AT")
+          fi
+          if [[ "$DRY_RUN" == true ]]; then
+            args+=(--dry-run)
+          fi
+          uv run --locked --no-dev python scripts/publish_wordpress.py "${args[@]}"

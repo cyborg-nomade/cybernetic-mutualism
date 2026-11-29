@@ -6,9 +6,9 @@ Markdown in this repository is the source of truth. A local command or a manual
 GitHub Actions run converts one document to HTML and creates or updates a post on
 [Antinomia Imediata](https://antinomiaimediata.wordpress.com/).
 
-Publication is never triggered merely by pushing a commit. Both local and CI
-workflows default to a WordPress draft, and the GitHub workflow defaults to a
-dry run.
+An essay PR approved and merged by the repository owner publishes its
+reviewed essay files. Local publication and manual GitHub runs default to a
+WordPress draft, and the manual workflow defaults to a dry run.
 
 ## architecture
 
@@ -103,7 +103,27 @@ uv run --locked python scripts/publish_wordpress.py MANIFESTO.md --status publis
 The `WORDPRESS_SITE_ID` environment variable can override the configured site
 ID if this tool is later reused for another site.
 
-## GitHub Actions procedure
+## publish an approved essay
+
+Review the rendered draft and its sources in the essay PR. Owner approval
+authorizes publication of the reviewed revision. Merge that revision into
+`main` and confirm the **Publish to WordPress** run and the resulting post URL.
+The merge-triggered workflow selects eligible Markdown essay files changed by
+that PR under `posts/`. It verifies that each matches the PR's file content
+and the current file on `main` before publishing. If a newer revision
+superseded the approved file, verify and publish the newer approved revision.
+
+Use the manual procedure to recover a failed run, publish an approved file
+that was merged before automatic publication, or arrange a requested release
+date. For an approved essay, supply the reviewed file's Git blob ID in
+**reviewed_blob** to verify the exact content in the selected ref. Retrieve
+the ID with `git rev-parse APPROVED_HEAD:posts/essay-slug.md` using the PR's
+approved head SHA and path. For a requested schedule, run the manual workflow
+on the approved source before merging. Automatic publication preserves an
+existing WordPress schedule while updating the post to the approved content.
+Use the WordPress confirmation and URL to verify the outcome.
+
+## manual GitHub Actions procedure
 
 1. Open **Actions → Publish to WordPress → Run workflow**.
 2. Enter the repository-relative Markdown path.
@@ -112,7 +132,12 @@ ID if this tool is later reused for another site.
 5. Inspect the action log.
 6. Run again with **Dry run** disabled to create the draft.
 7. Review the draft in WordPress.
-8. When ready, run with status `publish` and **Dry run** disabled.
+8. When the owner approves the essay, run with status `publish`, the reviewed
+   file's blob ID, and **Dry run** disabled. To schedule, add **publish_at** in
+   ISO 8601 with a UTC offset, for example `2026-12-03T12:00:00+01:00`. The
+   workflow verifies WordPress returned the requested time and scheduled
+   status. Record the scheduled time and confirm the public URL once it goes
+   live.
 
 Using a stable slug makes subsequent runs update the same post.
 Facebook auto-sharing is requested only when a new post is published or an

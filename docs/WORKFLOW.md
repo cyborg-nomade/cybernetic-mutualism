@@ -31,7 +31,9 @@ essays, evidence passes, and decision records into one oversized review.
 7. Commit coherent milestones as the work develops.
 8. Open a pull request against `main` that summarizes the
    deliverables, unresolved questions, and verification performed.
-9. The project owner reviews and merges the pull request.
+9. The project owner reviews and merges the pull request. For an essay PR,
+   owner approval authorizes publication of the reviewed essay. Verify its
+   WordPress outcome using the [publishing runbook](PUBLISHING.md).
 10. Return to the cycle chat, update `main`, and select the next unblocked item.
 11. Close the chat only when the cycle's decision record applies its declared
     completion criteria or explicitly records why the cycle stopped.
