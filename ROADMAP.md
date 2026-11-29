@@ -732,14 +732,17 @@ merged on 2026-11-10, closing the third cycle through the registered G2 stop.
 All five deliverables are accepted. Coding stability and causal comparisons
 remain unreached; cycle closure supplies no new evidence or confidence increase.
 
-## Fourth Research Cycle — Proposed
+## Fourth Research Cycle — Active
 
-The [fourth-cycle plan](research/decisions/fourth-cycle-plan.md) proposes ten full,
+The owner approved the [fourth-cycle plan](research/decisions/fourth-cycle-plan.md)
+through [PR #22](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/22)
+and authorized item 1 on 2026-11-29. The cycle calls for ten full,
 source-checked blog drafts. The first two come from the existing publication
 sequence. The other eight develop topics from the Mutualism conversations.
 Each essay is a separate writing and source-research item.
 
-1. **“Marx against the Philosophy of Misery”** — paired close reading.
+1. **[“Marx against the Philosophy of Misery”](posts/marx-against-the-philosophy-of-misery.md)**
+   — paired close reading, submitted for owner review.
 2. **“the base has a topology”** — communication as a material constraint.
 3. **“Uber, financialization, and premature deindustrialization.”**
 4. **“Temporal sovereignty.”**
