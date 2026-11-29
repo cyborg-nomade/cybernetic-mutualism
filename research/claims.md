@@ -939,10 +939,10 @@ its observational mapping for this public-record design. Other claims and
 historical obligations remain unchanged.
 
 The owner subsequently requested a [fourth-cycle draft](decisions/fourth-cycle-plan.md)
-combining the prospective observability pilot with two full Roadmap essays.
-The proposed first item is writing/source research on Marx and Proudhon;
-pilot design and any necessary code remain separate items. The proposal changes
-no claim confidence and starts no new collection, coding, publication or cycle.
+with ten essays and research briefs. The proposed first item is writing and
+source research on Marx and Proudhon. The observability brief carries the
+third-cycle question forward for later preregistration and execution.
+The proposal preserves the claim dispositions recorded above.
 
 ## revision queue after the first-cycle synthesis
 

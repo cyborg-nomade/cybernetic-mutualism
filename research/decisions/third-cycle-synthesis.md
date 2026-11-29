@@ -245,10 +245,9 @@ remain unreached. The programme gains reproducible descriptive infrastructure,
 narrows CM-04's empirical mapping for this design and retains all claims at C1,
 with the prior formal-model and historical limitations unchanged.
 
-After acceptance, the owner requested a fourth-cycle draft that retains the
-observability pilot and also advances the Roadmap's blog writing. The
-[fourth-cycle proposal](fourth-cycle-plan.md) combines a bounded pilot with two
-full essay drafts. The next action is owner review of that scope; no new cycle,
-evidence intake or publication has been activated by this closeout. Its first
-proposed execution item is writing and source research for the Marx/Proudhon
-essay, with a separately registered observability design to follow.
+After acceptance, the owner requested a fourth-cycle draft and then expanded
+its scope to ten essays with research groundwork. The
+[fourth-cycle proposal](fourth-cycle-plan.md) takes up observability as a project
+brief and carries the pilot's formal registration and execution to a later
+cycle. The next action is owner review of that scope. Its first proposed item
+is writing and source research for the Marx/Proudhon essay.

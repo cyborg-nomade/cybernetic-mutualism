@@ -734,27 +734,26 @@ remain unreached; cycle closure supplies no new evidence or confidence increase.
 
 ## Fourth Research Cycle — Proposed
 
-At the owner's request, the [fourth-cycle draft](research/decisions/fourth-cycle-plan.md)
-pairs the prospective observability pilot with concrete progress in the
-publication architecture. This is a proposal for review, not an activated cycle.
-The required writing outputs are full, source-checked drafts of **“Marx against
-the Philosophy of Misery”** and **“the base has a topology.”** Start with the
-Marx/Proudhon essay; the second essay does not depend on a successful pilot.
+The [fourth-cycle plan](research/decisions/fourth-cycle-plan.md) proposes ten full,
+source-checked blog drafts. The first two come from the existing publication
+sequence. The other eight develop topics from the Mutualism conversations.
+Each essay is a separate writing and source-research item.
 
-The proposed items are:
+1. **“Marx against the Philosophy of Misery”** — paired close reading.
+2. **“the base has a topology”** — communication as a material constraint.
+3. **“Uber, financialization, and premature deindustrialization.”**
+4. **“Temporal sovereignty.”**
+5. **“What would a revolution look like now?”**
+6. **“The real limits of public spending.”**
+7. **“What would actually trigger a fiscal adjustment in Brazil?”**
+8. **“Industrial policy that can learn from failure.”**
+9. **“Can Europe replace the infrastructure it uses up?”**
+10. **“What the economic simulator actually tests.”**
 
-1. **Writing/source research:** the paired Marx/Proudhon essay.
-2. **Writing/research design:** preregister a finite observability pilot.
-3. **Code, conditional:** prepare capture/validation tools only if existing
-   tools do not satisfy the accepted design; otherwise record the no-code path.
-4. **Research/evidence:** execute the pilot and report its reached feasibility
-   result, including low observability, insufficient intake or a registered stop.
-5. **Writing/source research:** “the base has a topology,” independently
-   reviewable while the pilot's timing permits it.
-6. **Writing:** synthesize both strands and select the next discriminator.
-
-Cycle completion requires both accepted essay drafts and the pilot's registered
-reporting path, followed by an accepted synthesis. Live publication is a
-separate owner decision. The plan fixes no intake start date or schedule and
-starts no new source collection. The deferred historical comparison and wider
-revision queue remain outside the proposed cycle's scope.
+Research design is the other Cycle 4 deliverable. The essays feed project
+briefs that identify questions, rivals, candidate sources, and first tests.
+The cycle closes with ten accepted drafts and a prioritized research handoff.
+The prospective observability pilot enters as a brief. Its formal
+preregistration, any necessary capture code, intake, and feasibility report
+move to a later cycle, alongside model reproduction and new empirical
+comparisons. Live publication remains a separate owner decision.

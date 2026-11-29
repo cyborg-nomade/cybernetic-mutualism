@@ -1,271 +1,130 @@
-# Fourth Research Cycle: Observability and Public Argument
+# Fourth Research Cycle: Essays and Research Design
 
-- **Drafted:** 2026-11-10, at the owner's request after accepting PR #21.
-- **Status:** Proposed cycle; not activated. This PR drafts the scope and closes
-  out the accepted third cycle. Individual deliverables have not started.
-- **Entry decision:** The accepted [third-cycle synthesis](third-cycle-synthesis.md),
-  merged through [PR #21](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/21)
-  at `793ad8596ed6c184508b63708bf64768be43fa67`.
-- **Scope:** A bounded prospective observability pilot and two complete
-  blog-essay drafts from the [Roadmap publication sequence](../../ROADMAP.md#publication-architecture).
-- **Proposed close condition:** Accepted pilot design and reached feasibility
-  result, both accepted essay drafts, and a synthesis applying the criteria
-  below. Pilot success, a confidence increase and live publication are not
-  required to close the cycle.
+- **Proposed:** 2026-11-10. **Scope revised:** 2026-11-29 at the owner's request.
+- **Status:** Proposed, awaiting owner review.
+- **Entry decision:** The [third-cycle synthesis](third-cycle-synthesis.md) was
+  accepted through [PR #21](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/21)
+  and merged at `793ad8596ed6c184508b63708bf64768be43fa67`.
+- **Deliverables:** Ten complete blog-essay drafts and a set of research briefs
+  that turn the essays' open questions into projects a later cycle can evaluate.
+  The ten essays include the two previously planned Roadmap pieces and all eight
+  topics drawn from the Mutualism conversations.
 
-## Purpose and Programme Decision
+## Essay Sequence
 
-Move the public argument forward while testing whether the empirical programme
-can obtain the observations its next causal comparison would require. The third
-cycle passed source access and executable integrity but stopped at G2: jointly
-classifiable receiver/timing records covered 0/34 A → C and 1/41 C → A families
-at every registered horizon. G3 and causal comparisons were unreached. All
-claims remain C1; CM-04's observational mapping is narrowed for that design.
-Those accepted results remain unchanged.
+Begin with the paired Marx/Proudhon essay. Follow it with the communication essay
+and a separate platform-labor case. Pair temporal sovereignty with the essay on
+revolution. Introduce the economic framework before its Brazilian and European
+applications, then end with the simulator essay. This is an editorial order.
+Each essay has its own branch and pull request, and independent drafts can
+advance while another essay's sources are being checked. Titles are working
+titles.
 
-The proposed cycle has two independently consequential outputs. The pilot asks
-whether a new, fixed intake can yield dated receiving acts across its eligible
-receiver set. The essays develop the project's argument through primary-text
-criticism and a precise account of communication's material constraints. Blog
-writing is a required strand with its own acceptance criteria, not a summary
-post to be attempted only after an empirical success.
+| Order | Essay | Argument and source work | Research brief |
+| --- | --- | --- | --- |
+| 1 | **“Marx against the *Philosophy of Misery*”** | Pair Marx's 1847 critique with Proudhon's 1846 text. Choose a manageable set of economic and dialectical objections, check the passages on both sides in identified editions or translations, and explain what the strongest objection requires Cybernetic Mutualism to revise. Treat later Proudhon as a separate stage of his argument. | R1 |
+| 2 | **“the base has a topology”** | Explain how the structure of a communication network constrains what people can do. Distinguish physical substrate, feasible connections, ownership and routing authority, and actual use. Give a worked example with defined nodes and edges, and a rival sequence in which production or political authority shapes the network. Use the print/Reformation traces and ASF records only within the limits established in their reports. | R2 |
+| 3 | **“Uber, financialization, and premature deindustrialization”** | Start from the question of platform profitability and separate the firm's accounts, workers' net earnings, and the economy's sectoral capacity. Test the chronology before discussing whether gig work absorbs displaced labor or reinforces structural change. This is a full essay alongside “the base has a topology.” | R3 |
+| 4 | **“Temporal sovereignty”** | Trace the Milton Santos passage sampled in Black Pantera's “Continental” to its source. Develop the project's concept of collective power to choose and realize alternative futures, and distinguish regulation, adaptation, and transformation. Attribute Santos's argument separately from the project's reconstruction. Connect it to the Roadmap's “direction without destiny.” | R4 |
+| 5 | **“What would a revolution look like now?”** | Separate the seizure or acquisition of political power, changes to property and production, and the durability of new institutions. Compare a small set of trajectories and examine the hypothesis that institutional change can accumulate and be punctuated by ruptures. Explain what cases would challenge the argument. | R4 |
+| 6 | **“The real limits of public spending”** | Introduce the dynamic productive constraint and fiscal-productive sustainability. Explain the near-term demand effect and the lag before investment expands supply, then examine the debt-as-money objection and the roles of distribution, exchange rates, and imports. Distinguish accounting identities from empirical claims. | R5 |
+| 7 | **“What would actually trigger a fiscal adjustment in Brazil?”** | Explain the proposed *Constituição Macroeconômica Simétrica* through one bounded decision about expanding, restraining, or redirecting spending. Include financing costs, inflation, debt dynamics, and the distribution of costs. Use mandatory spending, debt rollover, the Selic, inflation targets, and the Lara Resende proposal where they bear directly on the chosen decision. Identify exploratory backtests and hypothetical budgets as such. | R5 |
+| 8 | **“Industrial policy that can learn from failure”** | Use a concrete Brazilian bottleneck, such as fertilizers, to examine how public investment and incentives for private investment could be evaluated and revised. Compare one relevant policy mechanism with China or Vietnam. Treat the interpretation of Brazil's *Nova Matriz Econômica*, implementation lags, and effects on trading partners as questions to examine. | R6 |
+| 9 | **“Can Europe replace the infrastructure it uses up?”** | Develop the material-reproduction question through a bounded Eurozone case. Explain what monetary and fiscal institutions can affect, specify how replacement and depreciation would be measured, and identify rival explanations for underinvestment or a maintenance backlog. | R7 |
+| 10 | **“What the economic simulator actually tests”** | Write a standalone essay about what a stock-flow consistent model can establish, using the reported prototype and the distinction between installed capacity and its use. Trace any example to available documentation or inspectable code. Attribute unverified runs to the project notes, explain the gap between accounting closure and an estimated empirical effect, and identify what reproduction must check. | R5 |
 
-Select the next two unwritten entries in the Roadmap's provisional sequence:
-“Marx against the *Philosophy of Misery*” and “the base has a topology.” The
-repository already contains the first two essays in that sequence. Choosing
-these two advances the existing publication architecture without treating the
-unfinished print/Reformation comparison as a completed historical case.
-Their final arguments and titles remain revisable after source work.
+### Editorial Acceptance
 
-## Ordered Items and Dependencies
+Each item delivers a full local draft in `posts/` with stable draft front matter,
+a short source record, and a rendered preview verified with the publisher's dry
+run. Check central attributions and quotations against source editions, and
+verify empirical examples against primary or authoritative records. Mark the
+status of hypotheses, illustrations, and model results in the prose. Narrow the
+argument when a decisive source is unavailable. Keep the strongest relevant rival
+or difficulty in the essay. Apply the repository's [blog style guide](../../docs/STYLE.md)
+and [post format](../../posts/README.md). Owner review accepts each draft for
+editorial purposes. Live publication is a separate decision governed by the
+[publishing runbook](../../docs/PUBLISHING.md).
 
-Each item receives its own branch and review PR. The numbers name deliverables;
-the dependency column controls which work can proceed while a pilot window is
-open. A proposed cycle has no active collection clock or scheduled task.
+Use the Mutualism conversations as an idea record. The two documents labeled
+v2.1 enter the source record as separate working drafts, one on fiscal dynamics
+and the simulator, the other adding temporal sovereignty. Identify each by title,
+date, and scope when consulting it. Carry the texts into the research briefs only
+where their contents can be checked. Treat claims about prototype behavior as
+reported results pending reproduction.
 
-| Item | Deliverable | Task type | Dependency | Completion criterion |
-| --- | --- | --- | --- | --- |
-| 1 | Full draft: “Marx against the *Philosophy of Misery*,” with a primary-text source record | Writing and source research; no new software expected | Cycle activation | A complete, source-checked essay in `posts/`, with rendered preview and owner acceptance as a publishable draft; an outline alone does not complete the item. |
-| 2 | Prospective observability-pilot preregistration and codebook | Writing/research design | Cycle activation; default after item 1 | Frozen scope, finite intake/follow-up, effort ceiling, observation rules and explicit feasibility/stop decisions accepted before new pilot evidence. |
-| 3 | Capture/validation preparation, only if needed | Code, conditional | Item 2 accepted | Demonstrate that existing tools suffice and record a no-code disposition, or accept a separate new implementation with synthetic checks before capture. Preserve the third-cycle executable. |
-| 4 | Fixed pilot intake, follow-up and feasibility report | Research/evidence using the agreed tools | Items 2 and 3 accepted | Complete the registered bounded work or report its prespecified stopping path, including insufficient intake, missingness and integrity failures. Publish exact provenance and the reached feasibility decision. |
-| 5 | Full draft: “the base has a topology,” with source and claim audit | Writing and source research; no new simulation required | Cycle activation; reuse item 1's distinctions where useful; independent of item 4's outcome | A complete, source-checked essay in `posts/`, rendered and accepted as a publishable draft, with qualified causal claims and the difficult case retained. |
-| 6 | Fourth-cycle synthesis, claim dispositions and next decision | Writing | Items 1, 2, 3, 4 and 5 resolved | Owner accepts a synthesis applying every completion criterion, reporting both strands and selecting the next discriminator. |
+## Research Groundwork
 
-Start with item 1 so that the cycle produces substantial blog writing before a
-long observation window. Then settle pilot design and tool readiness. Item 5
-may be completed before pilot intake or during waiting periods that permit its
-source work; it must not wait for the pilot to pass. Review the two essays in
-separate PRs rather than bundling them into the pilot report or final synthesis.
-A failed pilot does not cancel either essay.
+Alongside each essay, capture the questions the writing raises. Before cycle
+close, consolidate them into short, reviewable project briefs in the repository.
+The seven briefs below give the initial groupings. Several essays can share a
+brief when they raise the same research question. Add or split a brief if source
+work reveals a distinct question, and record the reason in the handoff.
 
-During any registered evidence-abstention or blinded-coding interval, protect
-that boundary explicitly. Complete potentially overlapping source work before
-the interval, or use sources outside its prohibited scope. Do not reopen pilot
-sources, codes or results to write an essay and still claim abstention. A later
-coding context must receive only what its accepted protocol permits. If these
-conditions cannot be maintained, change the work sequence before the interval
-begins; do not simulate blindness or silently waive the rule.
+| Brief | Essays | Question and first test to design |
+| --- | --- | --- |
+| **R1. Marx/Proudhon textual inquiry** | 1 | Identify which disagreements turn on passages, translations, or historical assumptions. Specify a passage and edition comparison that could revise the chosen interpretation, with later texts marked separately. |
+| **R2. Communication topology and receiver observability** | 2 | Preserve the third-cycle handoff as a prospective pilot brief. Ask whether independently dated sender and receiving acts can be documented across a fixed intended receiver set. List candidate public channels, source-access risks, and the future decisions on intake, follow-up, and feasibility. Keep the topology and causal-ordering questions for a subsequent design informed by the pilot. |
+| **R3. Platforms, labor, and structural change** | 3 | Lay out a chronology and a comparison that can distinguish labor absorption from reinforcement of deindustrialization. Specify separate firm-account, worker-income, and sectoral measures, with an initial inventory of public sources and their coverage. |
+| **R4. Temporal sovereignty and institutional transformation** | 4, 5 | Define what would count as a collective ability to revise goals and realize alternatives. Outline a comparison that distinguishes acquisition of power, changes in how it is reproduced, and institutional durability, with cases selected by an explicit rule. |
+| **R5. Fiscal-productive sustainability and model verification** | 6, 7, 10 | Separate the simulator's accounting checks from tests of the capacity, inflation, exchange-rate, and fiscal mechanisms. Identify files and inputs needed for a later reproduction, candidate Brazilian data and policy comparisons, and a baseline that could outperform the proposed feedback rule. |
+| **R6. Adaptive industrial policy** | 8 | Choose a candidate sector or bottleneck, specify a dated intervention and observable capacity outcome, and outline a comparison of public provision and private-investment incentives that can distinguish delivery problems from a flawed policy mechanism. |
+| **R7. Eurozone material reproduction** | 9 | Specify one asset class and an initial comparison across jurisdictions or periods. Separate gross investment, depreciation, maintenance, and observed service capacity. Identify the evidence needed to distinguish fiscal and monetary constraints from domestic policy or implementation limits. |
 
-## Editorial Deliverables
+Each brief links to the passages or claims that motivate it. It states a bounded
+question, the unit and scope, the strongest rival or interpretive difficulty,
+candidate data or texts and access gaps, and the smallest next step that would
+distinguish the accounts. It also states an estimated effort ceiling,
+dependencies, the proposed stopping decision, and what a positive, negative, or
+inconclusive result would warrant. Estimates and candidate methods remain
+proposals. Where a question depends on an unavailable source or an unverified
+model artifact, record the dependency and the smallest way to check it. Review
+the briefs together as a handoff and rank the projects for a later cycle by
+discriminating value, feasibility, and effort.
 
-### Item 1: Marx against the Philosophy of Misery
+## Later-Cycle Queue
 
-**Roadmap connection:** Publication entry 3; thesis modules 1, 2 and 8; principally
-the conceptual foundations of CM-01 and CM-02 and the later communication-turn
-argument. This is a paired close reading, not a new empirical coupling test.
+Carry forward the previously proposed observability-pilot sequence. A later
+cycle can turn R2 into a preregistration and codebook, decide whether existing
+tools suffice, add and freeze capture or validation code if needed, and then run
+the fixed intake and follow-up. Report the reached feasibility decision,
+including insufficient intake and missingness. Its registration should define
+sender-based intake independently of receiver outcomes, keep the full intended
+receiver set, distinguish nonresponse from undocumented conduct, and specify
+dates, a budget, denominators, shared-family rules, and stops before collection.
+The accepted ASF result is the motivation for a new design. See the
+[third-cycle handoff](third-cycle-synthesis.md#ordered-handoff-and-next-discriminator).
 
-The essay should reconstruct a bounded set of Marx's economic and dialectical
-objections to Proudhon's 1846 text and examine the relevant Proudhon passages.
-It must distinguish an objection supported by the text, a disagreement about
-the explanatory method and the project's own subsequent reconstruction.
-Identify the edition/translation and exact passage for each central attribution;
-check quoted or paraphrased Proudhon against Proudhon rather than relying only
-on Marx's presentation. Later Proudhonian work may clarify a development but
-cannot silently replace the 1846 object of criticism.
+Schedule formal preregistrations, new collection, historical backtests,
+simulator reproduction and development, and full empirical comparisons as
+later-cycle items with their own scope. The Cycle 4 writing items include the
+source checks needed to support their arguments. Their closing handoff records
+the new projects and their next tests. The deferred print/Reformation evidence
+pass and wider model and manifesto queues also remain available for later
+selection.
 
-Choose and defend a focused thesis after the source record is complete. Assess
-the strongest objection on its own terms, state which parts survive the
-comparison and what they require the project to change or qualify. Avoid a compulsory verdict that Marx either
-wins everything or merely misunderstands everything. The source record should
-make clear which works or sections were read, which were consulted selectively
-and which remain unchecked. Relevant bibliography can be created within the
-item; the repository's planned bibliography is not assumed to exist already.
+## Completion Criteria
 
-The accepted deliverable is a full essay and its bounded research support,
-not an outline, list of quotes or promise of later close reading. Explain what
-is inherited and what is reconstructed in terms a reader can follow without
-having read the internal claim registry.
-
-### Item 5: The Base Has a Topology
-
-**Roadmap connection:** Publication entry 4 and thesis module 3; principally
-CM-07, CM-08 and the layer distinctions bearing on CM-10. The essay should make
-a defensible argument about material constraints while keeping causal priority
-conditional and comparative.
-
-Distinguish physical substrate, technical capacities, possible connections,
-protocol/ownership/routing authority and observed use. Declare what a node and
-edge mean in the worked illustration. A small explanatory graph or causal
-diagram should clarify a mechanism; it need not become a new simulation or an
-unmeasured historical network presented as data.
-
-Give a difficult case or rival sequence in which ownership, productive
-organization or political authority shapes communication arrangements. The
-accepted print/Reformation first pass can support only its existing bounded
-process observations; its unfinished sample and topology remain unfinished.
-The ASF G2 stop may illustrate the difference between a documented channel and
-an observed effect, but supplies no measured transmission graph or evidence
-for topological priority. These limits must remain visible if either accepted
-case is used. Any new historical or technical example needs its own checked
-sources and bounded interpretation during the essay item.
-
-The post must state the observation that would favor a rival ordering or
-weaken the argument. Do not treat nominally new media, public posting, formal
-jurisdiction or the absence of a dated receiving act as sufficient causal
-proof. No universal communication-first hierarchy or automatic confidence
-increase is a prerequisite for a publishable essay.
-
-### Review, style and publication boundary
-
-Both essays follow [the blog style guide](../../docs/STYLE.md): the project's
-ironic, politically explicit voice, ordinary lowercase sentence openings,
-American spelling, connected prose and no blog tables. Primary quotations,
-proper names, titles and identifiers retain their faithful forms. The research
-source records use conventional scientific capitalization and may use tables.
-Style must not strengthen a claim beyond its sources.
-
-Each essay needs stable draft front matter under [the post format](../../posts/README.md),
-inline primary/authoritative source links, and a clear distinction between
-factual support, intellectual influence and an illustrative analogy. Check
-attributions and quotations directly, inspect the generated HTML/local preview,
-and run the publisher's credential-free dry run. Link relevant accepted work
-without making the blog dependent on internal repository navigation.
-
-Completion means two owner-reviewed, publishable local drafts with the source
-record and corrections needed to support them. This is substantive blog-writing
-progress even if live release is deferred. WordPress draft creation, live
-publication and social distribution are separate actions under the
-[publishing runbook](../../docs/PUBLISHING.md). This plan does not authorize
-those external writes. Publication can follow review when the owner requests
-it; a publication count is not evidence for the underlying claims.
-
-## Observability Pilot: Design Commitments
-
-This cycle plan is not the pilot's preregistration. Item 2 must choose and
-freeze the following before new prospective case evidence is inspected:
-
-- A manageable domain, sender-action intake rule, opportunity-family unit and
-  complete intended-receiver universe, with the rationale and prior exposure
-  disclosed. Candidate scope may reuse the ASF setting, but it is a new future
-  intake, not a relabeling of the accepted 2023–2025 corpus.
-- Finite intake dates and follow-up endpoint, capture cadence, local-work budget
-  and deterministic volume handling. Do not extend intake or follow-up until
-  enough convenient responses appear. Any calendar schedule must begin after
-  design/tool acceptance; no prospective window is backdated by this plan.
-- Separate rules for occurrence, authorized actor, public availability,
-  receiving conduct and temporal order, retaining intervals and explicit
-  unknowns. Capture immutable bytes, original identifiers, retrieval times,
-  version histories and hashes where public access permits.
-- The joint classifiability measure, family/project denominators, shared-family
-  aggregation and minimum intake required to interpret a fraction. Intake is
-  defined by sender actions and intended receivers, never by visible receiving
-  outcomes. A nonresponse, an unknown response and a dated unchanged disposition
-  must remain distinguishable.
-- Feasibility thresholds, integrity checks and decisions for sufficient
-  observability, low observability, insufficient intake, access failure and
-  budget/incomplete-work stops. Zero eligible opportunities yield no measured
-  classifiability fraction. Resource exhaustion cannot manufacture a measured
-  failure or a completed collection result beyond the registered stop's scope.
-- A solo interpretation/verification plan and any coding-context separation it
-  actually requires. External collaborators, paid services, private access or
-  contacts with participants cannot be primary completion gates. Automation is
-  optional and requires its actual scope and notifications to be specified.
-
-The prior G1–G3 thresholds and frozen implementation remain attached to the
-prior study. Reusing a rule in the pilot requires an explicit prospective
-choice and rationale; a new rule cannot retroactively repair the old result.
-The pilot's benchmark is observational feasibility, not a disguised test that
-a reciprocal or one-way mechanism exists. A positive pilot result would warrant
-considering a new causal preregistration. A negative or insufficient result
-would warrant a design/domain decision, with missingness published. Neither
-outcome alone raises CM-01, CM-04, CM-12 or CM-13 above C1.
-
-If new software is needed, item 3 keeps it in a separate versioned location
-and tests retrieval/provenance, date intervals, family/receiver membership,
-unknown handling and the pilot's actual arithmetic against synthetic inputs.
-Otherwise record why the existing tools are sufficient and skip a software
-build. No new model sweep is required merely to give the cycle a code item.
-The pilot report must preserve its initial accepted submission and any later
-corrections; a later causal study needs a separately accepted design.
-
-## Completion and Decision Criteria
-
-The cycle can close when the following are accepted:
-
-1. Both full Roadmap essays, with checked central attributions, explicit rivals,
-   rendered previews and local draft metadata. An empirical stop does not waive
-   this writing obligation. Unavailable primary evidence narrows an attribution
-   or thesis; it must not be replaced with an invented close reading.
-2. The prospective pilot registration and either a justified existing-tool
-   disposition or the required frozen new implementation, before intake.
-3. The report for the pilot path actually reached under its finite registered
-   design, including unavailable sources, unknown dates, all eligible receivers,
-   insufficient intake and any integrity/budget stop. An unfinished run must
-   remain explicitly incomplete unless a prespecified stop concludes its scope.
-4. A bounded claim/revision record separating textual corrections, conceptual
-   clarifications, observation feasibility and causal evidence. Retain current
-   confidence unless a distinct accepted evidential rule warrants a change.
-5. A synthesis explaining what the two essays changed in the public argument,
-   what the pilot changed in measurement feasibility, what remains unresolved
-   and the next discriminating action. Owner acceptance closes the cycle.
-
-A feasible pilot is not a condition for the writing strand to succeed, and two
-accepted essays do not replace the registered pilot report. Avoid expanding
-the cycle into the full print/Reformation comparison, a new causal coupling
-study, hub-formation or substrate-transition simulations, or the entire
-manifesto revision queue. Those remain possible later items with their own
-scope. Unexpected pilot findings are recorded as exploratory, not inserted
-into an essay as a preregistered causal confirmation.
-
-## Authority and Review Sequence
-
-The owner has authorized this fourth-cycle **draft**, including a real place
-for blog writing. This planning PR is the concrete scope for review. Acceptance
-of the plan and activation should be recorded before item execution; the new
-cycle should then have its own coordinating chat under the
-[project workflow](../../docs/WORKFLOW.md). Drafting the plan in the completed
-third-cycle chat does not claim that such a chat already exists or create it
-without the owner's request.
-
-After activation, start with item 1, keep each substantive item reviewable in
-its own PR and return to the accepted dependency plan after each review. Source
-research supporting the essays is part of those writing items; prospective
-pilot data stay in their own record and interpretation context. No source
-bundle, recode, blog post, publication or schedule is started by this draft.
-
-## Draft Verification
-
-The existing research-artifact and item 4 report checks pass: 12 tests and
-41 subtests. Changed local document links resolve and `git diff --check`
-passes. The planning/acceptance diff is confined to seven Markdown files;
-no post draft, source collection, code, test, registration, model output or
-accepted evidence/report package is changed. The editorial topics are selected
-from the existing Roadmap and their substantive source work remains future
-item work.
+1. The owner accepts all ten complete essay drafts, with their source records
+   and preview checks. The ten topics receive ten essays.
+2. The owner accepts the research briefs and a prioritized handoff. Every essay
+   links to the project questions it motivates, and each proposed project has
+   a concrete first step and a decision that step can inform.
+3. The Roadmap records the essay outcomes and classifies later work by writing
+   and design, research and evidence, or conditional code. The closeout records
+   what the essays changed in the public argument and what the proposed tests
+   could establish. Cycle 3's access pass, G2 stop, and unreached G3 remain the
+   accepted empirical record, with all four ASF claims at C1.
 
 ## Conclusions and Next Steps
 
-This proposal gives the fourth cycle a concrete balance: two full Roadmap
-essay drafts and a bounded test of whether a new design can observe dated
-receiving acts. It preserves the third cycle's G2 stop and C1 claim confidence,
-while making progress in the public argument an independent completion
-requirement. New software is conditional, and pilot success is not promised.
+The proposed cycle turns ten writing topics into reviewable essays and gives
+later research cycles a prioritized set of projects with bounded first steps.
+It carries the ASF observability question forward as a design brief and connects
+the newer Mutualism arguments to specific textual, comparative, and model
+questions. Empirical confidence stays tied to the evidence in the claim registry.
 
-The next action is owner review of this plan. Once its scope is accepted and
-the cycle is activated, the first item is the paired Marx/Proudhon essay—a
-writing and source-research task. The pilot registration follows as a separate
-writing/design item. The next empirical discriminator remains whether a fixed
-future intake yields jointly classifiable receiving conduct and timing across
-its eligible receiver set; collection and publication await their corresponding
-execution authority.
+The next action is review of this plan. Once the owner activates the cycle, the
+first item is writing and source research for the Marx/Proudhon essay. Each
+essay contributes its open questions to the handoff as it is reviewed. Follow
+the repository's [cycle and item workflow](../../docs/WORKFLOW.md).

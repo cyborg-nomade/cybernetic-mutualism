@@ -128,7 +128,7 @@ The accepted inputs, machine report and frozen implementation remain unchanged.
 
 The accepted [synthesis](third-cycle-synthesis.md) applies every completion
 criterion and selects observability as the next empirical discriminator. At
-the owner's request, the [fourth-cycle draft](fourth-cycle-plan.md) now pairs
-that pilot with two full Roadmap essays. Review of that plan is the next action.
-Its proposed first item is writing/source research; new pilot intake, software,
-publication and cycle activation are separate from this completed cycle.
+the owner's request, the [fourth-cycle draft](fourth-cycle-plan.md) proposes
+ten essays and research briefs, including groundwork for the observability
+pilot. The pilot's formal registration, any capture code, and execution
+are queued for a later cycle. Review of the revised plan is the next action.
