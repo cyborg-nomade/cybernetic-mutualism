@@ -742,8 +742,17 @@ sequence. The other eight develop topics from the Mutualism conversations.
 Each essay is a separate writing and source-research item.
 
 1. **[“Marx against the Philosophy of Misery”](posts/marx-against-the-philosophy-of-misery.md)**
-   — paired close reading, submitted for owner review.
-2. **“the base has a topology”** — communication as a material constraint.
+   — accepted as a repository draft on 2026-11-29 through
+   [PR #23](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/23).
+   Both Validate runs passed on reviewed head
+   `f5ff5e04ec715642006083836d1543cce5e25ec2` before merge
+   `27fb0066c49f4fe0d9246849f0d7934ed41e123a`. The
+   [source record and R1 groundwork](research/decisions/marx-proudhon-source-record.md)
+   accompany the draft.
+2. **[“the base has a topology”](posts/the-base-has-a-topology.md)** —
+   full repository draft for owner review, with a
+   [source record](research/decisions/topology-source-record.md) and
+   [R2 research brief](research/decisions/communication-topology-observability-brief.md).
 3. **“Uber, financialization, and premature deindustrialization.”**
 4. **“Temporal sovereignty.”**
 5. **“What would a revolution look like now?”**
@@ -756,7 +765,7 @@ Each essay is a separate writing and source-research item.
 Research design is the other Cycle 4 deliverable. The essays feed project
 briefs that identify questions, rivals, candidate sources, and first tests.
 The cycle closes with ten accepted drafts and a prioritized research handoff.
-The prospective observability pilot enters as a brief. Its formal
-preregistration, any necessary capture code, intake, and feasibility report
-move to a later cycle, alongside model reproduction and new empirical
+The R2 observability brief is writing and design. Formal preregistration,
+any necessary capture code, and intake through the feasibility decision are
+separate later-cycle items, alongside model reproduction and new empirical
 comparisons. Live publication remains a separate owner decision.

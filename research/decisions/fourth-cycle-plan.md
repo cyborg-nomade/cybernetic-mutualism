@@ -3,8 +3,15 @@
 - **Proposed:** 2026-11-10. **Scope revised:** 2026-11-29 at the owner's request.
 - **Status:** Active. The owner approved [PR #22](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/22)
   and authorized item 1 on 2026-11-29. The plan was merged at
-  `e9331719075b4e60f7a07073f9004b2c61e15a79`. The [item 1 draft](../../posts/marx-against-the-philosophy-of-misery.md)
-  and [source record](marx-proudhon-source-record.md) are submitted for review.
+  `e9331719075b4e60f7a07073f9004b2c61e15a79`.
+- **Item 1 accepted:** The owner approved the [Marx/Proudhon essay](../../posts/marx-against-the-philosophy-of-misery.md)
+  as a repository draft with its [source record and R1 groundwork](marx-proudhon-source-record.md).
+  Both Validate runs passed on reviewed head
+  `f5ff5e04ec715642006083836d1543cce5e25ec2`. [PR #23](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/23)
+  merged on 2026-11-29 at `27fb0066c49f4fe0d9246849f0d7934ed41e123a`.
+- **Item 2 authorized:** The [topology draft](../../posts/the-base-has-a-topology.md),
+  [source record](topology-source-record.md), and [R2 brief](communication-topology-observability-brief.md)
+  are submitted for owner review on a separate branch.
 - **Entry decision:** The [third-cycle synthesis](third-cycle-synthesis.md) was
   accepted through [PR #21](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/21)
   and merged at `793ad8596ed6c184508b63708bf64768be43fa67`.
@@ -25,8 +32,8 @@ titles.
 
 | Order | Essay | Argument and source work | Research brief |
 | --- | --- | --- | --- |
-| 1 | **“Marx against the *Philosophy of Misery*”** | Pair Marx's 1847 critique with Proudhon's 1846 text. Choose a manageable set of economic and dialectical objections, check the passages on both sides in identified editions or translations, and explain what the strongest objection requires Cybernetic Mutualism to revise. Treat later Proudhon as a separate stage of his argument. | R1 |
-| 2 | **“the base has a topology”** | Explain how the structure of a communication network constrains what people can do. Distinguish physical substrate, feasible connections, ownership and routing authority, and actual use. Give a worked example with defined nodes and edges, and a rival sequence in which production or political authority shapes the network. Use the print/Reformation traces and ASF records only within the limits established in their reports. | R2 |
+| 1 | **[“Marx against the *Philosophy of Misery*”](../../posts/marx-against-the-philosophy-of-misery.md)** | Pair Marx's 1847 critique with Proudhon's 1846 text. Choose a manageable set of economic and dialectical objections, check the passages on both sides in identified editions or translations, and explain what the strongest objection requires Cybernetic Mutualism to revise. Treat later Proudhon as a separate stage of his argument. | [R1](marx-proudhon-source-record.md) |
+| 2 | **[“the base has a topology”](../../posts/the-base-has-a-topology.md)** | Explain how the structure of a communication network constrains what people can do. Distinguish physical substrate, feasible connections, ownership and routing authority, actual use, and observed effects. Give a worked example with defined nodes and edges, and a rival sequence in which production or political authority shapes the network. Use the print/Reformation traces and ASF records only within the limits established in their reports. | [R2](communication-topology-observability-brief.md) |
 | 3 | **“Uber, financialization, and premature deindustrialization”** | Start from the question of platform profitability and separate the firm's accounts, workers' net earnings, and the economy's sectoral capacity. Test the chronology before discussing whether gig work absorbs displaced labor or reinforces structural change. This is a full essay alongside “the base has a topology.” | R3 |
 | 4 | **“Temporal sovereignty”** | Trace the Milton Santos passage sampled in Black Pantera's “Continental” to its source. Develop the project's concept of collective power to choose and realize alternative futures, and distinguish regulation, adaptation, and transformation. Attribute Santos's argument separately from the project's reconstruction. Connect it to the Roadmap's “direction without destiny.” | R4 |
 | 5 | **“What would a revolution look like now?”** | Separate the seizure or acquisition of political power, changes to property and production, and the durability of new institutions. Compare a small set of trajectories and examine the hypothesis that institutional change can accumulate and be punctuated by ruptures. Explain what cases would challenge the argument. | R4 |
@@ -67,7 +74,7 @@ work reveals a distinct question, and record the reason in the handoff.
 | Brief | Essays | Question and first test to design |
 | --- | --- | --- |
 | **R1. Marx/Proudhon textual inquiry** | 1 | Identify which disagreements turn on passages, translations, or historical assumptions. Specify a passage and edition comparison that could revise the chosen interpretation, with later texts marked separately. |
-| **R2. Communication topology and receiver observability** | 2 | Preserve the third-cycle handoff as a prospective pilot brief. Ask whether independently dated sender and receiving acts can be documented across a fixed intended receiver set. List candidate public channels, source-access risks, and the future decisions on intake, follow-up, and feasibility. Keep the topology and causal-ordering questions for a subsequent design informed by the pilot. |
+| **[R2. Communication topology and receiver observability](communication-topology-observability-brief.md)** | 2 | Preserve the third-cycle handoff as a prospective pilot brief. Ask whether independently dated sender and receiving acts can be documented across a fixed intended receiver set. List candidate public channels, source-access risks, and the future decisions on intake, follow-up, and feasibility. Keep the topology and causal-ordering questions for a subsequent design informed by the pilot. |
 | **R3. Platforms, labor, and structural change** | 3 | Lay out a chronology and a comparison that can distinguish labor absorption from reinforcement of deindustrialization. Specify separate firm-account, worker-income, and sectoral measures, with an initial inventory of public sources and their coverage. |
 | **R4. Temporal sovereignty and institutional transformation** | 4, 5 | Define what would count as a collective ability to revise goals and realize alternatives. Outline a comparison that distinguishes acquisition of power, changes in how it is reproduced, and institutional durability, with cases selected by an explicit rule. |
 | **R5. Fiscal-productive sustainability and model verification** | 6, 7, 10 | Separate the simulator's accounting checks from tests of the capacity, inflation, exchange-rate, and fiscal mechanisms. Identify files and inputs needed for a later reproduction, candidate Brazilian data and policy comparisons, and a baseline that could outperform the proposed feedback rule. |
@@ -127,6 +134,8 @@ It carries the ASF observability question forward as a design brief and connects
 the newer Mutualism arguments to specific textual, comparative, and model
 questions. Empirical confidence stays tied to the evidence in the claim registry.
 
-Review the Marx/Proudhon draft and its source record as item 1. Each essay
-contributes its open questions to the handoff as it is reviewed. Follow
-the repository's [cycle and item workflow](../../docs/WORKFLOW.md).
+Item 1 has owner acceptance as a repository draft. The next action is owner
+review of the topology draft, its source checks, and the R2 feasibility brief.
+Formal registration and execution remain in the later-cycle queue. The
+platform-labor essay remains a separate third item under the
+[cycle and item workflow](../../docs/WORKFLOW.md).
