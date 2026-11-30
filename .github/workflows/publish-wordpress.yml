@@ -110,3 +110,27 @@ jobs:
             args+=(--dry-run)
           fi
           uv run --locked --no-dev python scripts/publish_wordpress.py "${args[@]}"
+      - name: Verify Uber release state without publishing
+        if: github.event_name == 'workflow_dispatch' && inputs.dry_run
+        env:
+          WORDPRESS_ACCESS_TOKEN: ${{ secrets.WORDPRESS_ACCESS_TOKEN }}
+        run: |
+          uv run --locked --no-dev python - <<'PY'
+          import os
+          from scripts.publish_wordpress import API_ROOT, api_request, find_existing_post
+
+          token = os.environ["WORDPRESS_ACCESS_TOKEN"]
+          url = f"{API_ROOT}/109675820/posts"
+          slug = "uber-financialization-and-premature-deindustrialization"
+          original = find_existing_post(url, token, slug)
+          assert original is not None
+          assert (original["ID"], original["status"], original["date"]) == (
+              4287, "future", "2026-12-01T11:00:00+00:00"
+          )
+          duplicate = api_request("GET", f"{url}/4288?context=edit", token)
+          assert (duplicate["ID"], duplicate["status"], duplicate["slug"]) == (
+              4288, "draft", f"{slug}-2"
+          )
+          print("Approved slug resolves to post 4287, still scheduled for 2026-12-01 11:00 UTC.")
+          print("Premature duplicate 4288 is a nonpublic draft.")
+          PY
