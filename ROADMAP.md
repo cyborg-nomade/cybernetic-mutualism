@@ -761,9 +761,13 @@ Each essay is a separate writing and source-research item.
    [WordPress confirmed the original post](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46404679039)
    is scheduled for 2026-12-01 at 12:00 CET.
 4. **[“temporal sovereignty”](posts/temporal-sovereignty.md)** —
-   repository draft for owner review, with a
+   accepted on 2026-11-30 through [PR #28](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/28), with a
    [source record and R4 brief](research/decisions/temporal-sovereignty-source-record.md).
-5. **“What would a revolution look like now?”**
+   [WordPress confirmed publication is scheduled](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46414139622)
+   for 2026-12-02 at 12:00 CET.
+5. **[“what would a revolution look like now?”](posts/what-would-a-revolution-look-like-now.md)** —
+   repository draft for owner review, with a
+   [source record and historical R4 extension](research/decisions/revolution-institutional-change-source-record.md).
 6. **“The real limits of public spending.”**
 7. **“What would actually trigger a fiscal adjustment in Brazil?”**
 8. **“Industrial policy that can learn from failure.”**
