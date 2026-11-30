@@ -159,7 +159,8 @@ text
             "publicize": True,
         }
         created = {"ID": 42, "status": "publish", "slug": "a-title"}
-        request.side_effect = [None, created]
+        unrelated = {"ID": 41, "status": "draft", "slug": "a-title-2"}
+        request.side_effect = [None, {"found": 1, "posts": [unrelated]}, created]
 
         action, result = upsert_post("123", "token", payload)
 
@@ -173,6 +174,13 @@ text
                     "https://public-api.wordpress.com/rest/v1.1/sites/123/posts/slug:a-title?context=edit",
                     "token",
                     not_found_ok=True,
+                ),
+                call(
+                    "GET",
+                    "https://public-api.wordpress.com/rest/v1.1/sites/123/posts/"
+                    "?context=edit&status=publish%2Cprivate%2Cdraft%2Cpending%2Cfuture"
+                    "&number=100&page=1",
+                    "token",
                 ),
                 call(
                     "POST",
@@ -216,17 +224,43 @@ text
 
     @patch("scripts.publish_wordpress.api_request")
     def test_approved_revision_can_preserve_a_schedule(self, request) -> None:
-        """An approved revision should keep an existing planned publication time."""
-        existing = {"ID": 42, "status": "future", "date": "2030-01-01T12:00:00+00:00"}
+        """A missing slug lookup must not duplicate a scheduled post."""
+        existing = {
+            "ID": 42,
+            "slug": "a-title",
+            "status": "future",
+            "date": "2030-01-01T12:00:00+00:00",
+        }
         payload = {"slug": "a-title", "status": "publish", "content": "<p>revision</p>"}
-        request.side_effect = [existing, existing]
+        first_page = [{"slug": f"other-{n}"} for n in range(100)]
+        request.side_effect = [
+            None,
+            {"found": 101, "posts": first_page},
+            {"found": 101, "posts": [existing]},
+            existing,
+        ]
 
-        upsert_post("123", "token", payload, keep_schedule=True)
+        action, _ = upsert_post("123", "token", payload, keep_schedule=True)
 
-        update = request.call_args_list[1].args[3]
+        self.assertEqual(action, "updated")
+        self.assertTrue(request.call_args_list[2].args[1].endswith("&page=2"))
+        method, url, _token, update = request.call_args_list[3].args
+        self.assertEqual(method, "POST")
+        self.assertTrue(url.endswith("/posts/42"))
         self.assertEqual(update["status"], "future")
         self.assertEqual(update["date"], existing["date"])
         self.assertEqual(update["content"], "<p>revision</p>")
+
+    @patch("scripts.publish_wordpress.api_request")
+    def test_ambiguous_slug_lookup_stops_before_writing(self, request) -> None:
+        """Multiple exact matches require a decision before updating WordPress."""
+        matches = [{"ID": post_id, "slug": "a-title"} for post_id in (41, 42)]
+        request.side_effect = [None, {"found": 2, "posts": matches}]
+
+        with self.assertRaisesRegex(RuntimeError, "multiple posts"):
+            upsert_post("123", "token", {"slug": "a-title", "status": "publish"})
+
+        self.assertEqual(request.call_count, 2)
 
     @patch("scripts.publish_wordpress.api_request")
     def test_publishing_existing_draft_requests_social_sharing(self, request) -> None:

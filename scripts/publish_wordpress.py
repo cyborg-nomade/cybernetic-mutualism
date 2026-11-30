@@ -25,6 +25,7 @@ ALLOWED_STATUSES = {"draft", "pending", "private", "publish"}
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LEADING_H1_PATTERN = re.compile(r"\A<h1(?:\s[^>]*)?>.*?</h1>\s*", re.DOTALL)
 HTTP_NOT_FOUND = 404
+POST_LIST_PAGE_SIZE = 100
 
 
 @dataclass(frozen=True)
@@ -185,6 +186,46 @@ def api_request(
         raise RuntimeError(f"could not reach WordPress API: {error.reason}") from error
 
 
+def find_existing_post(
+    posts_url: str,
+    token: str,
+    slug: str,
+) -> dict[str, Any] | None:
+    """Resolve a post by exact slug, including scheduled and private drafts."""
+    encoded_slug = urllib.parse.quote(slug, safe="")
+    existing: dict[str, Any] | None = api_request(
+        "GET",
+        f"{posts_url}/slug:{encoded_slug}?context=edit",
+        token,
+        not_found_ok=True,
+    )
+    if existing is not None:
+        return existing
+
+    # The single-slug endpoint can return 404 for a scheduled post even with
+    # edit context. The authenticated collection can explicitly include it.
+    page = 1
+    matches: list[dict[str, Any]] = []
+    while True:
+        query = urllib.parse.urlencode(
+            {
+                "context": "edit",
+                "status": "publish,private,draft,pending,future",
+                "number": POST_LIST_PAGE_SIZE,
+                "page": page,
+            }
+        )
+        listing = api_request("GET", f"{posts_url}/?{query}", token)
+        matches.extend(post for post in listing["posts"] if post["slug"] == slug)
+        if page * POST_LIST_PAGE_SIZE >= listing["found"]:
+            break
+        page += 1
+
+    if len(matches) > 1:
+        raise RuntimeError(f"WordPress returned multiple posts with slug {slug!r}")
+    return next(iter(matches), None)
+
+
 def upsert_post(
     site_id: str,
     token: str,
@@ -194,13 +235,7 @@ def upsert_post(
 ) -> tuple[str, dict[str, Any]]:
     """Create or update a post, using its slug as the stable identity."""
     posts_url = f"{API_ROOT}/{urllib.parse.quote(site_id, safe='')}/posts"
-    slug = urllib.parse.quote(payload["slug"], safe="")
-    existing = api_request(
-        "GET",
-        f"{posts_url}/slug:{slug}?context=edit",
-        token,
-        not_found_ok=True,
-    )
+    existing = find_existing_post(posts_url, token, payload["slug"])
 
     request_payload = payload.copy()
     if existing:
