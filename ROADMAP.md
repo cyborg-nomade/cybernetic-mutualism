@@ -748,12 +748,17 @@ Each essay is a separate writing and source-research item.
    `f5ff5e04ec715642006083836d1543cce5e25ec2` before merge
    `27fb0066c49f4fe0d9246849f0d7934ed41e123a`. The
    [source record and R1 groundwork](research/decisions/marx-proudhon-source-record.md)
-   accompany the draft.
+   accompany the draft. [Published on 2026-11-29](https://antinomiaimediata.wordpress.com/2026/11/29/marx-against-the-philosophy-of-misery/).
 2. **[“the base has a topology”](posts/the-base-has-a-topology.md)** —
-   full repository draft for owner review, with a
+   accepted on 2026-11-29 through
+   [PR #24](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/24), with a
    [source record](research/decisions/topology-source-record.md) and
    [R2 research brief](research/decisions/communication-topology-observability-brief.md).
-3. **“Uber, financialization, and premature deindustrialization.”**
+   [WordPress confirmed the schedule](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46304209450)
+   for 2026-11-30 at 12:00 CET.
+3. **[“Uber, financialization, and premature deindustrialization”](posts/uber-financialization-and-premature-deindustrialization.md)** —
+   repository draft for owner review, with a
+   [source record and R3 brief](research/decisions/uber-platform-labor-source-record.md).
 4. **“Temporal sovereignty.”**
 5. **“What would a revolution look like now?”**
 6. **“The real limits of public spending.”**
@@ -768,4 +773,5 @@ The cycle closes with ten accepted drafts and a prioritized research handoff.
 The R2 observability brief is writing and design. Formal preregistration,
 any necessary capture code, and intake through the feasibility decision are
 separate later-cycle items, alongside model reproduction and new empirical
-comparisons. Live publication remains a separate owner decision.
+comparisons. Owner approval of an essay PR authorizes publication of its
+reviewed text under the [publishing runbook](docs/PUBLISHING.md).
