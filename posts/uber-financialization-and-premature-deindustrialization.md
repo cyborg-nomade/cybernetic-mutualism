@@ -1,6 +1,6 @@
 +++
 title = "Uber, financialization, and premature deindustrialization"
-slug = "uber-financialization-and-premature-deindustrialization"
+slug = "uber-financialization-and-premature-deindustrialization-2"
 status = "draft"
 excerpt = "venture capital bought Uber years to find a profit. the app bought some workers time to pay the bills. what did it buy the policies that left them looking for work?"
 +++
