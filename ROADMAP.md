@@ -754,12 +754,15 @@ Each essay is a separate writing and source-research item.
    [PR #24](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/24), with a
    [source record](research/decisions/topology-source-record.md) and
    [R2 research brief](research/decisions/communication-topology-observability-brief.md).
-   [WordPress confirmed the schedule](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46304209450)
-   for 2026-11-30 at 12:00 CET.
+   [Published on 2026-11-30](https://antinomiaimediata.wordpress.com/2026/11/30/the-base-has-a-topology/).
 3. **[“Uber, financialization, and premature deindustrialization”](posts/uber-financialization-and-premature-deindustrialization.md)** —
+   accepted on 2026-11-30 through [PR #26](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/26),
+   with a [source record and R3 brief](research/decisions/uber-platform-labor-source-record.md).
+   [WordPress confirmed the original post](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46404679039)
+   is scheduled for 2026-12-01 at 12:00 CET.
+4. **[“temporal sovereignty”](posts/temporal-sovereignty.md)** —
    repository draft for owner review, with a
-   [source record and R3 brief](research/decisions/uber-platform-labor-source-record.md).
-4. **“Temporal sovereignty.”**
+   [source record and R4 brief](research/decisions/temporal-sovereignty-source-record.md).
 5. **“What would a revolution look like now?”**
 6. **“The real limits of public spending.”**
 7. **“What would actually trigger a fiscal adjustment in Brazil?”**

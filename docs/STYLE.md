@@ -45,6 +45,25 @@ can be vicious toward abstractions and the systems that demand reverence. It
 should not be casually cruel toward vulnerable people or substitute sneering
 for analysis.
 
+## Argument and evidence
+
+Make the causal argument explicit early. Use concrete situations and documented
+episodes to show how one step leads to the next, then state the conclusion the
+essay presently warrants. Mark conjectures as conjectures. Keep proposed
+measurements and research designs in linked research notes unless a detail
+changes how the reader should understand the argument.
+
+Use figures in the body when their magnitude, comparison, or timing does
+work the prose cannot do on its own. Put detailed figures and supporting
+calculations in the sources or a source record. Cite them with a footnote or a
+link on a phrase the evidence supports.
+
+In a series, carry forward a specific result or tension from an earlier essay
+and show what it changes in the current argument. Connect, where relevant, the
+power to shape future choices with the material capacity to realize them.
+When later evidence changes a published conclusion, append a dated edit at
+the end that explains what changed and why.
+
 ## Links and references
 
 Link generously. Primary texts, papers, archives, datasets, documentation,
