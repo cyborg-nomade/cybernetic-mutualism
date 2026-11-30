@@ -17,6 +17,8 @@ WordPress draft, and the manual workflow defaults to a dry run.
    HTML, omitting a leading level-one heading because WordPress supplies the
    post title.
 3. The publisher queries WordPress by slug.
+   When the single-post lookup misses, it searches the authenticated post
+   list for an exact slug, including drafts and scheduled posts.
 4. It creates the post when the slug is new or updates the matching post when it
    already exists.
 5. On the first transition to `publish`, it explicitly asks Jetpack Social to
