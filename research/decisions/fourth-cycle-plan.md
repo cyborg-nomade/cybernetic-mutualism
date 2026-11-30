@@ -16,11 +16,20 @@
   [PR #24](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/24)
   merged at `eeee2ca3dd72abd6d6afcf9e5a456c6c4134cf36`.
 - **Publication:** The [Marx/Proudhon essay went live on 2026-11-29](https://antinomiaimediata.wordpress.com/2026/11/29/marx-against-the-philosophy-of-misery/).
-  WordPress [confirmed the topology essay's schedule](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46304209450)
-  for 2026-11-30 at 12:00 CET. The owner authorized publication of future
+  The [topology essay went live on 2026-11-30](https://antinomiaimediata.wordpress.com/2026/11/30/the-base-has-a-topology/).
+  The owner authorized publication of future
   approved essay PRs under the [publishing runbook](../../docs/PUBLISHING.md).
-- **Item 3 authorized:** The [Uber draft](../../posts/uber-financialization-and-premature-deindustrialization.md)
-  and [source record and R3 brief](uber-platform-labor-source-record.md) are
+- **Item 3 accepted:** The owner approved the revised [Uber essay](../../posts/uber-financialization-and-premature-deindustrialization.md)
+  with its [source record and R3 brief](uber-platform-labor-source-record.md)
+  on 2026-11-30. Both Validate runs passed on reviewed head
+  `250c7e95504ca0615ff929b6d9a0e0968b40e9af`.
+  [PR #26](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/26)
+  merged at `377cd230e6ef26eea1fef3e42ec5888625d7f2ba`.
+  [WordPress confirmed the original post](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46404679039)
+  is scheduled for 2026-12-01 at 12:00 CET. An early duplicate from the
+  automatic merge run was restored to draft.
+- **Item 4 authorized:** The [temporal sovereignty draft](../../posts/temporal-sovereignty.md)
+  and its [source record and R4 brief](temporal-sovereignty-source-record.md) are
   submitted for owner review on a separate branch.
 - **Entry decision:** The [third-cycle synthesis](third-cycle-synthesis.md) was
   accepted through [PR #21](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/21)
@@ -45,7 +54,7 @@ titles.
 | 1 | **[“Marx against the *Philosophy of Misery*”](../../posts/marx-against-the-philosophy-of-misery.md)** | Pair Marx's 1847 critique with Proudhon's 1846 text. Choose a manageable set of economic and dialectical objections, check the passages on both sides in identified editions or translations, and explain what the strongest objection requires Cybernetic Mutualism to revise. Treat later Proudhon as a separate stage of his argument. | [R1](marx-proudhon-source-record.md) |
 | 2 | **[“the base has a topology”](../../posts/the-base-has-a-topology.md)** | Explain how the structure of a communication network constrains what people can do. Distinguish physical substrate, feasible connections, ownership and routing authority, actual use, and observed effects. Give a worked example with defined nodes and edges, and a rival sequence in which production or political authority shapes the network. Use the print/Reformation traces and ASF records only within the limits established in their reports. | [R2](communication-topology-observability-brief.md) |
 | 3 | **[“Uber, financialization, and premature deindustrialization”](../../posts/uber-financialization-and-premature-deindustrialization.md)** | Start from the question of platform profitability and separate the firm's accounts, workers' net earnings, and the economy's sectoral capacity. Test the chronology before discussing whether gig work absorbs displaced labor or reinforces structural change. This is a full essay alongside “the base has a topology.” | [R3](uber-platform-labor-source-record.md#r3-platforms-labor-and-structural-change) |
-| 4 | **“Temporal sovereignty”** | Trace the Milton Santos passage sampled in Black Pantera's “Continental” to its source. Develop the project's concept of collective power to choose and realize alternative futures, and distinguish regulation, adaptation, and transformation. Attribute Santos's argument separately from the project's reconstruction. Connect it to the Roadmap's “direction without destiny.” | R4 |
+| 4 | **[“temporal sovereignty”](../../posts/temporal-sovereignty.md)** | Trace the Milton Santos passage sampled in Black Pantera's “Continental” to its source. Develop the project's concept of collective power to choose and realize alternative futures, and distinguish regulation, adaptation, and transformation. Attribute Santos's argument separately from the project's reconstruction. Connect it to the Roadmap's “direction without destiny.” | [R4](temporal-sovereignty-source-record.md#r4-temporal-sovereignty-and-institutional-transformation) |
 | 5 | **“What would a revolution look like now?”** | Separate the seizure or acquisition of political power, changes to property and production, and the durability of new institutions. Compare a small set of trajectories and examine the hypothesis that institutional change can accumulate and be punctuated by ruptures. Explain what cases would challenge the argument. | R4 |
 | 6 | **“The real limits of public spending”** | Introduce the dynamic productive constraint and fiscal-productive sustainability. Explain the near-term demand effect and the lag before investment expands supply, then examine the debt-as-money objection and the roles of distribution, exchange rates, and imports. Distinguish accounting identities from empirical claims. | R5 |
 | 7 | **“What would actually trigger a fiscal adjustment in Brazil?”** | Explain the proposed *Constituição Macroeconômica Simétrica* through one bounded decision about expanding, restraining, or redirecting spending. Include financing costs, inflation, debt dynamics, and the distribution of costs. Use mandatory spending, debt rollover, the Selic, inflation targets, and the Lara Resende proposal where they bear directly on the chosen decision. Identify exploratory backtests and hypothetical budgets as such. | R5 |
@@ -86,7 +95,7 @@ work reveals a distinct question, and record the reason in the handoff.
 | **R1. Marx/Proudhon textual inquiry** | 1 | Identify which disagreements turn on passages, translations, or historical assumptions. Specify a passage and edition comparison that could revise the chosen interpretation, with later texts marked separately. |
 | **[R2. Communication topology and receiver observability](communication-topology-observability-brief.md)** | 2 | Preserve the third-cycle handoff as a prospective pilot brief. Ask whether independently dated sender and receiving acts can be documented across a fixed intended receiver set. List candidate public channels, source-access risks, and the future decisions on intake, follow-up, and feasibility. Keep the topology and causal-ordering questions for a subsequent design informed by the pilot. |
 | **[R3. Platforms, labor, and structural change](uber-platform-labor-source-record.md#r3-platforms-labor-and-structural-change)** | 3 | Lay out a chronology and a comparison that can distinguish labor absorption from reinforcement of deindustrialization. Specify separate firm-account, worker-income, and sectoral measures, with an initial inventory of public sources and their coverage. |
-| **R4. Temporal sovereignty and institutional transformation** | 4, 5 | Define what would count as a collective ability to revise goals and realize alternatives. Outline a comparison that distinguishes acquisition of power, changes in how it is reproduced, and institutional durability, with cases selected by an explicit rule. |
+| **[R4. Temporal sovereignty and institutional transformation](temporal-sovereignty-source-record.md#r4-temporal-sovereignty-and-institutional-transformation)** | 4, 5 | Define what would count as a collective ability to revise goals and realize alternatives. Outline a comparison that distinguishes acquisition of power, changes in how it is reproduced, and institutional durability, with cases selected by an explicit rule. |
 | **R5. Fiscal-productive sustainability and model verification** | 6, 7, 10 | Separate the simulator's accounting checks from tests of the capacity, inflation, exchange-rate, and fiscal mechanisms. Identify files and inputs needed for a later reproduction, candidate Brazilian data and policy comparisons, and a baseline that could outperform the proposed feedback rule. |
 | **R6. Adaptive industrial policy** | 8 | Choose a candidate sector or bottleneck, specify a dated intervention and observable capacity outcome, and outline a comparison of public provision and private-investment incentives that can distinguish delivery problems from a flawed policy mechanism. |
 | **R7. Eurozone material reproduction** | 9 | Specify one asset class and an initial comparison across jurisdictions or periods. Separate gross investment, depreciation, maintenance, and observed service capacity. Identify the evidence needed to distinguish fiscal and monetary constraints from domestic policy or implementation limits. |
@@ -144,7 +153,7 @@ It carries the ASF observability question forward as a design brief and connects
 the newer Mutualism arguments to specific textual, comparative, and model
 questions. Empirical confidence stays tied to the evidence in the claim registry.
 
-The owner accepted items 1 and 2 and authorized their dated releases. The
-next action is owner review of the platform-labor draft, its source checks,
-and the R3 feasibility brief. R2 registration and execution remain in the
-later-cycle queue under the [cycle and item workflow](../../docs/WORKFLOW.md).
+The owner accepted items 1 through 3 and authorized their dated releases.
+The next action is owner review of the temporal sovereignty draft, its source
+checks, and its contribution to R4. R2 registration and execution remain in
+the later-cycle queue under the [cycle and item workflow](../../docs/WORKFLOW.md).
