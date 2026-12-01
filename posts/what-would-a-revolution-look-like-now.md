@@ -2,7 +2,7 @@
 title = "what would a revolution look like now?"
 slug = "what-would-a-revolution-look-like-now"
 status = "draft"
-excerpt = "Nepal abolished its monarchy. Chile kept its nationalized mines after a coup. what kind of revolution changes who gets to decide what an economy makes, and gives them the means to keep deciding?"
+excerpt = "what would it take for a workers' revolution to overcome capitalism today? one victory can give workers and their communities the means to win the next, up to the point where they can change who controls production itself."
 +++
 
 # what would a revolution look like now?
@@ -21,13 +21,21 @@ private, and cooperative sectors a place in the economy. the break with the mona
 had settled who could inherit the state by birth. the struggle over what the state and
 the economy would become was still open.[^nepal]
 
-i think a revolution worth having would change who gets to decide what society produces
-and what it does with the proceeds. the route i can imagine begins when people acquire
-some power over the things they depend on. that power gives them the time, money, and
-organization to fight for the next change. eventually they run into rules that protect
-somebody else's right to decide, and some of those rules have to break. an opening
-matters for what people are then able to do with it, and for whether they keep that
-power when their side loses.
+i want a workers' revolution that overcomes capitalism and builds socialism on the way
+to communism. workers and the people who depend on their work would take common control
+of the means of production and decide what to make, where to invest, and what to do with
+the surplus. i put that ambition in the tradition of the Russian, Chinese, and Cuban
+revolutions. what they could do depended on where workers and peasants were organized,
+what the state could hold together, and what was happening beyond its borders. we have
+to work out what a revolution can do under the conditions we actually live in.
+
+the mutualist wager is that workers can build some of the institutions through which
+they would govern production while they are still fighting for the power to change
+who owns it. a first gain can give them the time, resources, and organization to win
+the next. eventually they run into rules that give somebody else the final say over
+what gets financed or whether a workplace stays open. a movement that knows how to keep
+things running has more power when it comes up against those rules. what it can do
+after the break depends on how much of that capacity it can carry through.
 
 ## the square fills up
 
@@ -230,18 +238,28 @@ treats international openings and domestic crises as part of the explanation for
 revolutionary movements could win. a theory for our time has to account for those
 conditions and for what happens to the power to decide once the opening closes.
 
-the
-[manifesto](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/MANIFESTO.md#9-direction-does-not-require-a-destination)
-gives the direction without fixing the destination. Black Pantera's “Continental” gave
-us the question of who gets to imagine a future that can actually happen. that is where
+[the manifesto's account of direction](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/MANIFESTO.md#9-direction-does-not-require-a-destination)
+leaves the course of the transition open. Black Pantera's “Continental” gave us the
+question of who gets to imagine a future that can actually happen. that is where
 [temporal
 sovereignty](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/posts/temporal-sovereignty.md)
 begins. defending a pension or a public service can buy people the time to ask it.
 building and maintaining the capacity to make a different choice gives them something to
-do with the answer. a revolution now would change how an economy reproduces both its
-machinery and the power to decide what the machinery is for. you would see it in who can
-decide which bus gets built, who has the tools to keep it running, and who can change
-the route after the people who drew the first map are gone.
+do with the answer. you can see both powers in who decides which bus gets built, who
+has the tools to keep it running, and who can change the route after the people who
+drew the first map are gone.
+
+what would a workers' revolution look like now? i think it would begin with workers
+winning a say over jobs, credit, and services through unions, cooperatives, and public
+institutions. as those institutions supply and finance one another, they give workers
+and their communities more ways to keep daily life going when owners threaten to close
+a workplace or take their investment elsewhere. that gives the movement the power to
+force a change in the rules of ownership and investment, bringing more land, equipment,
+and finance under common control. the break becomes a socialist transition when workers
+and communities use that capacity to direct production toward shared needs and extend
+their power to do so across the economy. it moves toward communism as more of what people
+need to live is secured in common, and the power to decide what society makes ceases to
+belong to an owning class.
 
 [^nepal]: the [UN secretary-general's account of the alliance and the uprising](https://digitallibrary.un.org/record/590690/files/S_2007_7-EN.pdf), [the 2006 peace agreement](https://peacemaker.un.org/en/node/9215), the [UN secretary-general's report on the constituent assembly and abolition of the monarchy](https://documents.un.org/api/symbol/access?l=en&s=S%2F2008%2F454&t=pdf), a [UN report on the dispute over the army chief](https://digitallibrary.un.org/record/680458/files/S_2010_183-EN.pdf), and [Nepal's constitution](https://nic.gov.np/files/new_files/constitution-of-nepal.pdf), preamble and article 50(3).
 [^chile]: [the nationalization amendment](https://www.bcn.cl/leychile/navegar?idNorma=29026), [the Congressional Library's record of the coup and dissolution](https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?K=1&filtros=1&pagina=4&per=1925-1973), and [Codelco's account of the mixed companies and the creation of the state corporation](https://www.codelco.com/prontus_codelco/site/docs/20180402/20180402205622/memoriacodelco_2017.pdf), “Historia.”
