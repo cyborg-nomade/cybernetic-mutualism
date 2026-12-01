@@ -766,9 +766,13 @@ Each essay is a separate writing and source-research item.
    [WordPress confirmed publication is scheduled](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46414139622)
    for 2026-12-02 at 12:00 CET.
 5. **[“what would a revolution look like now?”](posts/what-would-a-revolution-look-like-now.md)** —
-   repository draft for owner review, with a
+   accepted on 2026-12-01 through [PR #29](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/29), with a
    [source record and historical R4 extension](research/decisions/revolution-institutional-change-source-record.md).
-6. **“The real limits of public spending.”**
+   [WordPress confirmed publication is scheduled](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46602075341)
+   for 2026-12-03 at 12:00 CET.
+6. **[“the real limits of public spending”](posts/the-real-limits-of-public-spending.md)** —
+   repository draft for owner review, with a
+   [source record and initial R5 brief](research/decisions/fiscal-productive-sustainability-source-record.md).
 7. **“What would actually trigger a fiscal adjustment in Brazil?”**
 8. **“Industrial policy that can learn from failure.”**
 9. **“Can Europe replace the infrastructure it uses up?”**
