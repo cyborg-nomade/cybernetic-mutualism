@@ -771,9 +771,13 @@ Each essay is a separate writing and source-research item.
    [WordPress confirmed publication is scheduled](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46602075341)
    for 2026-12-03 at 12:00 CET.
 6. **[“the real limits of public spending”](posts/the-real-limits-of-public-spending.md)** —
-   repository draft for owner review, with a
+   accepted on 2026-12-01 through [PR #30](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/30), with a
    [source record and initial R5 brief](research/decisions/fiscal-productive-sustainability-source-record.md).
-7. **“What would actually trigger a fiscal adjustment in Brazil?”**
+   [WordPress confirmed publication is scheduled](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46700620010)
+   for 2026-12-04 at 12:00 CET.
+7. **[“what would actually trigger a fiscal adjustment in Brazil?”](posts/what-would-trigger-a-fiscal-adjustment-in-brazil.md)** —
+   repository draft for owner review, with a
+   [source record and R5 extension](research/decisions/brazil-fiscal-adjustment-source-record.md).
 8. **“Industrial policy that can learn from failure.”**
 9. **“Can Europe replace the infrastructure it uses up?”**
 10. **“What the economic simulator actually tests.”**
