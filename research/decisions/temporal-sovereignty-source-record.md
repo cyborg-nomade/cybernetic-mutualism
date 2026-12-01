@@ -1,8 +1,10 @@
 # Temporal Sovereignty
 
 **Cycle 4 item 4, 2026-11-30.** Source record and first contribution to R4
-for the [essay draft](../../posts/temporal-sovereignty.md). Item 5 will
-extend R4 to comparisons of institutional transformation and durability.
+for the [essay draft](../../posts/temporal-sovereignty.md). The
+[item 5 source record](revolution-institutional-change-source-record.md)
+extends R4 to historical comparisons of institutional transformation and
+durability.
 
 ## Source Record
 
