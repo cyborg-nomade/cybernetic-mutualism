@@ -153,24 +153,23 @@ matter to that arithmetic. i would use Lara Resende's proposed path as
 a basis for coordination and judge it by what happens to longer rates,
 the currency, prices, credit, and employment along the way.[^rates]
 
-[José Kobori](https://noticias.uol.com.br/politica/ultimas-noticias/2026/11/05/kobori-voltar-a-meta-de-inflacao-a-45-ajuda-a-reduzir-juros.ghtm)
-asks a prior question. what does it cost to force inflation down to the
-particular target Brazil has chosen? he would revisit the target, give
-employment greater weight, and restrict speculative capital flows. i
-would make the inflation objective reviewable on a fixed schedule, with
-advance notice and an explicit account of what a lower or higher target
-would do to purchasing power and employment. [the existing decree
-already provides for long notice](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12079.htm).
-a change in the target can change how much disinflation policy demands.
-it cannot build a domestic substitute for imported fertilizer. that
-requires an investment decision and time.
+i agree with [José Kobori](https://noticias.uol.com.br/politica/ultimas-noticias/2026/11/05/kobori-voltar-a-meta-de-inflacao-a-45-ajuda-a-reduzir-juros.ghtm).
+Brazil should return to a 4.5% inflation target with a wider band, give
+employment and development more weight in monetary policy, and curb
+speculative capital flows. the [current three-year minimum notice](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d12079.htm)
+can keep an old target in force long after the conditions that justified
+it have changed. under the *Symmetrical Macroeconomic Constitution* (SMC),
+the National Monetary Council would review the target on a public schedule
+and announce which way it would move, by how much, and when. a shorter
+interval between announcement and implementation would give people time
+to plan and let policy respond while the change still makes sense.
 
 ## what the budget should answer for
 
-our *Constituição Macroeconômica Simétrica* starts by asking fiscal and
-monetary policy to answer for the same things. who gets work, whose
-purchasing power changes, whose services get better, and what capacity
-will be there when the decision has worked its way through the economy?
+the SMC starts by asking fiscal and monetary policy to answer for the same
+things. who gets work, whose purchasing power changes, whose services get
+better, and what capacity will be there when the decision has worked its way
+through the economy?
 an employment program and a high interest rate both have to answer
 those questions in public. people living with the consequences should
 be able to challenge the assumptions and have the plan revised.

@@ -1,6 +1,6 @@
 # Fiscal Adjustment in Brazil: Budget Decisions and Policy Feedback
 
-**Cycle 4 item 7, revised 2026-12-04.** Source record for
+**Cycle 4 item 7, revised 2026-12-05.** Source record for
 [“Brazil needs railroads before it needs a primary surplus”](../../posts/what-would-trigger-a-fiscal-adjustment-in-brazil.md)
 and an extension of [R5](fiscal-productive-sustainability-source-record.md#r5-fiscal-productive-sustainability-and-model-verification).
 The essay takes a public position on the enacted November adjustment and the
@@ -11,15 +11,18 @@ The dated 2027 budget materials are proposals and projections.
 ## Provenance and Public Sources
 
 The Mutualism discussion “Public spending views comparison” describes the
-October 2026 *Constituição Macroeconômica Simétrica*, including the debt stress
+October 2026 *Symmetrical Macroeconomic Constitution*, including the debt stress
 test, review of the inflation target with advance notice, an uncertain range
 for the neutral real rate, the social costs of alternative choices, and six
 policy postures. “Brazilian Fiscal Adjustment Debate” records the owner's
 question about José Kobori's proposed inflation target and lower interest
-rates. “Branch · Public spending views comparison,” “Gasto obrigatório no
-Brasil,” “Argumentar sobre juros e investimento,” and “Assessing Lara Resende
-Proposal” supply the questions about the budget, the statutory choices, and
-borrowing costs. The standalone constitutional proposal and backtest files
+rates. The revised proposal supports Kobori's direction and would shorten
+the notice period from the current three-year minimum, while retaining a
+public review schedule and advance disclosure of the direction, size, and
+effective date of any change. “Branch · Public spending views comparison,”
+“Gasto obrigatório no Brasil,” “Argumentar sobre juros e investimento,” and
+“Assessing Lara Resende Proposal” supply the questions about the budget, the
+statutory choices, and borrowing costs. The standalone proposal and backtest files
 were unavailable in the conversation record. See the [editorial topic
 map](fourth-cycle-plan.md#macroeconomic-constitution-topic-map) for the full
 exposition and application sequence.

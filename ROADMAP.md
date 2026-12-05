@@ -739,7 +739,7 @@ through [PR #22](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/22)
 and authorized item 1 on 2026-11-29. The cycle calls for eleven
 source-checked blog drafts. The first two come from the existing publication
 sequence. The remaining essays develop topics from the Mutualism conversations,
-including the new companion on the macroeconomic constitution.
+including the new companion on the Symmetrical Macroeconomic Constitution.
 
 1. **[“Marx against the Philosophy of Misery”](posts/marx-against-the-philosophy-of-misery.md)**
    — accepted as a repository draft on 2026-11-29 through
@@ -778,7 +778,7 @@ including the new companion on the macroeconomic constitution.
 7. **[“Brazil needs railroads before it needs a primary surplus”](posts/what-would-trigger-a-fiscal-adjustment-in-brazil.md)** —
    revised draft opposing the November adjustment and the 2023 fiscal framework, with a
    [source record and R5 extension](research/decisions/brazil-fiscal-adjustment-source-record.md).
-   The next essay, **“A symmetric macroeconomic constitution for Brazil,”** gives
+   The next essay, **“The Symmetrical Macroeconomic Constitution for Brazil,”** gives
    the full proposal. The [topic map](research/decisions/fourth-cycle-plan.md#macroeconomic-constitution-topic-map)
    assigns the remaining discussions to the companion and later essays.
 8. **“Industrial policy that can learn from failure.”**
