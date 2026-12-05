@@ -44,23 +44,32 @@
   merged at `b571491c7d08b7e22ea37940092397a8f9eb06ae`. The merge-triggered
   [WordPress run](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46602075341)
   confirmed the approved essay is scheduled for 2026-12-03 at 12:00 CET.
-- **Item 6 authorized:** The [public spending draft](../../posts/the-real-limits-of-public-spending.md)
+- **Item 6 accepted:** The owner approved the [public spending essay](../../posts/the-real-limits-of-public-spending.md)
   and its [source record and initial R5 brief](fiscal-productive-sustainability-source-record.md)
+  on 2026-12-01. Both Validate runs passed on reviewed head
+  `e74546f448b0aba9668804bed127843a43908ab3`.
+  [PR #30](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/30)
+  merged at `8d6598f85f4eb5d0416ed05e5a7a174e99fc017a`. The merge-triggered
+  [WordPress run](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46700620010)
+  confirmed publication is scheduled for 2026-12-04 at 12:00 CET.
+- **Item 7 authorized:** The [Brazil fiscal adjustment draft](../../posts/what-would-trigger-a-fiscal-adjustment-in-brazil.md)
+  and its [source record and R5 extension](brazil-fiscal-adjustment-source-record.md)
   are submitted for owner review.
 - **Entry decision:** The [third-cycle synthesis](third-cycle-synthesis.md) was
   accepted through [PR #21](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/21)
   and merged at `793ad8596ed6c184508b63708bf64768be43fa67`.
-- **Deliverables:** Ten complete blog-essay drafts and a set of research briefs
-  that turn the essays' open questions into projects a later cycle can evaluate.
-  The ten essays include the two previously planned Roadmap pieces and all eight
-  topics drawn from the Mutualism conversations.
+- **Deliverables:** Eleven complete blog essays and a set of research briefs.
+  The added companion to item 7 gives the Symmetrical Macroeconomic Constitution its own
+  exposition. See the [topic map](#macroeconomic-constitution-topic-map) for
+  the scope of each essay and its source conversations.
 
 ## Essay Sequence
 
 Begin with the paired Marx/Proudhon essay. Follow it with the communication essay
 and a separate platform-labor case. Pair temporal sovereignty with the essay on
-revolution. Introduce the economic framework before its Brazilian and European
-applications, then end with the simulator essay. This is an editorial order.
+revolution. Introduce the economic framework, take up Brazil's November law,
+then give the full constitutional proposal before the industrial and European
+applications. End with the simulator essay. This is an editorial order.
 Each essay has its own branch and pull request, and independent drafts can
 advance while another essay's sources are being checked. Titles are working
 titles.
@@ -73,10 +82,36 @@ titles.
 | 4 | **[“temporal sovereignty”](../../posts/temporal-sovereignty.md)** | Trace the Milton Santos passage sampled in Black Pantera's “Continental” to its source. Develop the project's concept of collective power to choose and realize alternative futures, and distinguish regulation, adaptation, and transformation. Attribute Santos's argument separately from the project's reconstruction. Connect it to the Roadmap's “direction without destiny.” | [R4](temporal-sovereignty-source-record.md#r4-temporal-sovereignty-and-institutional-transformation) |
 | 5 | **[“what would a revolution look like now?”](../../posts/what-would-a-revolution-look-like-now.md)** | Separate the seizure or acquisition of political power, changes to property and production, and the durability of new institutions. Compare a small set of trajectories and examine the hypothesis that institutional change can accumulate and be punctuated by ruptures. Explain what cases would challenge the argument. | [R4 extension](revolution-institutional-change-source-record.md#r4-acquisition-transformation-and-survival) |
 | 6 | **[“the real limits of public spending”](../../posts/the-real-limits-of-public-spending.md)** | Introduce the dynamic productive constraint and fiscal-productive sustainability. Explain the near-term demand effect and the lag before investment expands supply, then examine the debt-as-money objection and the roles of distribution, exchange rates, and imports. Distinguish accounting identities from empirical claims. | [R5](fiscal-productive-sustainability-source-record.md#r5-fiscal-productive-sustainability-and-model-verification) |
-| 7 | **“What would actually trigger a fiscal adjustment in Brazil?”** | Explain the proposed *Constituição Macroeconômica Simétrica* through one bounded decision about expanding, restraining, or redirecting spending. Include financing costs, inflation, debt dynamics, and the distribution of costs. Use mandatory spending, debt rollover, the Selic, inflation targets, and the Lara Resende proposal where they bear directly on the chosen decision. Identify exploratory backtests and hypothetical budgets as such. | R5 |
-| 8 | **“Industrial policy that can learn from failure”** | Use a concrete Brazilian bottleneck, such as fertilizers, to examine how public investment and incentives for private investment could be evaluated and revised. Compare one relevant policy mechanism with China or Vietnam. Treat the interpretation of Brazil's *Nova Matriz Econômica*, implementation lags, and effects on trading partners as questions to examine. | R6 |
-| 9 | **“Can Europe replace the infrastructure it uses up?”** | Develop the material-reproduction question through a bounded Eurozone case. Explain what monetary and fiscal institutions can affect, specify how replacement and depreciation would be measured, and identify rival explanations for underinvestment or a maintenance backlog. | R7 |
-| 10 | **“What the economic simulator actually tests”** | Write a standalone essay about what a stock-flow consistent model can establish, using the reported prototype and the distinction between installed capacity and its use. Trace any example to available documentation or inspectable code. Attribute unverified runs to the project notes, explain the gap between accounting closure and an estimated empirical effect, and identify what reproduction must check. | R5 |
+| 7 | **[“Brazil needs railroads before it needs a primary surplus”](../../posts/what-would-trigger-a-fiscal-adjustment-in-brazil.md)** | Oppose the November adjustment and the 2023 spending cap. Evaluate the case for immediate restraint, the squeeze between the cap and the constitutional floors, and the alternative of addressing financing costs and building productive capacity. Engage Krepe, Kobori, Matos, Jones Manoel, and Lara Resende. Apply the project's proposed constitution to the immediate decision. | [R5 extension](brazil-fiscal-adjustment-source-record.md#r5-budget-decisions-and-policy-feedback) |
+| 7 companion | **“The Symmetrical Macroeconomic Constitution for Brazil”** | Give the full proposal. Explain objectives, budget and monetary institutions, the conditions that change policy, the constraints and distributional costs of each posture, democratic oversight, and an implementation path under Brazilian law. Work through an illustrative first budget and explain why the rule may fail. | R5 |
+| 8 | **“Industrial policy that can learn from failure”** | Use fertilizers to explain how direct public investment, development credit, and incentives for private investment affect the same productive constraint. Compare one mechanism with China or Vietnam, and use refining and pharmaceutical inputs as additional examples where their evidence bears on the argument. Treat the interpretation of Brazil's *Nova Matriz Econômica*, implementation lags, and effects on trading partners as questions to examine. | R6 |
+| 9 | **“Can Europe replace the infrastructure it uses up?”** | Develop the material-reproduction question through a bounded Eurozone case. Trace national budget constraints, ECB policy and common facilities, and the maintenance backlog. Compare gross investment, depreciation, and usable capacity, and assess rival explanations for underinvestment. | R7 |
+| 10 | **“What the economic simulator actually tests”** | Write a standalone essay about what a stock-flow consistent model can establish, using the reported prototype and the distinction between installed capacity and its use. Compare a fiscal-confidence-only exercise with scenarios allowing productive capacity and external conditions to change. Trace any example to available documentation or inspectable code. Attribute unverified runs to the project notes, explain the gap between accounting closure and an estimated empirical effect, and identify what reproduction must check. | R5 |
+
+### Macroeconomic Constitution Topic Map
+
+The draft sequence previously gave item 7 one application of the constitution.
+The companion now carries the general proposal before the sectoral,
+international, and modeling applications. The map traces the economic topics
+recovered from the Mutualism project conversations, which serve as working
+notes. Public claims and quantitative examples require their own sources.
+
+| Conversations and topics | Placement |
+| --- | --- |
+| “Mutualismo Cibernético,” “Responder à tese austríaca,” and “Resposta sobre mutualismo cibernético.” Functional finance, bond issuance versus bank money, the household-budget analogy, inflation as a conditional demand and supply outcome, distribution and propensity to spend, investment lags, and fiscal-productive sustainability. | Item 6 establishes the mechanics. Item 7 draws on the financing distinction and the difference between cutting present demand and building supply. The constitution companion states the framework's functional-finance and mutualist commitments without repeating the accounting walkthrough. |
+| “Brazilian Fiscal Adjustment Debate,” “Argumentar sobre juros e investimento,” “Assessing Lara Resende Proposal,” and “Gasto obrigatório no Brasil.” Primary versus nominal results, interest costs and indexation, rollover and reserve buffers, spending rigidity and ageing, the health and education floors, the 2023 cap, the inflation target, and Lara Resende's and Kobori's proposals. | Item 7 applies these arguments to the November law. The companion develops debt management, scheduled inflation-target reviews and shorter advance notice with a published direction, magnitude, and effective date, operational discretion, and alternatives to squeezing rights and investment. |
+| “Public spending views comparison.” The post-1999 macroeconomic tripod, the conservative credibility–premium–exchange-rate channel and its developmental rival, the interest–growth differential and feasible debt-stabilizing balance, debt trajectories under stress, and the distribution of unemployment, wage, inflation, service, and debt-service costs. | The companion gives the strongest case for each causal account and a common test for fiscal and monetary choices. The simulator essay uses these rival channels to motivate scenarios and limitations. |
+| “Public spending views comparison” and “Mutualismo Cibernético.” Expansion, recomposition, selective cooling, debt consolidation, stagflation, and external or funding emergencies. Cyclical triggers, reserve adequacy, high-frequency overrides, automatic stabilizers and a job guarantee, who sets targets, how an uncertain neutral rate informs decisions, public reporting, democratic revision, and disconfirming conditions. | The companion gives the complete decision framework, with examples of escalation and exit. Item 7 shows its practical conclusion for November. The simulator essay treats the thresholds and historical results as unreproduced hypotheses and asks whether they improve on simpler rules using information available at the time. |
+| “Brazilian Public Spending Strategy,” “Lula Monetary Fiscal Expansion,” and “Branch · Public spending views comparison.” A hypothetical Jones Manoel governing program, different paths for coordinating the Treasury and BCB, a nominal anchor and mandates, sequencing of rate cuts, reserves and possible capital-flow measures, scrutiny of credit and of investment disruptions, and paths under different congressional constraints. | The companion compares ways to give development and employment decision weight while keeping a credible price objective and explicit external safeguards. Distinguish officeholder proposals, exploratory scenarios, and the project's preferences. |
+| “Branch · Public spending views comparison” and “Gasto obrigatório no Brasil.” Trade-offs among proposed 2027 budgets and a stylized first year of a future government, explicit decisions about tax expenditure and sunsets, high incomes and capital income, tax compliance, revenue timing, pensions and ageing, Tarifa Zero, the job guarantee, social spending, and infrastructure. Distinguish executive acts, ordinary and complementary laws, constitutional amendments, and room under the existing budget. | Give the companion one internally consistent worked budget with a comparable alternative and explain incidence and implementation. Place the itemized measures, forecast vintages, slippage, timing, and legal requirements in its source record. Historical candidate programs and hypothetical budgets are separate from appropriations or current government plans. |
+| “Responder sobre inflação estrutural,” “Lula Monetary Fiscal Expansion,” and “Brazilian Public Spending Strategy.” Structural inflation, dependence on specific imports versus total openness, fertilizers, refining and active pharmaceutical ingredients, commodity and exchange-rate shocks, direct investment versus incentives, industrial policy in China and Vietnam, disputed readings of Brazil's *Nova Matriz Econômica*, and the warning from firm-level examples that different interventions have different outcomes. | Item 8 makes the sectoral mechanism concrete through fertilizers and continuous evaluation. Bring in other sectors or Brazil's earlier interventions where they test what counts as productive learning. The companion explains why bottleneck relief and external capacity belong in macro policy. |
+| “Eurozone Policy Separation Analysis” and the temporal-sovereignty exchange in “Origem da citação Continental.” A monetary authority and national fiscal authorities with different powers, gross investment versus maintenance and depreciation, and what public capacity must exist for decisions about the future to be real. | Item 9 applies the framework to the replacement of European infrastructure. Distinguish euro-area financing constraints from Brazil's own-currency setting and address investment needs, domestic policy, and execution as rival sources of underinvestment. |
+| “Mutualismo Cibernético,” “Public spending views comparison,” and “Responder sobre inflação estrutural.” The reported five-sector SFC prototype, fiscal-productive sustainability, financial versus physical capital accounts, uncertainty about capacity utilization, four-year confidence and productive-investment scenarios, annual backtests since redemocratization, vintage timing, the 2008–09 failure mode, and reserve buffers in comparisons of currency stress. | Item 10 distinguishes identities, calibration, empirical comparison, and scenarios. Recover the executable package if available, keep the illustrative confidence exercise and historical backtests separate, and compare the proposed feedback rule against simpler baselines before making claims of improvement. |
+
+The companion uses the original constitutional proposal and its reported
+extension as an idea record. Standalone files and executable backtests are
+still to be recovered. The two drafts titled v2.1 have separate provenance
+and are already distinguished in the [item 6 record](fiscal-productive-sustainability-source-record.md#working-drafts-and-public-sources).
 
 ### Editorial Acceptance
 
@@ -112,7 +147,7 @@ work reveals a distinct question, and record the reason in the handoff.
 | **[R2. Communication topology and receiver observability](communication-topology-observability-brief.md)** | 2 | Preserve the third-cycle handoff as a prospective pilot brief. Ask whether independently dated sender and receiving acts can be documented across a fixed intended receiver set. List candidate public channels, source-access risks, and the future decisions on intake, follow-up, and feasibility. Keep the topology and causal-ordering questions for a subsequent design informed by the pilot. |
 | **[R3. Platforms, labor, and structural change](uber-platform-labor-source-record.md#r3-platforms-labor-and-structural-change)** | 3 | Lay out a chronology and a comparison that can distinguish labor absorption from reinforcement of deindustrialization. Specify separate firm-account, worker-income, and sectoral measures, with an initial inventory of public sources and their coverage. |
 | **[R4. Temporal sovereignty and institutional transformation](temporal-sovereignty-source-record.md#r4-temporal-sovereignty-and-institutional-transformation)** | 4, 5 | Define what would count as a collective ability to revise goals and realize alternatives. The [historical extension](revolution-institutional-change-source-record.md#r4-acquisition-transformation-and-survival) distinguishes acquisition of power, changes in how it is reproduced, and institutional durability, with cases selected by an explicit rule. |
-| **[R5. Fiscal-productive sustainability and model verification](fiscal-productive-sustainability-source-record.md#r5-fiscal-productive-sustainability-and-model-verification)** | 6, 7, 10 | Separate the simulator's accounting checks from tests of the capacity, inflation, exchange-rate, and fiscal mechanisms. Identify files and inputs needed for a later reproduction, candidate Brazilian data and policy comparisons, and a baseline that could outperform the proposed feedback rule. |
+| **[R5. Fiscal-productive sustainability and model verification](fiscal-productive-sustainability-source-record.md#r5-fiscal-productive-sustainability-and-model-verification)** | 6, 7 and companion, 10 | Separate the simulator's accounting checks from tests of the capacity, inflation, exchange-rate, and fiscal mechanisms. Identify files and inputs needed for a later reproduction, candidate Brazilian data and policy comparisons, and a baseline that could outperform the proposed feedback rule. |
 | **R6. Adaptive industrial policy** | 8 | Choose a candidate sector or bottleneck, specify a dated intervention and observable capacity outcome, and outline a comparison of public provision and private-investment incentives that can distinguish delivery problems from a flawed policy mechanism. |
 | **R7. Eurozone material reproduction** | 9 | Specify one asset class and an initial comparison across jurisdictions or periods. Separate gross investment, depreciation, maintenance, and observed service capacity. Identify the evidence needed to distinguish fiscal and monetary constraints from domestic policy or implementation limits. |
 
@@ -150,8 +185,8 @@ selection.
 
 ## Completion Criteria
 
-1. The owner accepts all ten complete essay drafts, with their source records
-   and preview checks. The ten topics receive ten essays.
+1. The owner accepts all eleven complete essay drafts, with their source records
+   and preview checks.
 2. The owner accepts the research briefs and a prioritized handoff. Every essay
    links to the project questions it motivates, and each proposed project has
    a concrete first step and a decision that step can inform.
@@ -163,13 +198,14 @@ selection.
 
 ## Conclusions and Next Steps
 
-The proposed cycle turns ten writing topics into reviewable essays and gives
+The cycle turns the Mutualism discussions into reviewable essays and gives
 later research cycles a prioritized set of projects with bounded first steps.
 It carries the ASF observability question forward as a design brief and connects
 the newer Mutualism arguments to specific textual, comparative, and model
 questions. Empirical confidence stays tied to the evidence in the claim registry.
 
-The owner accepted items 1 through 4 and authorized their releases.
-The next action is owner review of the revolution draft, its source checks,
-and the historical extension to R4. R2 registration and execution remain in
-the later-cycle queue under the [cycle and item workflow](../../docs/WORKFLOW.md).
+The owner accepted items 1 through 6 and authorized their releases.
+The next action is owner review of the revised essay on Brazil's fiscal rules
+and the proposed sequence for the constitutional exposition and applications.
+R2 registration and execution remain in the later-cycle queue under the
+[cycle and item workflow](../../docs/WORKFLOW.md).
