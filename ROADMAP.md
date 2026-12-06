@@ -794,12 +794,14 @@ including the new companion on the Symmetrical Macroeconomic Constitution.
 8. **[“industrial policy that can learn from failure”](posts/industrial-policy-that-can-learn-from-failure.md)** —
    accepted on 2026-12-06 through [PR #33](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/33),
    with an [R6 brief on usable capacity and delivery](research/decisions/adaptive-industrial-policy-source-record.md).
-   The [merge-triggered WordPress job](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47668234676)
-   verified the approved revision and confirmed the scheduled publication
+   The approved [commissioning correction in PR #34](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/34)
+   updated the same scheduled post. The [WordPress job](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47675557857)
+   verified the corrected revision and confirmed publication is scheduled
    for 2026-12-08 at 12:00 CET.
 9. **[“can Europe replace the infrastructure it uses up?”](posts/can-europe-replace-the-infrastructure-it-uses-up.md)** —
-   draft on rail renewal in the euro area, with an
-   [R7 brief on rail service and infrastructure renewal](research/decisions/eurozone-material-reproduction-source-record.md).
+   application of the Symmetrical Macroeconomic Constitution to the euro
+   area's monetary and fiscal split, with an
+   [R7 brief on rail renewal and long-term financing](research/decisions/eurozone-material-reproduction-source-record.md).
 10. **“What the economic simulator actually tests.”**
 
 Research design is the other Cycle 4 deliverable. The essays feed project
