@@ -776,11 +776,17 @@ including the new companion on the Symmetrical Macroeconomic Constitution.
    [WordPress confirmed publication is scheduled](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/46700620010)
    for 2026-12-04 at 12:00 CET.
 7. **[“Brazil needs railroads before it needs a primary surplus”](posts/what-would-trigger-a-fiscal-adjustment-in-brazil.md)** —
-   revised draft opposing the November adjustment and the 2023 fiscal framework, with a
+   accepted on 2026-12-05 through [PR #31](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/31),
+   opposing the November adjustment and the 2023 fiscal framework, with a
    [source record and R5 extension](research/decisions/brazil-fiscal-adjustment-source-record.md).
-   The next essay, **“The Symmetrical Macroeconomic Constitution for Brazil,”** gives
-   the full proposal. The [topic map](research/decisions/fourth-cycle-plan.md#macroeconomic-constitution-topic-map)
-   assigns the remaining discussions to the companion and later essays.
+   The [merge-triggered WordPress job](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47453955024)
+   verified the approved revision and confirmed the scheduled publication
+   for 2026-12-06 at 12:00 CET.
+   The companion, **[“The Symmetrical Macroeconomic Constitution for Brazil”](posts/the-symmetrical-macroeconomic-constitution-for-brazil.md)**,
+   gives the full proposal, with a
+   [worked budget and R5 extension](research/decisions/symmetrical-macroeconomic-constitution-source-record.md).
+   The [topic map](research/decisions/fourth-cycle-plan.md#macroeconomic-constitution-topic-map)
+   assigns the remaining discussions across the essays.
 8. **“Industrial policy that can learn from failure.”**
 9. **“Can Europe replace the infrastructure it uses up?”**
 10. **“What the economic simulator actually tests.”**
