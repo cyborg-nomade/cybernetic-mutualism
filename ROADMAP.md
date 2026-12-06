@@ -799,10 +799,16 @@ including the new companion on the Symmetrical Macroeconomic Constitution.
    verified the corrected revision and confirmed publication is scheduled
    for 2026-12-08 at 12:00 CET.
 9. **[“can Europe replace the infrastructure it uses up?”](posts/can-europe-replace-the-infrastructure-it-uses-up.md)** —
-   application of the Symmetrical Macroeconomic Constitution to the euro
+   accepted on 2026-12-06 through [PR #35](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/35).
+   Applies the Symmetrical Macroeconomic Constitution to the euro
    area's monetary and fiscal split, with an
    [R7 brief on rail renewal and long-term financing](research/decisions/eurozone-material-reproduction-source-record.md).
-10. **“What the economic simulator actually tests.”**
+   The [WordPress job](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47682130794)
+   verified the approved revision and confirmed publication is scheduled
+   for 2026-12-09 at 12:00 CET.
+10. **[“what the economic simulator actually tests”](posts/what-the-economic-simulator-actually-tests.md)** —
+    draft distinguishing accounting closure, productive capacity, and
+    policy evidence, with an [R5 verification brief](research/decisions/economic-simulator-source-record.md).
 
 Research design is the other Cycle 4 deliverable. The essays feed project
 briefs that identify questions, rivals, candidate sources, and first tests.
