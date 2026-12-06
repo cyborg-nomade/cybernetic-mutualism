@@ -1,8 +1,7 @@
 # The Economic Simulator: Source Record and Verification
 
-**Cycle 4 item 10, 2026-12-06.** Source record for the
-[essay](../../posts/what-the-economic-simulator-actually-tests.md) and
-an extension of the [R5 research brief](fiscal-productive-sustainability-source-record.md).
+**Cycle 4 item 10, 2026-12-06.** Research record and redevelopment handoff
+extending the [R5 research brief](fiscal-productive-sustainability-source-record.md).
 The evidence has three distinct origins: a reported stock-flow consistent
 prototype, an illustrative four-year exercise with assumed growth paths,
 and a separate historical exercise applying a proposed fiscal and monetary
@@ -139,6 +138,39 @@ affects workers and service users as well as prices and funding.
 An observed match between a recommendation and the action actually
 taken cannot identify the effect of the unchosen policy.
 
+## Redevelopment and Publication
+
+The next research item should deliver an executable model and a results
+release. Retain the prototype, confidence comparison, and historical
+rule exercise as separate lines of evidence.
+
+1. **Check for the original package.** Use the filenames and conversation
+   references above for one bounded archive check. If the package is
+   recovered, freeze the code and inputs and rerun the reference and
+   effective-development cases. Compare period, units, output, capacity,
+   and utilization against the recorded figures. Otherwise, record the
+   recovery outcome and proceed with an independently specified model.
+2. **Redevelop a minimal baseline.** Specify the institutional sectors,
+   initial balance sheets, transaction flows, valuations, and timing.
+   Keep work in progress, commissioned capital, usable capacity, and
+   delivered output distinct. Implement a baseline with one productive
+   bottleneck and tests for financial closure and physical accumulation.
+   Commit the assumptions, input versions, run command, and reproducible
+   outputs alongside the code. Start with transparent illustrative inputs,
+   then reconcile any calibration to observed Brazilian series.
+3. **Run comparisons that can change the conclusion.** Cross easier and
+   stressed financing with the reference and bottleneck-investment
+   budgets. Compare a fixed-policy baseline with the adaptive rule under
+   the same shocks. Report when altered lags, import requirements,
+   utilization or financing terms reverse the ranking. Keep real-time
+   historical testing separate from what an illustrative run establishes.
+4. **Publish the verified findings.** Release the runnable model, input
+   snapshots or retrieval instructions, test and scenario output, and a
+   results note that states what was reproduced, which mechanisms the
+   scenarios expose, and which claims require empirical validation.
+   Prepare a public results post for review using the verified release,
+   including negative or inconclusive findings that affect the claim.
+
 ## Conclusions and Next Steps
 
 The surviving records support a distinction between financial closure,
@@ -149,9 +181,9 @@ and the surviving utilization figures expose a definition or
 reconciliation question. The historical records establish that
 pre-meeting evidence of weakness existed in January 2009. They do
 not validate the policy override. This extends R5 by identifying
-separate recovery, accounting, and historical checks. First recover
-a copy of the exact prototype and use its price basis, time index,
-and raw output to reproduce a single reference and development run.
-In parallel, recover the original releases available before the
-January Copom meeting and compare the candidate switch with a
-simple rule on the same decision dates.
+separate recovery, accounting, and historical checks. Start with the
+bounded package check and the specification of a minimal executable
+baseline. If the original is recovered, use its price basis, time index,
+and raw outputs to test the reported reference and development runs.
+Carry the results forward to the planned research release once their
+conditions and limits can be reproduced.

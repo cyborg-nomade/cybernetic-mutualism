@@ -736,7 +736,7 @@ remain unreached; cycle closure supplies no new evidence or confidence increase.
 
 The owner approved the [fourth-cycle plan](research/decisions/fourth-cycle-plan.md)
 through [PR #22](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/22)
-and authorized item 1 on 2026-11-29. The cycle calls for eleven
+and authorized item 1 on 2026-11-29. The revised cycle calls for ten
 source-checked blog drafts. The first two come from the existing publication
 sequence. The remaining essays develop topics from the Mutualism conversations,
 including the new companion on the Symmetrical Macroeconomic Constitution.
@@ -806,13 +806,17 @@ including the new companion on the Symmetrical Macroeconomic Constitution.
    The [WordPress job](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47682130794)
    verified the approved revision and confirmed publication is scheduled
    for 2026-12-09 at 12:00 CET.
-10. **[“what the economic simulator actually tests”](posts/what-the-economic-simulator-actually-tests.md)** —
-    draft distinguishing accounting closure, productive capacity, and
-    policy evidence, with an [R5 verification brief](research/decisions/economic-simulator-source-record.md).
+10. **[Economic simulator research brief](research/decisions/economic-simulator-source-record.md)** —
+    the owner withdrew the standalone essay on 2026-12-06 and retained
+    the research in [PR #36](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/36).
+    The [redevelopment and publication handoff](research/decisions/economic-simulator-source-record.md#redevelopment-and-publication)
+    starts with an executable baseline and ends with a reviewable results
+    release and public account of the verified findings.
 
 Research design is the other Cycle 4 deliverable. The essays feed project
 briefs that identify questions, rivals, candidate sources, and first tests.
-The cycle closes with eleven accepted drafts and a prioritized research handoff.
+Item 10 is the last planned item. All ten essays have been accepted.
+Formal closure requires acceptance of the research briefs and a prioritized handoff.
 The R2 observability brief is writing and design. Formal preregistration,
 any necessary capture code, and intake through the feasibility decision are
 separate later-cycle items, alongside model reproduction and new empirical
