@@ -1,6 +1,6 @@
 # Adaptive Industrial Policy: Fertilizer Capacity and Delivery
 
-**Cycle 4 item 8, 2026-12-06.** Source record for the
+**Cycle 4 item 8, 2026-12-06. Revised after review of ANSA’s Q2 accounts.** Source record for the
 [essay](../../posts/industrial-policy-that-can-learn-from-failure.md) and
 the R6 research brief. It applies the
 [Symmetrical Macroeconomic Constitution](symmetrical-macroeconomic-constitution-source-record.md)
@@ -25,6 +25,7 @@ observations of plant performance.
 | --- | --- |
 | ANSA, [2020 annual accounts](https://petrobras.com.br/documents/2677942/9212065/Relatorio%20da%20Administracao%20e%20DFs%202020_Emissao_23.02.2021.pdf?download=true#page=18) and [second-quarter 2025 financial statements](https://petrobras.com.br/documents/2677942/9212071/20250630_ANSA-DF2TRI2025.pdf?download=true#page=11), note 1 | Petrobras approved hibernation in January 2020, citing projected losses. The June 6, 2024 restart authorization included maintenance, critical materials, and hiring former staff. The industrialization-by-order arrangement uses refinery asphalt residue (RASF) owned by Petrobras. Evaluate it at a defensible opportunity cost, irrespective of how much cash changes hands inside the group. ANSA is a distinct case from plants using natural gas. |
 | Petrobras, [court-approved worker recall agreement](https://agencia.petrobras.com.br/pt/w/negocio/tst-homologa-acordo-para-convocacao-de-ex-trabalhadores-da-ansa) and [April 30, 2026 urea announcement](https://agencia.petrobras.com.br/w/negocio/petrobras-inicia-produ%C3%A7%C3%A3o-de-ureia-na-ansa-em-arauc%C3%A1ria-pr-) | The former describes approximately 250 specialized former workers to be called back and an admission process, without establishing how many ultimately returned. The latter reports first urea production since hibernation and annual design capacity of 720,000 tonnes of urea, roughly 8% of its stated national market. The same release reports the returns in Bahia and Sergipe and gives a planned start date for Três Lagoas. None of those prospective shares measures sustained plant utilization or additional sales. |
+| ANSA, [June 2026 financial statements, p. 10, note 1](https://araucarianitrogenados.com.br/documents/38533378/0/ANSA%2B-%2BDFP%2B-%2B2T26.pdf/c6798670-eff5-ef31-337e-6c8bffa44019?download=true&t=1788265094000&version=1.0#page=10), and independent review, p. 29 | ANSA records 24 tonnes of urea on April 29. The compressor failed again on April 30, the date of the parent company’s first-production announcement. The failure stopped urea and anhydrous ammonia production. The separate ARLA 32 line continued to use externally produced automotive-grade urea. The joint technical commission recommended replacement equipment incorporating revised specifications. The accounts forecast a return from December 2026. Sustained production and buyer deliveries following the repair were unverified as of December 6. |
 | BCB, [June 2026 Monetary Policy Report](https://www.bcb.gov.br/content/ri/relatorioinflacao/202606/rpm202606p.pdf#page=50), graphs 14 and 15 and the accompanying discussion, and Conab, [2026 Agrologistics Yearbook](https://www.gov.br/conab/pt-br/atuacao/logistica/anuario-agrologistico/anuario-agrologistico-2026#page=33) | The BCB reports that the Middle East accounted for about 34% of traded urea globally. Its country composition for Brazilian imports is by value across fertilizer groups. The report's reference price for granular urea delivered to Brazil rose by 50% in May relative to the January–February average. Conab also reports quantities. Neither series measures farm-level payment, national nutrient availability, or pass-through to consumer prices. |
 | MDIC, [National Fertilizer Plan](https://www.gov.br/mdic/pt-br/assuntos/sdic/confert/pnf) and [Law 15.496/2026](https://www2.camara.leg.br/legin/fed/lei/2026/lei-15496-3-setembro-2026-799882-publicacaooriginal-181191-pl.html), arts. 3–6 | The plan distinguishes nutrients, types of production, and input efficiency. The law authorizes financing with eligibility criteria, phases in a Brazilian-product blending requirement in July 2027, provides for adjustment and regulatory-impact analysis, and provides for reporting and evaluation. The [veto docket](https://www.congressonacional.leg.br/materias/vetos/-/veto/detalhe/18609) records the partial veto of a restriction on defining Brazilian fertilizers. Classify domestic processing and domestic sourcing separately. Estimate effects only after checking the implementation in force. |
 | BNDES, [fertilizer credit announcement, November 24, 2026](https://agenciadenoticias.bndes.gov.br/noticia/BNDES-ja-aprovou-R%24-83-bilhoes-em-credito-para-producao-de-fertilizantes-no-Brasil/) | Reports R$8.3 billion approved since 2023 and R$3.7 billion in 2026 through October, in a portfolio covering innovation, plants, and mining. Approval, signature, disbursement, additional private investment, and commercial deliveries are separate events. The announcement gives no estimate of the additional capacity purchased by the portfolio. |
@@ -38,8 +39,10 @@ observations of plant performance.
 ## R6 Brief: Recovering Usable Urea Supply
 
 **Intervention and outcome.** Use the June 2024 authorization to reactivate
-ANSA as the decision and the April 2026 first production as a commissioning
-milestone. The outcome is tonnes of saleable agricultural-grade urea
+ANSA as the decision and the April 2026 batch and next-day failure as
+separate commissioning events. Verify equipment replacement, acceptance
+testing, and sustained urea and ammonia output after the repair before
+counting available capacity. The outcome is tonnes of saleable agricultural-grade urea
 actually received by domestic buyers within their planting purchase
 window, with an estimate of volume available under a specified import
 disruption. Measure commercial output, dispatched volume, and confirmed
@@ -89,11 +92,14 @@ effects and a plant's insurance value in infrequent bad seasons.
 
 The cases establish that feedstock, industrial labor, maintenance, and
 distribution need separate decisions even when a plant is already built.
-ANSA's first output establishes a restart. Its sustained delivery, net
-social costs, and insurance value remain open. R6 now supplies a way to
+ANSA's first batch establishes that the line could make urea before the
+compressor failure interrupted production. Whether the repair restored
+sustained output, and whether that output reached buyers, remain open
+alongside net social costs and insurance value. R6 now supplies a way to
 test whether a particular capacity project advances the wider program's
 claim about relieving real constraints, alongside a comparable
 trade-and-storage alternative. The next step is to recover dated ANSA
-commissioning, output, and dispatch records, link them to the relevant
-buying season and regional imports, and test whether the delivered volume
+repair, recommissioning, sustained output, dispatch, and buyer receipt
+records, link them to the relevant buying season and regional imports,
+and test whether the delivered volume
 and its timing support the proposed comparison at all.
