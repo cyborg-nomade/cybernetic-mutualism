@@ -121,15 +121,17 @@ constraint despite verified delivery calls for examination of demand,
 dispatch, and complementary assets. Without dates and comparable outcomes,
 stop at feasibility.
 
-The prototype track starts with retrieval of the reported v0.1 package and
-versioned inputs. For item 10, reproduce the reported scenarios with unit
-and balance conventions recorded, verify financial balance-sheet identities
-and physical capital accumulation separately, then test sensitivity to
-investment lags, import dependence, and the rule used to react to inflation.
-Compare with a no-response baseline under common assumptions. Successful
-accounting reproduction would establish consistency under those assumptions.
-Economic magnitudes and policy success require calibration or independent
-evidence. The file recovery and simulation remain separate from this draft.
+The [item 10 verification brief](economic-simulator-source-record.md#redevelopment-and-publication)
+records the evidence and hands off redevelopment and publication as a
+later research item. Attempt to recover the reported v0.1 package and
+develop a minimal executable baseline under independently documented
+assumptions either way. Verify financial balance-sheet identities and
+physical capital accumulation separately. Then test sensitivity to
+investment lags, import dependence, and the rule used to react to
+inflation against a no-response baseline under common assumptions.
+Successful accounting reproduction would establish consistency under
+those assumptions. Economic magnitudes and policy success require
+calibration or independent evidence.
 
 ## Conclusions and Next Steps
 
