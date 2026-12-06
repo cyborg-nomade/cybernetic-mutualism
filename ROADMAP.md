@@ -783,11 +783,17 @@ including the new companion on the Symmetrical Macroeconomic Constitution.
    verified the approved revision and confirmed the scheduled publication
    for 2026-12-06 at 12:00 CET.
    The companion, **[“The Symmetrical Macroeconomic Constitution for Brazil”](posts/the-symmetrical-macroeconomic-constitution-for-brazil.md)**,
-   gives the full proposal, with a
+   was accepted on 2026-12-06 through [PR #32](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/32),
+   with a
    [worked budget and R5 extension](research/decisions/symmetrical-macroeconomic-constitution-source-record.md).
+   The [merge-triggered WordPress job](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47628665380)
+   verified the approved revision and confirmed the scheduled publication
+   for 2026-12-07 at 12:00 CET.
    The [topic map](research/decisions/fourth-cycle-plan.md#macroeconomic-constitution-topic-map)
    assigns the remaining discussions across the essays.
-8. **“Industrial policy that can learn from failure.”**
+8. **[“industrial policy that can learn from failure”](posts/industrial-policy-that-can-learn-from-failure.md)** —
+   draft on the Araucária fertilizer restart, with an
+   [R6 brief on usable capacity and delivery](research/decisions/adaptive-industrial-policy-source-record.md).
 9. **“Can Europe replace the infrastructure it uses up?”**
 10. **“What the economic simulator actually tests.”**
 
