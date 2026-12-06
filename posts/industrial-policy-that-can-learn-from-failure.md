@@ -7,12 +7,19 @@ excerpt = "Brazil's fertilizer plants show what a government can do about a supp
 
 # industrial policy that can learn from failure
 
-in April, a fertilizer factory in Araucária made urea again. Petrobras
-had kept the plant idle since 2020. to restart it, the company had to
-repair the equipment, recover a crew that knew how to run it, and
-arrange for the refinery next door to supply the residue the plant
-uses to make ammonia. the factory had been there the whole time. the
-ability to produce fertilizer had to be put back together.[^restart]
+on April 29, a fertilizer factory in Araucária made 24 tonnes of
+urea. the next day its oxygen compressor caught fire again, halting
+urea and ammonia production. a joint Petrobras–ANSA commission
+recommended replacement equipment with revised specifications.
+ANSA's accounts forecast a return starting in December. the first
+batch showed the plant could make urea. farmers need to know it can
+keep making it and get it to them before planting.[^restart]
+
+Petrobras had kept the plant idle since 2020. getting as far as that
+first batch took repairs, a crew that knew how to run the equipment,
+and an arrangement for the refinery next door to supply the residue
+the plant uses to make ammonia. the factory had been there the whole
+time. the ability to supply fertilizer had to be put back together.
 
 that spring, the price of imported urea rose sharply. the central bank
 traced the shock to a world market in which the Middle East supplies
@@ -74,14 +81,16 @@ fertilizer subsidiary could commit the feedstock and have the plant
 refurbished. it could also let the plant go idle, and it did. the
 company expected to keep losing money when it closed the plant. it
 approved the restart in 2024. by the time the first urea came out in
-2026, the recovery of an existing factory had taken nearly two years.
+2026, bringing an existing factory even to that point had taken
+nearly two years.
 the court-approved agreement to call back former operators shows what
 one of those decisions can destroy. the workers had spent years
 learning equipment the company could still list as an asset after
-dismissing them. the plant's return is a good reason to keep
-industrial options open. how often it can run, what it costs, and how
-much reaches domestic buyers through another bad season will decide
-how valuable that option is.
+dismissing them. the interrupted restart shows how much work it
+takes to keep an industrial option open. whether the repair restores
+production, what it costs to keep the plant running, and how much
+reaches buyers through another bad season will decide what that option
+is worth.
 
 development credit gives the state a different lever. a long-term BNDES
 loan can make a refinery connection, a storage terminal, or a new
@@ -200,7 +209,7 @@ the people who know how those arrangements work the power to revise
 them. we are paying for another way to get through the next shock.
 a factory is worth defending when it gives us one.
 
-[^restart]: [ANSA's account of hibernation](https://petrobras.com.br/documents/2677942/9212065/Relatorio%20da%20Administracao%20e%20DFs%202020_Emissao_23.02.2021.pdf?download=true#page=18), [its report on the restart decision and feedstock arrangement](https://petrobras.com.br/documents/2677942/9212071/20250630_ANSA-DF2TRI2025.pdf?download=true#page=11), [the agreement to recall former operators](https://agencia.petrobras.com.br/pt/w/negocio/tst-homologa-acordo-para-convocacao-de-ex-trabalhadores-da-ansa), and [Petrobras's April restart announcement](https://agencia.petrobras.com.br/w/negocio/petrobras-inicia-produ%C3%A7%C3%A3o-de-ureia-na-ansa-em-arauc%C3%A1ria-pr-). first production establishes a restart. the capacity figures in the announcement describe what the plant is designed to produce over a year.
+[^restart]: [ANSA's account of hibernation](https://petrobras.com.br/documents/2677942/9212065/Relatorio%20da%20Administracao%20e%20DFs%202020_Emissao_23.02.2021.pdf?download=true#page=18), [its report on the restart decision and feedstock arrangement](https://petrobras.com.br/documents/2677942/9212071/20250630_ANSA-DF2TRI2025.pdf?download=true#page=11), [the agreement to recall former operators](https://agencia.petrobras.com.br/pt/w/negocio/tst-homologa-acordo-para-convocacao-de-ex-trabalhadores-da-ansa), and [ANSA's June 2026 accounts, p. 10](https://araucarianitrogenados.com.br/documents/38533378/0/ANSA%2B-%2BDFP%2B-%2B2T26.pdf/c6798670-eff5-ef31-337e-6c8bffa44019?download=true&t=1788265094000&version=1.0#page=10). the accounts date the first batch and document the ensuing shutdown. December was the projected start of a return to operation.
 
 [^shock]: [Banco Central do Brasil's June 2026 Monetary Policy Report](https://www.bcb.gov.br/content/ri/relatorioinflacao/202606/rpm202606p.pdf#page=50), graphs 14 and 15 and the accompanying discussion. these are trade data and import prices. they establish exposure, with the effects on farm costs, production, and grocery prices depending on timing and pass-through.
 
