@@ -12,12 +12,15 @@ lists are permitted in those files when they improve precision or readability.
 
 ## Approved blog drafts
 
-Treat the owner's approval of an essay PR as approval to publish the reviewed
-Markdown on WordPress. Check the approved head and its validation, merge that
-revision, and verify publication for each essay changed by the PR. Use the
-[publishing runbook](docs/PUBLISHING.md) for confirmed schedules and recovery
-from a failed automatic run. Honor any timing or publication exception in the
-owner's approval.
+Check the approved head and its validation, then merge the reviewed revision.
+During the Cycle 5 publication pause, queue approved Markdown for the new blog.
+Owner approval of an essay PR during this period authorizes the merge and
+preserves the reviewed revision for release.
+
+At cutover, use the new blog's release workflow. Follow the [WordPress
+publishing runbook](docs/PUBLISHING.md) for the final manifesto repost and
+other explicitly approved WordPress actions. Honor the owner's timing and
+publication instructions and verify the resulting public URLs or schedules.
 
 ## Research artifact conclusions
 

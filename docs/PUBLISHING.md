@@ -1,14 +1,28 @@
 # publishing to antinomia imediata
 
+## Cycle 5 publication pause
+
+WordPress publication is on hold until the relaunch. The GitHub workflow
+**Publish to WordPress** was disabled on December 7, 2026. A merged essay
+belongs in the new site's release queue at its approved revision. The
+manual procedure below applies to publication explicitly authorized by
+the owner, including the final WordPress manifesto repost at cutover.
+
+WordPress executes its own schedules. Check pending entries directly
+before their scheduled release and preserve their approved revisions and
+original dates when moving them into the new site's queue. Record the
+status and destination of any public essay the owner chooses to withdraw.
+
 ## outcome
 
 Markdown in this repository is the source of truth. A local command or a manual
 GitHub Actions run converts one document to HTML and creates or updates a post on
 [Antinomia Imediata](https://antinomiaimediata.wordpress.com/).
 
-An essay PR approved and merged by the repository owner publishes its
-reviewed essay files. Local publication and manual GitHub runs default to a
-WordPress draft, and the manual workflow defaults to a dry run.
+Before the Cycle 5 pause, an essay PR approved and merged by the repository
+owner published its reviewed essay files. Local publication and manual
+GitHub runs default to a WordPress draft, and the manual workflow defaults
+to a dry run.
 
 ## architecture
 
