@@ -165,8 +165,8 @@ h1 { margin: 0; font: 700 clamp(1.65rem, 3.05vw, 2.85rem)/1.13 var(--mono); lett
 .archive-month summary, .text-nav summary { font-weight: 650; }
 .archive-month ul, .text-nav ul { list-style: none; margin: .35rem 0 0; padding: 0; }
 .archive-month li + li, .text-nav li + li { margin-top: .35rem; }
-.archive-month a { overflow-wrap: break-word; }
-.archive-month a span { color: var(--muted); }
+.archive-month li { overflow-wrap: break-word; }
+.archive-status { color: var(--muted); }
 .text-nav { position: sticky; top: 1rem; border-left: 1px solid var(--fine); padding-left: .8rem; }
 .text-nav nav { margin-top: .45rem; }
 .site-footer { margin-top: 3rem; padding-block: 1.2rem; border-top: 1px solid var(--fine); font: .82rem/1.4 var(--mono); }

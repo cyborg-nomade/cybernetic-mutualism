@@ -46,6 +46,7 @@ const formatMonth = (month: string) => lowerCase(dateFormat.format(new Date(`${m
 
 <nav class="post-archive" aria-label={copy.posts} data-post-archive>
   <h2>{copy.posts}</h2>
+  <p class="archive-status">{copy.queued}</p>
   <div class="archive-filters">
     <label>{copy.month}
       <select data-archive-filter="month">
@@ -73,9 +74,9 @@ const formatMonth = (month: string) => lowerCase(dateFormat.format(new Date(`${m
         {posts.map((post) => {
           const item = metadata[post.wordpressId];
           const sample = post.wordpressId === 4279 || post.wordpressId === 4281;
-          const href = sample ? previewLink(Astro.url.pathname, post.proposedPaths[copy.lang]) : post.wordpressUrl;
+          const label = lowerCase(item.titles[languageIndex]);
           return <li data-archive-entry data-category={item.category} data-tags={item.tags.join(" ")}>
-            <a href={href} data-preview-link={sample || undefined}>{lowerCase(item.titles[languageIndex])}{!sample && <span aria-hidden="true"> ↗</span>}</a>
+            {sample ? <a href={previewLink(Astro.url.pathname, post.proposedPaths[copy.lang])} data-preview-link>{label}</a> : label}
           </li>;
         })}
       </ul>

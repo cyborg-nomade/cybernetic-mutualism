@@ -6,18 +6,23 @@ on:
       - 'site/**'
       - 'MANIFESTO.md'
       - 'posts/after-dark-mutualism.md'
+      - 'research/data/cycle-5/wordpress-inventory-2026-12-07.json'
       - '.github/workflows/site-preview.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   preview:
+    if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
@@ -29,6 +34,18 @@ jobs:
         working-directory: site
       - run: npm run build:download
         working-directory: site
+      - name: Verify and package the hosted preview
+        run: |
+          artifact="$RUNNER_TEMP/antinomia-hosted-preview"
+          mkdir "$artifact"
+          revision="$(git rev-parse HEAD)"
+          node site/scripts/check-hosted.mjs "$revision" > "$artifact/revision.json"
+          mv site/dist "$artifact/dist"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: antinomia-imediata-hosted-preview
+          path: ${{ runner.temp }}/antinomia-hosted-preview/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: antinomia-imediata-editorial-preview
