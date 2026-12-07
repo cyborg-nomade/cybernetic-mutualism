@@ -2,9 +2,11 @@
 
 Proposed on 2026-12-07. Cycle 5 makes the blog easier to enter, read, and
 follow in English and Brazilian Portuguese. The manifesto and its companion
-essays provide the first reading path. The full archive moves with the blog,
-with clear historical context. The
-[Cycle 4 research handoff](fourth-cycle-synthesis.md#research-handoff)
+essays provide the first reading path. The August 30, 2026 manifesto is
+the first post on the new blog and the closing post readers see on
+WordPress, where it points to the new site. The new blog carries the
+manifesto and subsequent posts. The earlier archive stays on WordPress.
+The [Cycle 4 research handoff](fourth-cycle-synthesis.md#research-handoff)
 carries forward to the following cycle.
 
 ## 1. Mutualism Intake
@@ -38,8 +40,9 @@ artifacts, with isolated previews and an explicit production deploy.
 Cloudflare Pages Direct Upload allows deployment of the artifact already
 validated in CI. Use `antinomia-imediata.pages.dev` or
 `antinomiaimediata.pages.dev` if available. Confirm the label at setup and
-check storage and file limits against the exported media inventory. A
-custom domain is optional and any registration is a separate decision.
+check storage and file limits against the media needed by the
+manifesto-era posts and new fixed pages. A custom domain is optional and
+any registration is a separate decision.
 GitHub Pages is the fallback if Cloudflare account access, naming, or
 media limits block the prototype. Its default address includes the GitHub
 owner, so test whether a branded repository path meets the naming goal.
@@ -50,34 +53,40 @@ owner, so test whether a branded repository path meets the naming goal.
 [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) ·
 [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)
 
-**Inventory before migration.** The public WordPress snapshot on December 7
-showed 111 published posts and three fixed pages. Reconcile a fresh
-paginated inventory and export at cutover, including posts scheduled after
-the snapshot, media, links, authorship, and dates. Match public WordPress
-IDs and slugs to reviewed repository revisions and to both new locale
-URLs. Resolve any mismatches and missing media before launch.
+**Inventory before migration.** Use the August 30 manifesto as the
+inclusive starting point. Reconcile the public sequence from that post
+through cutover, including any scheduled posts that publish before
+cutover. Match the in-scope WordPress IDs and slugs to reviewed repository
+revisions and to both new locale URLs. Account for the media, links,
+bylines, and dates those posts and the new fixed pages need. Resolve
+mismatches and missing media before launch.
 
 [Current WordPress archive](https://antinomiaimediata.wordpress.com/) ·
 [WordPress export guide](https://wordpress.com/support/export/) ·
 [Cycle 4 publication record](../../ROADMAP.md#fourth-research-cycle--complete)
 
-**One historical record, two reading editions.** Keep the WordPress site
-available as the legacy blog. Give pre-manifesto posts a labeled archive
-in the new site, with an introduction explaining their place in the
-project's history. Carry over post dates, bylines, original editions,
-citations, and historical context. Use an existing Brazilian Portuguese
-original when available and translate the remaining archive and fixed
-pages into Brazilian Portuguese. Supply an English counterpart for
-Portuguese-only items so both editions can cover the full corpus. Review
-translations in batches for terminology, links, quotations, and accessibility.
-Keep legacy comments and subscriptions on WordPress. Record old-to-new
-URLs for readers and internal links, and preserve equivalent historical
-paths on the new host where possible.
+**WordPress handoff.** Present the existing, dated manifesto as the
+closing entry on the legacy blog's home page and archive listing. Add a
+prominent link from that post to the new manifesto. Earlier essays stay
+on WordPress, reachable from a legacy archive link on the new site.
+Later essays already published on WordPress retain working permalinks
+and comments. Map those URLs to their new editions and test during the
+preview how the legacy home page and archive listing can end at the
+manifesto while those links still work. Legacy subscriptions stay on
+WordPress.
 
-**Reader access.** Provide a short Start Here numbered reading path, an
-archive by era, locale-specific search and RSS, and a language switch to
-the equivalent item. Test keyboard navigation and visible focus, heading
-order, contrast, language metadata, screen-reader use, and mobile
+**Two reading editions.** Carry post dates, bylines, original editions,
+citations, and historical context for the manifesto-era posts. Use
+existing Brazilian Portuguese originals where available and provide an
+English and Brazilian Portuguese edition of each in-scope post and new
+fixed page. Review translations for terminology, links, quotations, and
+accessibility. Links to cited pre-manifesto texts resolve to their
+original WordPress pages.
+
+**Reader access.** Provide a short Start Here numbered reading path, a
+manifesto-era archive, locale-specific search and RSS, and a language
+switch to the equivalent item. Test keyboard navigation, visible focus,
+heading order, contrast, language metadata, screen-reader use, and mobile
 readability against WCAG 2.2 AA. Use localized titles, descriptions, feeds,
 and alternate-language links. Review the design in both languages.
 [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
@@ -86,7 +95,7 @@ and alternate-language links. Review the design in both languages.
 
 | Page | Proposed treatment |
 | --- | --- |
-| Manifesto | Publish the canonical text as a bilingual fixed page with stable numbered anchors. Link every point to its primary expansion and add selected companion reading. Keep the dated legacy post discoverable. |
+| Manifesto | Publish the first post in both languages and use the same text and stable numbered anchors for the manifesto landing page. Link every point to its primary expansion and add selected companion reading. Link here from the closing WordPress post. |
 | Antinomia Imediata | Recast the short founding statement as the About page and entry point. Explain the name, what the blog does today, and where to start reading. |
 | LRx | Keep the historical statement available with its date and context. Write a short account of the move from left reaction to Cybernetic Mutualism, including the shift to an explicitly socialist project, and link it to the old text and the manifesto. |
 | Research Programs | Replace the active overview with a reader-facing map of questions, evidence, and research status from the current roadmap. Keep the older program descriptions accessible as historical material. |
@@ -148,17 +157,18 @@ before recording a release as published. Cover
 scheduled releases, corrections, multi-post PRs, and a later merge
 arriving before a scheduled release. Keep pending WordPress publications
 and the existing [publishing runbook](../../docs/PUBLISHING.md) in effect
-through cutover. At cutover, reconcile pending releases and switch
-production to the new workflow. Keep the last verified deployment
-available for rollback.
+until the handoff. At cutover, reconcile pending releases with their
+approved schedules and switch all future publication to the new workflow.
+Verify the new manifesto is live in both languages before adding the link
+from WordPress. Keep the last verified deployment available for rollback.
 
 **New posts and archive replay.** Send confirmed public releases in
-Portuguese to Facebook and Threads and in English to X. The archive
-queue starts with the August 30, 2026 manifesto and ends at an agreed
-launch cutoff. Include only public items. For each destination, queue
-the opening series in reading order, with replay entries for earlier
-posts and the first announcement for each new point essay in its
-place. Hold later point announcements until earlier slots are dispatched
+Portuguese to Facebook and Threads and in English to X. The replay starts
+with the August 30, 2026 manifesto and runs through the agreed launch
+cutoff. Use the new site's localized URLs for public manifesto-era posts.
+For each destination, queue the opening series in reading order, with a
+replay entry for each previously published post and the first announcement
+for each new point essay. Hold later point announcements until earlier slots are dispatched
 or explicitly rescheduled. After the opening series, use the normal
 new-release trigger and resume the rest of the replay. Deployments,
 migrations, translation updates, and corrections
@@ -190,35 +200,39 @@ recovery and the effect on each channel if a platform is unavailable.
 
 ## 6. Review Sequence and Completion
 
-1. **Inventory and preview.** Produce the archive and URL manifest,
-   identify material that needs export, and review a bilingual,
-   accessible prototype and the proposed host, address, and legacy
-   boundary. Use sample posts and pages to test the content model.
+1. **Inventory and preview.** Produce the manifesto-era inventory and URL
+   map, identify material that needs export, and review a bilingual,
+   accessible prototype and the proposed host and address. Test the
+   WordPress handoff, the closing archive entry, and existing permalinks.
 2. **Editorial and translation batches.** Review the new fixed pages and
    motto. Complete the point coverage audit and draft the missing
-   expansions in series order. Review translations across the full
-   archive and draft the three intake essays in parallel with site work.
+   expansions in series order. Review translations for the manifesto-era
+   posts and new fixed pages, and draft the three intake essays in parallel
+   with site work.
 3. **Release and distribution rehearsal.** Demonstrate exact-revision
    publishing, localized URLs and feeds, recovery and rollback, and
    staging or dry-run delivery for each platform. Agree on the address,
    platforms, launch cutoff, and scheduling details.
 4. **Relaunch and verify.** Publish the reviewed bilingual site and the
-   completed manifesto path. Release the remaining approved Cycle 5
-   essays in order. Verify the social channels after activation, the
-   queued archive dates and languages, and any due entries. Record
-   remaining replay slots, delivery state, and how to resume them.
-5. **Close the cycle.** Verify every public archive item and fixed page
-   has the intended two versions, all thirteen points link to their
-   approved expansions, legacy navigation works, release records match
-   what readers received, and the completed intake essays are published.
+   completed manifesto path, then add the link from the closing WordPress
+   post. Release the remaining approved Cycle 5 essays in order. Verify
+   the social channels after activation, the queued archive dates and
+   languages, and any due entries. Record remaining replay slots, delivery
+   state, and how to resume them.
+5. **Close the cycle.** Verify every manifesto-era post and new fixed
+   page has both editions. Verify that the new blog begins with the
+   manifesto, the WordPress archive ends with the manifesto and directs
+   readers to the new edition, and legacy links still work. Verify all
+   thirteen point links, the release records, and the published intake
+   essays.
 
 ## Conclusions and Next Steps
 
-The archive snapshot and Mutualism intake establish the initial migration
-and editorial scope. Start with a review-sized inventory and preview
-pull request. Use the export and a bilingual sample to test whether
-the proposed host, content model, and legacy boundary can carry the
-whole archive.
+The manifesto defines the migration boundary and the Mutualism intake
+establishes the editorial scope. Start with a review-sized inventory and
+preview pull request. Use a bilingual sample to test the proposed host
+and content model and verify that the WordPress archive can close with a
+link to the new manifesto while preserving existing permalinks.
 
 Carry the existing seven research briefs and new intake leads into the
 next research cycle. This cycle includes source verification for
