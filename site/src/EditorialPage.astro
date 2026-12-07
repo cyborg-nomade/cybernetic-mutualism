@@ -98,7 +98,7 @@ const sections = [
         </header>
         <article class="prose" aria-label={displayTitle}>
           <Content />
-          {canonical_url && <p class="original"><a href={canonical_url}>{copy.originalLink}</a></p>}
+          {kind === "manifesto" && canonical_url && <p class="original"><a href={canonical_url}>{copy.originalLink}</a></p>}
         </article>
         {kind === "manifesto" && (
           <section class="points" aria-labelledby="reading-path">
