@@ -832,10 +832,12 @@ reviewed text under the [publishing runbook](docs/PUBLISHING.md).
 
 The [Cycle 5 plan](research/decisions/fifth-cycle-plan.md) begins with a
 sync of the Mutualism project chats and focuses on the Antinomia Imediata
-relaunch. The manifesto opens the new bilingual blog and closes the
-WordPress archive with a link to the new site. The relaunch covers
-manifesto-era posts, fixed pages, social distribution, the full
-manifesto reading path, and newly synced essays. Earlier posts stay on
-WordPress.
+relaunch, targeted for early 2027. The manifesto opens the new bilingual
+blog. A fresh repost closes WordPress and links readers to the new site.
+Essays published after the original manifesto are republished in the new
+blog's reading order and withdrawn from WordPress at launch. The
+relaunch also covers the fixed pages, social distribution, the full
+manifesto reading path, and newly synced essays. The original manifesto
+and earlier posts stay on WordPress.
 The [Cycle 4 handoff](research/decisions/fourth-cycle-synthesis.md#research-handoff)
 preserves research execution for the following cycle.
