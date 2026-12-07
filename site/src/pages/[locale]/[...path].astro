@@ -1,0 +1,15 @@
+---
+import { getCollection } from "astro:content";
+import EditorialPage from "../../EditorialPage.astro";
+
+export async function getStaticPaths() {
+  return (await getCollection("preview")).map((entry) => ({
+    params: { locale: entry.data.locale, path: entry.data.path },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<EditorialPage entry={entry} />

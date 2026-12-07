@@ -1,0 +1,11 @@
+---
+import { getEntry } from "astro:content";
+import EditorialPage from "../EditorialPage.astro";
+
+if (import.meta.env.MODE !== "download") return Astro.redirect("/en/manifesto/");
+
+const entry = await getEntry("preview", "en/manifesto");
+if (!entry) throw new Error("The download needs the English manifesto preview.");
+---
+
+<EditorialPage entry={entry} />
