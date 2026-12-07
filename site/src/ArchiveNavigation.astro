@@ -40,7 +40,8 @@ for (const post of [...inventory.publicWordPressPosts].reverse()) {
   if (!groups.has(month)) groups.set(month, []);
   groups.get(month)!.push(post);
 }
-const formatMonth = (month: string) => dateFormat.format(new Date(`${month}-01T00:00:00Z`));
+const lowerCase = (label: string) => label.toLocaleLowerCase(copy.lang);
+const formatMonth = (month: string) => lowerCase(dateFormat.format(new Date(`${month}-01T00:00:00Z`)));
 ---
 
 <nav class="post-archive" aria-label={copy.posts} data-post-archive>
@@ -55,13 +56,13 @@ const formatMonth = (month: string) => dateFormat.format(new Date(`${month}-01T0
     <label>{copy.category}
       <select data-archive-filter="category">
         <option value="">{copy.all}</option>
-        {Object.entries(categoryLabels).map(([id, labels]) => <option value={id}>{labels[languageIndex]}</option>)}
+        {Object.entries(categoryLabels).map(([id, labels]) => <option value={id}>{lowerCase(labels[languageIndex])}</option>)}
       </select>
     </label>
     <label>{copy.tag}
       <select data-archive-filter="tag">
         <option value="">{copy.all}</option>
-        {Object.entries(tagLabels).map(([id, labels]) => <option value={id}>{labels[languageIndex]}</option>)}
+        {Object.entries(tagLabels).map(([id, labels]) => <option value={id}>{lowerCase(labels[languageIndex])}</option>)}
       </select>
     </label>
   </div>
@@ -74,7 +75,7 @@ const formatMonth = (month: string) => dateFormat.format(new Date(`${month}-01T0
           const sample = post.wordpressId === 4279 || post.wordpressId === 4281;
           const href = sample ? previewLink(Astro.url.pathname, post.proposedPaths[copy.lang]) : post.wordpressUrl;
           return <li data-archive-entry data-category={item.category} data-tags={item.tags.join(" ")}>
-            <a href={href} data-preview-link={sample || undefined}>{item.titles[languageIndex]}{!sample && <span aria-hidden="true"> ↗</span>}</a>
+            <a href={href} data-preview-link={sample || undefined}>{lowerCase(item.titles[languageIndex])}{!sample && <span aria-hidden="true"> ↗</span>}</a>
           </li>;
         })}
       </ul>

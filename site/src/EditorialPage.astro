@@ -14,6 +14,8 @@ interface Props {
 const { entry } = Astro.props;
 const { title, excerpt, kind, locale, path, published_at, canonical_url } = entry.data;
 const copy = editions[locale];
+const displayTitle = title.toLocaleLowerCase(copy.lang);
+const displayExcerpt = excerpt.toLocaleLowerCase(copy.lang);
 const otherLocale = locale === "en" ? "pt-br" : "en";
 const other = editions[otherLocale];
 const toPage = (route: string) => previewLink(Astro.url.pathname, route);
@@ -22,7 +24,7 @@ const manifestoUrl = toPage(`/${locale}/${copy.manifesto}/`);
 const date = published_at && new Intl.DateTimeFormat(copy.lang, {
   dateStyle: "long",
   timeZone: "UTC",
-}).format(new Date(published_at));
+}).format(new Date(published_at)).toLocaleLowerCase(copy.lang);
 const { Content, headings } = await render(entry);
 const sections = [
   { slug: "opening", text: copy.opening },
@@ -37,8 +39,8 @@ const sections = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content={excerpt} />
-    <title>{title} · {siteName}</title>
+    <meta name="description" content={displayExcerpt} />
+    <title>{displayTitle} · {siteName}</title>
     <link rel="alternate" hreflang={copy.lang} href={toPage(`/${locale}/${path}/`)} />
     <link rel="alternate" hreflang={other.lang} href={alternate} />
   </head>
@@ -74,7 +76,7 @@ const sections = [
               <li><a href={manifestoUrl} data-preview-link aria-current={kind === "manifesto" ? "page" : undefined}>{copy.manifestoLabel}</a></li>
               <li><a href={toPage(`/${locale}/${copy.about}/`)} data-preview-link aria-current={kind === "about" ? "page" : undefined}>{copy.aboutLabel}</a></li>
               <li><a href={`${archiveUrl}research-programs/`}>{copy.research} <span aria-hidden="true">↗</span></a></li>
-              <li><a href={`${archiveUrl}lrx/`}>LRx <span aria-hidden="true">↗</span></a></li>
+              <li><a href={`${archiveUrl}lrx/`}>lrx <span aria-hidden="true">↗</span></a></li>
             </ul>
             <div data-mobile-archive></div>
           </div>
@@ -89,11 +91,11 @@ const sections = [
       <main id="content" class="reading-main" tabindex="-1">
         <header class="post-header" id="opening">
           <p class="preview-label">{kind === "about" ? copy.pagePreview : copy.preview}</p>
-          <h1>{title}</h1>
-          <p class="description">{excerpt}</p>
+          <h1>{displayTitle}</h1>
+          <p class="description">{displayExcerpt}</p>
           {date && <p class="post-date">{copy.original} <time datetime={published_at}>{date}</time></p>}
         </header>
-        <article class="prose" aria-label={title}>
+        <article class="prose" aria-label={displayTitle}>
           <Content />
           {canonical_url && <p class="original"><a href={canonical_url}>{copy.originalLink}</a></p>}
         </article>

@@ -5,7 +5,7 @@
   --muted: #545454;
   --line: #999;
   --fine: #d3d3d3;
-  --accent: #a13010;
+  --accent: #a82b18;
   --mono: "IBM Plex Mono", Menlo, Consolas, monospace;
 }
 
@@ -16,12 +16,18 @@
   --muted: #c5c5c5;
   --line: #818181;
   --fine: #4a4a4a;
-  --accent: #ff9a61;
+  --accent: #ff8b67;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--mono); }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  text-transform: lowercase;
+}
 a { color: var(--accent); text-underline-offset: .21em; }
 a:hover { color: var(--ink); }
 button, select { font: inherit; color: inherit; }
