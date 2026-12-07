@@ -14,7 +14,23 @@ The tests cover the proposed Tuesday and Thursday replay slots at local
 noon, missed runs, and uncertain responses. An uncertain delivery holds
 later entries for that destination until it is reconciled. The current
 rehearsal uses sample delivery states. Account authorization, durable
-delivery records, the scheduled runner, and live posting remain pending.
+delivery records, and a production runner remain pending.
+
+The **Social schedule rehearsal** workflow runs the sample queue on pull
+requests that change the rehearsal. After merge it also accepts manual
+runs and is scheduled on Tuesdays and Thursdays at 12:07 Berlin time and
+12:11 São Paulo time. The offsets from noon give the Actions runner time
+to start outside the busiest part of the hour. The report records the
+trigger cron and the runner's actual clock in both zones separately from
+the sample queue time. Run the same command locally with
+`uv run --locked python -m scripts.run_social_rehearsal`. An optional
+`--as-of 2027-01-08T12:15:00+01:00` simulates a missed run.
+
+Compare the first scheduled runs with the intended local clocks. Check
+the workflow's state if a run is missing. GitHub may delay or drop runs
+under load and may disable schedules in public repositories after 60 days
+without repository activity. Use the manual run to recover the rehearsal.
+[GitHub Actions scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
 Keep the manual X procedure for public posts until API spending is approved.
 X bills API writes per request and lists a separate rate for posts with a URL.
