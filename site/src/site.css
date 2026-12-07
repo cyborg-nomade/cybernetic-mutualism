@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  --paper: #16131a;
+  --text: #f3ebdc;
+  --muted: #c5b9c9;
+  --accent: #e2b9ff;
+  --line: #58505f;
+  --sans: system-ui, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--text); font-family: var(--sans); }
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+.skip-link { position: absolute; z-index: 1; inset: .6rem auto auto .6rem; padding: .6rem; background: var(--paper); }
+.skip-link:not(:focus) { clip-path: inset(50%); }
+.masthead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.5rem; border-bottom: 1px solid var(--line); padding-block: 1.25rem; }
+.brand { color: var(--text); font: 1.35rem var(--serif); text-decoration: none; }
+.site-links { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; font-size: .925rem; }
+.site-links [aria-current="page"] { color: var(--text); }
+.post-header { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(1.75rem, 4vw, 3rem); }
+.preview-label { color: var(--accent); font-size: .9rem; margin: 0 0 .85rem; }
+h1 { margin: 0; max-width: 20ch; font: 400 clamp(2.5rem, 6vw, 5rem)/1.04 var(--serif); overflow-wrap: anywhere; }
+.description { max-width: 58ch; color: var(--muted); line-height: 1.55; margin: 1rem 0 0; }
+.post-date { color: var(--muted); font-size: .85rem; margin: 1rem 0 0; }
+.reading-layout { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.with-points { display: grid; grid-template-columns: minmax(0, 68ch) minmax(12rem, 17rem); gap: 2rem clamp(2rem, 5vw, 5rem); }
+.points h2 { font-size: 1rem; margin: 0 0 .9rem; }
+.points ol { margin: 0; padding-inline-start: 1.45rem; line-height: 1.45; color: var(--muted); }
+.points li { padding-inline-start: .25rem; margin-bottom: .6rem; }
+.points li::marker { color: var(--accent); font-variant-numeric: tabular-nums; }
+.companion { display: block; font-size: .875rem; margin-top: .2rem; }
+.prose { width: min(100%, 64ch); font: clamp(1.08rem, 2.2vw, 1.24rem)/1.72 var(--serif); overflow-wrap: anywhere; }
+.prose p { margin: 0 0 1.1em; }
+.prose h2 { font: 400 1.65rem/1.2 var(--serif); margin: 1.55em 0 .65em; }
+.prose .original { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; font: .9rem/1.5 var(--sans); }
+.site-footer { margin-top: 3rem; padding-block: 1.3rem; border-top: 1px solid var(--line); font-size: .9rem; }
+
+@media (max-width: 47rem) {
+  .wrap { width: min(100% - 2rem, 76rem); }
+  .with-points { grid-template-columns: minmax(0, 1fr); }
+  .points { border-top: 1px solid var(--line); padding-top: 1rem; }
+}

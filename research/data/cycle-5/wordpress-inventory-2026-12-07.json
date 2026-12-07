@@ -1,0 +1,222 @@
+{
+  "snapshotDate": "2026-12-07",
+  "sourceSite": "https://antinomiaimediata.wordpress.com/",
+  "inclusiveBoundaryWordPressId": 4279,
+  "publicWordPressPosts": [
+    {
+      "wordpressId": 4279,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/08/30/cybernetic-mutualism-provisional-manifesto/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-08-30T08:37:05Z",
+      "source": {
+        "path": "MANIFESTO.md",
+        "revision": "62f05ccc3d4636b79c29e2cf8164a2d788d3e2db",
+        "blob": "fbb8e4f8479f80fe07c01b80eafb22f1db4806cd"
+      },
+      "proposedPaths": {
+        "en": "/en/manifesto/",
+        "pt-BR": "/pt-br/manifesto/"
+      },
+      "originalWordPressMarkdownBlob": "b5db7a1749e4d6f15bf53d58da63d3713df2ece3"
+    },
+    {
+      "wordpressId": 4281,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/08/31/after-dark-mutualism/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-08-31T08:43:54Z",
+      "source": {
+        "path": "posts/after-dark-mutualism.md",
+        "revision": "461c02a4f0c1abc794bd24a0bc0b30972795388a",
+        "blob": "30252dc9171c644f25a63daf2920a6d0fc9faf1d"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/after-dark-mutualism/",
+        "pt-BR": "/pt-br/ensaios/depois-do-mutualismo-sombrio/"
+      }
+    },
+    {
+      "wordpressId": 4284,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/09/03/antinomies-are-dynamical-systems/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-09-03T11:12:05Z",
+      "source": {
+        "path": "posts/antinomies-are-dynamical-systems.md",
+        "revision": "1f10959bba3ed905dd252a85bc699c28d4727262",
+        "blob": "0682e38666b620e5f9e9fc9d2faa89f5d0a583a1"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/antinomies-are-dynamical-systems/",
+        "pt-BR": "/pt-br/ensaios/antinomias-sao-sistemas-dinamicos/"
+      }
+    },
+    {
+      "wordpressId": 4285,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/11/29/marx-against-the-philosophy-of-misery/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-11-29T19:57:07Z",
+      "source": {
+        "path": "posts/marx-against-the-philosophy-of-misery.md",
+        "revision": "f5ff5e04ec715642006083836d1543cce5e25ec2",
+        "blob": "0fc2ffcc2a23724b9708b5cc5b868f44cdf1d9ef"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/marx-against-the-philosophy-of-misery/",
+        "pt-BR": "/pt-br/ensaios/marx-contra-a-filosofia-da-miseria/"
+      }
+    },
+    {
+      "wordpressId": 4286,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/11/30/the-base-has-a-topology/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-11-30T11:00:00Z",
+      "source": {
+        "path": "posts/the-base-has-a-topology.md",
+        "revision": "4d571ab8dbb4607cdb2ce70fb2ebee674cea0457",
+        "blob": "f929b77eab0582187c076f90e657547738116325"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/the-base-has-a-topology/",
+        "pt-BR": "/pt-br/ensaios/a-base-tem-uma-topologia/"
+      }
+    },
+    {
+      "wordpressId": 4287,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/12/01/uber-financialization-and-premature-deindustrialization/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-12-01T11:00:00Z",
+      "source": {
+        "path": "posts/uber-financialization-and-premature-deindustrialization.md",
+        "revision": "250c7e95504ca0615ff929b6d9a0e0968b40e9af",
+        "blob": "51037fc16757da2d62504728e4f5e78c97e92ba0"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/uber-financialization-and-premature-deindustrialization/",
+        "pt-BR": "/pt-br/ensaios/uber-financeirizacao-e-desindustrializacao-prematura/"
+      }
+    },
+    {
+      "wordpressId": 4291,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/12/02/temporal-sovereignty/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-12-02T11:00:00Z",
+      "source": {
+        "path": "posts/temporal-sovereignty.md",
+        "revision": "8018f7406e954234253da219771a3344ed38a688",
+        "blob": "69faa320043c44e63767d2623819d472e5ec34cc"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/temporal-sovereignty/",
+        "pt-BR": "/pt-br/ensaios/soberania-temporal/"
+      }
+    },
+    {
+      "wordpressId": 4293,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/12/03/what-would-a-revolution-look-like-now/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-12-03T11:00:00Z",
+      "source": {
+        "path": "posts/what-would-a-revolution-look-like-now.md",
+        "revision": "5225923cf898505057f95db3c3ba19d63f98aa52",
+        "blob": "be5b298a91e7365ae6499c975e72fa1c48b58339"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/what-would-a-revolution-look-like-now/",
+        "pt-BR": "/pt-br/ensaios/como-seria-uma-revolucao-hoje/"
+      }
+    },
+    {
+      "wordpressId": 4296,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/12/04/the-real-limits-of-public-spending/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-12-04T11:00:00Z",
+      "source": {
+        "path": "posts/the-real-limits-of-public-spending.md",
+        "revision": "e74546f448b0aba9668804bed127843a43908ab3",
+        "blob": "7562ecb511b9650164acf830cd5b2e438f446403"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/the-real-limits-of-public-spending/",
+        "pt-BR": "/pt-br/ensaios/os-limites-reais-do-gasto-publico/"
+      }
+    },
+    {
+      "wordpressId": 4301,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/2026/12/06/what-would-trigger-a-fiscal-adjustment-in-brazil/",
+      "wordpressAuthorId": 7476838,
+      "originalPublishedAtUtc": "2026-12-06T11:00:00Z",
+      "source": {
+        "path": "posts/what-would-trigger-a-fiscal-adjustment-in-brazil.md",
+        "revision": "78b5c52fd7561423aa4aa762e436ccdd459209ad",
+        "blob": "a803f2bb17cbd12c680d922e9306506aaf9d8b1d"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/what-would-trigger-a-fiscal-adjustment-in-brazil/",
+        "pt-BR": "/pt-br/ensaios/o-brasil-precisa-de-ferrovias-antes-de-um-superavit-primario/"
+      }
+    }
+  ],
+  "scheduledWordPressPostsToReconcile": [
+    {
+      "scheduledAt": "2026-12-07T12:00:00+01:00",
+      "record": "https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47628665380",
+      "source": {
+        "path": "posts/the-symmetrical-macroeconomic-constitution-for-brazil.md",
+        "revision": "24131c7aac8137e6a371f7269df6b5b6db225034",
+        "blob": "dcb0e7464d4405612474fff187794052548ffee7"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/the-symmetrical-macroeconomic-constitution-for-brazil/",
+        "pt-BR": "/pt-br/ensaios/a-constituicao-macroeconomica-simetrica-para-o-brasil/"
+      }
+    },
+    {
+      "scheduledAt": "2026-12-08T12:00:00+01:00",
+      "record": "https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47675557857",
+      "source": {
+        "path": "posts/industrial-policy-that-can-learn-from-failure.md",
+        "revision": "4fa37f81db1d178491f4f11f057a003fb7fd8cdf",
+        "blob": "82c4202ddb399582c6bc1c78c330e04ee4d926a1"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/industrial-policy-that-can-learn-from-failure/",
+        "pt-BR": "/pt-br/ensaios/uma-politica-industrial-que-pode-aprender-com-o-fracasso/"
+      }
+    },
+    {
+      "scheduledAt": "2026-12-09T12:00:00+01:00",
+      "record": "https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47682130794",
+      "source": {
+        "path": "posts/can-europe-replace-the-infrastructure-it-uses-up.md",
+        "revision": "2e3e4a87e202024fe1425f7346aaf4bb14ec1594",
+        "blob": "76771c6957cfa77849740133a59cc1030095ae83"
+      },
+      "proposedPaths": {
+        "en": "/en/essays/can-europe-replace-the-infrastructure-it-uses-up/",
+        "pt-BR": "/pt-br/ensaios/a-europa-consegue-repor-a-infraestrutura-que-consome/"
+      }
+    }
+  ],
+  "legacyFixedPages": [
+    {
+      "wordpressId": 2,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/antinomia-imediata/",
+      "proposedPaths": {
+        "en": "/en/about/",
+        "pt-BR": "/pt-br/sobre/"
+      }
+    },
+    {
+      "wordpressId": 4,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/lrx/",
+      "treatment": "Keep the historical original at its WordPress URL and link from the revised About page."
+    },
+    {
+      "wordpressId": 2991,
+      "wordpressUrl": "https://antinomiaimediata.wordpress.com/research-programs/",
+      "proposedPaths": {
+        "en": "/en/research/",
+        "pt-BR": "/pt-br/pesquisa/"
+      }
+    }
+  ]
+}
