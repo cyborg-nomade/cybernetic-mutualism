@@ -1,6 +1,6 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
-import { archiveUrl, editions } from "./editions";
+import { archiveUrl, editions, siteName } from "./editions";
 import { previewLink } from "./preview-links";
 import ArchiveNavigation from "./ArchiveNavigation.astro";
 import logo from "./assets/wordpress-phi.png?inline";
@@ -32,35 +32,22 @@ const sections = [
 ---
 
 <!doctype html>
-<html lang={copy.lang} data-design="pamphlet" data-theme="light">
+<html lang={copy.lang} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={excerpt} />
-    <title>{title} · Antinomia Imediata</title>
+    <title>{title} · {siteName}</title>
     <link rel="alternate" hreflang={copy.lang} href={toPage(`/${locale}/${path}/`)} />
     <link rel="alternate" hreflang={other.lang} href={alternate} />
   </head>
   <body>
     <a class="skip-link" href="#content">{copy.skip}</a>
-    <div class="preview-tools wrap">
-      <div class="design-control" role="group" aria-label={copy.design}>
-        <button type="button" data-design-choice="terminal" aria-pressed="false">{copy.terminal}</button>
-        <button type="button" data-design-choice="pamphlet" aria-pressed="true">{copy.pamphlet}</button>
-      </div>
-      <a href={toPage(`/${locale}/compare/`)} data-preview-link>{copy.compare}</a>
-      <button class="theme-button" type="button" data-theme-toggle aria-pressed="false">{copy.dark}</button>
-    </div>
-
     <header class="masthead wrap">
       <a class="brand" href={manifestoUrl} data-preview-link>
-        <span class="brand-mark">
-          <span class="terminal-art terminal-art-left" aria-hidden="true">{'+-----]--\n|        \n+-----]--'}</span>
-          <img width="60" height="60" src={logo} alt="" />
-          <span class="terminal-art terminal-art-right" aria-hidden="true">{'--[-----+\n        |\n--[-----+'}</span>
-        </span>
-        <span>Antinomia Imediata</span>
+        <img class="brand-mark" width="60" height="60" src={logo} alt="" />
+        <span>{siteName}</span>
       </a>
       <nav class="site-links" aria-label={copy.homeNav}>
         <details class="site-menu">
@@ -76,6 +63,7 @@ const sections = [
           </div>
         </details>
         <a href={alternate} hreflang={other.lang} lang={other.lang} data-preview-link>{other.language}</a>
+        <button class="theme-button" type="button" data-theme-toggle aria-pressed="false">{copy.dark}</button>
       </nav>
     </header>
 

@@ -1,42 +1,25 @@
 (() => {
   const root = document.documentElement;
   const url = new URL(location.href);
-  const choices = [...document.querySelectorAll('[data-design-choice]')];
   const themeToggle = document.querySelector('[data-theme-toggle]');
   const editionLinks = [...document.querySelectorAll('[data-preview-link]')];
-  const embedded = url.searchParams.has('embedded');
-  root.toggleAttribute('data-embedded', embedded);
 
-  function applyPreferences(design, theme) {
-    root.dataset.design = design;
+  function applyTheme(theme) {
     root.dataset.theme = theme;
     themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
-    for (const choice of choices) {
-      choice.setAttribute('aria-pressed', String(choice.dataset.designChoice === design));
-    }
     for (const link of editionLinks) {
       const target = new URL(link.href);
-      target.searchParams.set('design', design);
       target.searchParams.set('theme', theme);
-      if (embedded) target.searchParams.set('embedded', '1');
       link.href = target.href;
     }
   }
 
-  function setPreferences(design, theme) {
-    applyPreferences(design, theme);
-    url.searchParams.set('design', design);
+  applyTheme(url.searchParams.get('theme') === 'dark' ? 'dark' : 'light');
+  themeToggle.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(theme);
     url.searchParams.set('theme', theme);
     try { history.replaceState(null, '', url.href); } catch { /* Local-file navigation still carries the settings. */ }
-  }
-
-  applyPreferences(url.searchParams.get('design') === 'terminal' ? 'terminal' : 'pamphlet',
-    url.searchParams.get('theme') === 'dark' ? 'dark' : 'light');
-  for (const choice of choices) {
-    choice.addEventListener('click', () => setPreferences(choice.dataset.designChoice, root.dataset.theme));
-  }
-  themeToggle.addEventListener('click', () => {
-    setPreferences(root.dataset.design, root.dataset.theme === 'dark' ? 'light' : 'dark');
   });
 
   const archive = document.querySelector('[data-post-archive]');

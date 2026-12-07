@@ -1,5 +1,6 @@
 export const locales = ["en", "pt-br"] as const;
 export type Locale = (typeof locales)[number];
+export const siteName = "antinomia imediata";
 
 export const editions = {
   en: {
@@ -20,12 +21,7 @@ export const editions = {
     tag: "Tag",
     all: "All",
     noPosts: "No posts match these filters.",
-    compare: "Compare layouts",
-    design: "Layout",
-    terminal: "Terminal",
-    pamphlet: "Pamphlet",
     dark: "Dark mode",
-    openLayout: "Open full size",
     research: "Research programs",
     contents: "In this text",
     opening: "Opening",
@@ -69,12 +65,7 @@ export const editions = {
     tag: "Etiqueta",
     all: "Todos",
     noPosts: "Nenhum texto corresponde aos filtros.",
-    compare: "Compare os estilos",
-    design: "Estilo",
-    terminal: "Terminal",
-    pamphlet: "Panfleto",
     dark: "Modo escuro",
-    openLayout: "Abrir em tamanho normal",
     research: "Programas de pesquisa",
     contents: "Neste texto",
     opening: "Abertura",
