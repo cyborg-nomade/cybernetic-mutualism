@@ -3,12 +3,14 @@
 import argparse
 import json
 from datetime import UTC, datetime
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from zoneinfo import ZoneInfo
 
+from scripts.social_delivery_ledger import DeliveryLedger, DeliveryRecord
 from scripts.social_rehearsal import (
     LAUNCH_HOST,
     Delivery,
-    DeliveryKey,
     DeliveryState,
     ReleaseEvent,
     next_deliveries,
@@ -57,6 +59,25 @@ def _as_of(argument: str) -> datetime:
     return parsed.astimezone(UTC)
 
 
+def _sample_records() -> list[DeliveryRecord]:
+    queue = plan_deliveries(
+        [
+            _sample_release("sample-manifesto", "announcement"),
+            _sample_release("sample-archive-1", "replay"),
+            _sample_release("sample-archive-2", "replay"),
+        ]
+    )
+    with TemporaryDirectory() as directory:
+        path = Path(directory) / "deliveries.sqlite3"
+        ledger = DeliveryLedger(path)
+        ledger.enqueue(queue)
+        for claim in ledger.claim_due(SAMPLE_RELEASE_TIME):
+            destination = claim.delivery.key[1]
+            if destination != "threads":
+                ledger.record_sent(claim, f"sample-{destination}-post")
+        return DeliveryLedger(path).records()
+
+
 def main() -> None:
     """Print the sample queue, its due items, and the runner's clocks."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -66,18 +87,9 @@ def main() -> None:
     )
     args = parser.parse_args()
     as_of: datetime = args.as_of
-    states: dict[DeliveryKey, DeliveryState] = {
-        ("sample-manifesto", "facebook"): "sent",
-        ("sample-manifesto", "threads"): "uncertain",
-        ("sample-manifesto", "x"): "sent",
-    }
-    queue = plan_deliveries(
-        [
-            _sample_release("sample-manifesto", "announcement"),
-            _sample_release("sample-archive-1", "replay"),
-            _sample_release("sample-archive-2", "replay"),
-        ]
-    )
+    records = _sample_records()
+    queue = [record.delivery for record in records]
+    states = {record.delivery.key: record.state for record in records}
     observed_at = datetime.now(UTC)
     report = {
         "mode": "rehearsal",

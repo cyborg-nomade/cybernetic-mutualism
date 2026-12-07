@@ -13,8 +13,9 @@ same post generates one opening-series entry per destination.
 The tests cover the proposed Tuesday and Thursday replay slots at local
 noon, missed runs, and uncertain responses. An uncertain delivery holds
 later entries for that destination until it is reconciled. The current
-rehearsal uses sample delivery states. Account authorization, durable
-delivery records, and a production runner remain pending.
+rehearsal writes sample delivery records to a temporary SQLite file, opens
+it again, and checks what is due. Production storage, account authorization,
+and a live runner remain pending.
 
 The **Social schedule rehearsal** workflow runs the sample queue on pull
 requests that change the rehearsal. After merge it also accepts manual
@@ -31,6 +32,27 @@ the workflow's state if a run is missing. GitHub may delay or drop runs
 under load and may disable schedules in public repositories after 60 days
 without repository activity. Use the manual run to recover the rehearsal.
 [GitHub Actions scheduling](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+### Delivery records
+
+Enqueue verified releases in approved reading order. SQLite retains their
+source revision, localized URL, purpose, due time, and delivery outcome.
+The pair of post and destination identifies one queue entry. Replaying the
+same input preserves the recorded outcome. Changes to an existing entry
+require a separate rescheduling procedure.
+
+A worker reserves at most one due entry per destination in a transaction
+before making any request. The reservation is already marked uncertain, so
+a crash or timeout holds that destination. Other destinations can continue.
+Record a confirmed platform post ID against the reservation. To retry,
+first confirm that the previous attempt has finished and did not publish
+anything. Then return that attempt to the queue. An old reservation cannot
+change the result of a later attempt.
+
+Workers must use the same persistent database file. The temporary file in
+the GitHub rehearsal is discarded after the run. Use the local tests to
+rehearse overlapping workers and reopening the database:
+`uv run --locked pytest tests/test_social_delivery_ledger.py`.
 
 Keep the manual X procedure for public posts until API spending is approved.
 X bills API writes per request and lists a separate rate for posts with a URL.
