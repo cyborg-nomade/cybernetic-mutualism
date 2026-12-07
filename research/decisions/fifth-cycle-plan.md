@@ -212,9 +212,16 @@ recovery and the effect on each channel if a platform is unavailable.
    approved expansions, legacy navigation works, release records match
    what readers received, and the completed intake essays are published.
 
-Use review-sized pull requests for each milestone or batch. Carry the
-existing seven research briefs and new intake leads into the next
-research cycle. This cycle includes source verification for publication
-and research-page maintenance. Research execution, including the R2
-feasibility work, R5 simulator redevelopment and results, and new
-empirical comparisons, resumes after the relaunch.
+## Conclusions and Next Steps
+
+The archive snapshot and Mutualism intake establish the initial migration
+and editorial scope. Start with a review-sized inventory and preview
+pull request. Use the export and a bilingual sample to test whether
+the proposed host, content model, and legacy boundary can carry the
+whole archive.
+
+Carry the existing seven research briefs and new intake leads into the
+next research cycle. This cycle includes source verification for
+publication and research-page maintenance. Research execution, including
+the R2 feasibility work, R5 simulator redevelopment and results, and
+new empirical comparisons, resumes after the relaunch.
