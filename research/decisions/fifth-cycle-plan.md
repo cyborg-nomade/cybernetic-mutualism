@@ -59,12 +59,12 @@ naming goal.
 [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)
 
 **Inventory before migration.** Use the August 30 manifesto as the
-inclusive starting point. Reconcile the public sequence from that post
-through cutover, including any scheduled posts that publish before
-cutover. Match the in-scope WordPress IDs and slugs to reviewed repository
-revisions and to both new locale URLs. Account for the media, links,
-bylines, and dates those posts and the new fixed pages need. Resolve
-mismatches and missing media before launch.
+inclusive starting point. Reconcile the public sequence and approved
+essays held for relaunch. Record the WordPress status of any in-scope
+post that was withdrawn or scheduled. Match WordPress IDs and slugs to
+reviewed repository revisions and to both new locale URLs. Account for
+the media, links, bylines, and dates those posts and the new fixed pages
+need. Resolve mismatches and missing media before launch.
 
 [Current WordPress archive](https://antinomiaimediata.wordpress.com/) ·
 [WordPress export guide](https://wordpress.com/support/export/) ·
@@ -74,10 +74,10 @@ mismatches and missing media before launch.
 manifesto on WordPress with a prominent link to the new bilingual
 manifesto. Make the repost the final WordPress entry. Keep the original
 August 30 post and earlier essays accessible from the legacy archive
-link on the new site. Once the later essays and their translations are
-verified on the new site, unpublish their WordPress copies as part of the
-cutover. Export those copies before the switch and retain them privately
-for recovery. Legacy subscriptions stay on WordPress.
+link on the new site. At cutover, verify the later essays and their
+translations on the new site and unpublish any copies still public on
+WordPress. Export essays before withdrawing them and retain the export
+privately for recovery. Legacy subscriptions stay on WordPress.
 
 **Two reading editions.** Record original publication dates separately
 from the new site's release dates. Carry bylines, original editions,
@@ -160,10 +160,12 @@ posts and only the approved revisions due for release. Check both
 rendered versions in preview and verify against the live deployment
 before recording a release as published. Cover
 scheduled releases, corrections, multi-post PRs, and a later merge
-arriving before a scheduled release. Keep pending WordPress publications
-and the existing [publishing runbook](../../docs/PUBLISHING.md) in effect
-until the handoff. At cutover, reconcile pending releases with their
-approved schedules and switch all future publication to the new workflow.
+arriving before a scheduled release. Hold new WordPress publication
+during the relaunch preparation. Record any previously scheduled essays
+and queue them for the new site at their approved revisions. The
+[WordPress publishing runbook](../../docs/PUBLISHING.md) applies to the
+final manifesto repost and other explicitly approved handoff actions.
+At cutover, reconcile the approved queue with the new site's schedule.
 Verify the new manifesto and republished essays in both languages before
 publishing the final WordPress repost and unpublishing the later copies.
 Keep the last verified deployment and the WordPress export available for
@@ -209,29 +211,33 @@ recovery and the effect on each channel if a platform is unavailable.
 
 ## 6. Review Sequence and Completion
 
-1. **Inventory and preview.** Produce the manifesto-era inventory and URL
-   map, identify material that needs export, and review a bilingual,
-   accessible prototype and the proposed host and address. Rehearse the
-   WordPress repost and the withdrawal of later WordPress copies.
-2. **Editorial and translation batches.** Review the new fixed pages and
-   motto. Complete the point coverage audit and draft the missing
-   expansions in series order. Review translations for the manifesto-era
-   posts and new fixed pages, and draft the three intake essays in parallel
-   with site work.
-3. **Release and distribution rehearsal.** Demonstrate exact-revision
-   publishing, localized URLs and feeds, recovery and rollback, and
-   staging or dry-run delivery for each platform. Agree on the address,
-   platforms, archive cutoff, and scheduling details. Confirm or revise
-   the tentative January 1, 2027 launch date.
-4. **Relaunch and verify.** Open the new blog with the bilingual manifesto
+1. **Inventory and design preview.** The manifesto-era inventory, URL map,
+   and bilingual layout were approved in [PR #39](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/39).
+   Refresh the inventory when the WordPress hold and cutover status are known.
+2. **Hosting and social triggers.** Verify the hosting account and site
+   address, and put the reviewed prototype on a hosted preview. Demonstrate
+   exact-revision builds and rollback. Validate account access for each
+   platform and rehearse the release trigger and replay queue with test
+   inputs. Keep production social delivery paused until cutover.
+3. **Editorial and translation batches.** Resume essay work once the
+   hosted preview and social trigger rehearsal have passed. Review the
+   fixed pages and motto, complete the manifesto expansions in point
+   order, and review the Brazilian Portuguese editions. Prepare the
+   three intake essays for the later part of the release sequence. Keep
+   editorial approval and publication dates as separate decisions.
+4. **Final launch rehearsal.** Verify the approved bilingual release set,
+   localized URLs and feeds, WordPress handoff, replay cutoff and cadence,
+   and recovery. Confirm or revise the tentative January 1, 2027 launch
+   date.
+5. **Relaunch and verify.** Open the new blog with the bilingual manifesto
    and republish the manifesto-era essays in the planned order. Verify
    their new editions, publish the final manifesto repost on WordPress
-   with its link to the new site, and unpublish the later WordPress copies
-   during the same cutover. Release the remaining approved Cycle 5 essays
+   with its link to the new site, and unpublish later WordPress copies
+   still public at cutover. Release the remaining approved Cycle 5 essays
    in order. Verify the social channels after activation, the queued
    archive dates and languages, and any due entries. Record remaining
    replay slots, delivery state, and how to resume them.
-5. **Close the cycle.** Verify every manifesto-era post and new fixed
+6. **Close the cycle.** Verify every manifesto-era post and new fixed
    page has both editions. Verify that the new blog begins with the
    manifesto and that the launch-dated WordPress repost is the last entry
    and points to the new edition. Verify that the earlier archive and
@@ -242,10 +248,10 @@ recovery and the effect on each channel if a platform is unavailable.
 ## Conclusions and Next Steps
 
 The manifesto defines the starting point for republication. The Mutualism
-intake establishes the editorial scope. Start with a review-sized
-inventory and preview pull request. Use a bilingual sample to test the
-proposed host and content model and rehearse the transition from the
-final WordPress repost to the ordered editions on the new blog.
+intake establishes the editorial scope. The approved inventory and design
+provide the sample for the next implementation item. Set up and verify
+the hosted preview and rehearse social distribution before resuming the
+editorial batches.
 
 Carry the existing seven research briefs and new intake leads into the
 next research cycle. This cycle includes source verification for
