@@ -71,10 +71,26 @@ batch preserved the existing entries and their approved revisions. Keep
 the first hosted rehearsal on the primary database instance with sample
 data. [Cloudflare D1 transaction behavior](https://developers.cloudflare.com/d1/sql-api/sql-statements/#transactions)
 
-The local API simulation exercises two clients, a conflicting batch, and
-a response lost after commit. A hosted rehearsal still needs an isolated
-D1 database and scoped authentication. Verify those same cases there
-before connecting the scheduled runner to shared storage.
+The December 7, 2026 console rehearsal used `antinomia-social-rehearsal`
+and the merged queue SQL with six synthetic records. D1 kept the rows
+after the console was reopened, rejected a conflicting append as a unit,
+and returned zero rows on a duplicate claim. After a confirmed Facebook
+result, only Facebook advanced. Reconciling the Threads attempt gave it
+a new attempt ID, and the previous ID could not confirm the retry. The
+database retained one sent, three uncertain, and two pending records.
+The local API simulation also covers a response lost after commit.
+
+The manual **Hosted D1 storage check** workflow verifies those six records
+through the authenticated API from GitHub Actions. Configure the GitHub
+environment `d1-rehearsal` for `main` with `D1_ACCOUNT_ID` and
+`D1_DATABASE_ID` as environment variables and `D1_READ_TOKEN` as an
+environment secret. The token needs D1 Read access for the Cloudflare
+account holding the rehearsal database. The job reports the expected
+counts and verifies that the recorded reading order and confirmation
+match. The database and sample outcomes are already in place. GitHub
+authentication and the first manual API run are pending.
+[D1 API permissions](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/query/) ·
+[GitHub environment settings](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
 
 Keep the manual X procedure for public posts until API spending is approved.
 X bills API writes per request and lists a separate rate for posts with a URL.
