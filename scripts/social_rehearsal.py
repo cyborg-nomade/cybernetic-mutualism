@@ -55,7 +55,8 @@ def _utc(value: datetime) -> datetime:
     return value.astimezone(UTC)
 
 
-def _site_url(locale: Locale, url: str) -> str:
+def production_url(locale: Locale, url: str) -> str:
+    """Require a canonical URL for one edition of the launch site."""
     parts = urlsplit(url)
     prefix = f"/{locale}/"
     if (
@@ -83,7 +84,9 @@ def _replay_time(not_before: datetime, zone: str) -> datetime:
 def _verified_links(event: ReleaseEvent) -> dict[Locale, str]:
     if not event.post_id or not re.fullmatch(r"[a-f0-9]{40}", event.revision):
         raise ValueError("A verified release needs a post ID and full source revision")
-    return {locale: _site_url(locale, event.urls.get(locale, "")) for locale in LOCALES}
+    return {
+        locale: production_url(locale, event.urls.get(locale, "")) for locale in LOCALES
+    }
 
 
 def plan_deliveries(events: Iterable[ReleaseEvent]) -> list[Delivery]:

@@ -96,12 +96,35 @@ Keep the manual X procedure for public posts until API spending is approved.
 X bills API writes per request and lists a separate rate for posts with a URL.
 [X API pricing](https://docs.x.com/x-api/getting-started/pricing)
 
-## current procedure
+### Facebook and Threads account verification
+
+Use the **Social account verification** workflow on `main` to read each
+token's identity. Configure the GitHub environment `social-rehearsal`
+with `FACEBOOK_PAGE_ID` and `THREADS_USER_ID` as variables and
+`FACEBOOK_PAGE_TOKEN` and `THREADS_ACCESS_TOKEN` as environment secrets.
+Run the manual check for each destination. It requires the returned ID
+to match the configured Page or Threads profile.
+
+Confirm posting permissions in Meta's access token debugger separately.
+For Facebook, the Page token needs `pages_manage_posts`,
+`pages_read_engagement`, and `pages_show_list`, and the account needs the
+Page's content task. For Threads, grant `threads_basic` and
+`threads_content_publish`. Use the intended Page and Threads profile
+when authorizing the app. [Facebook Page publishing](https://developers.facebook.com/docs/graph-api/reference/page/feed/#publish) ·
+[Meta Threads API](https://www.postman.com/meta/threads/documentation/dht3nzz/threads-api)
+
+The posting adapters verify the account before sending an approved
+Portuguese caption and launch-site URL. Facebook returns the new Page post
+ID. Threads creates a text container and returns the post ID after
+publication. The current workflow checks identities. A rehearsal with the
+real posting permissions and a scheduled production runner are pending.
+
+## WordPress-era procedure
 
 | Destination | Procedure | Cost |
 | --- | --- | --- |
 | Facebook Page | Jetpack Social, requested by the repository publisher | Included |
-| X | Share the published post manually from a phone | Free |
+| X | Share the published post manually in the browser | Free |
 
 WordPress.com supports automatic sharing to a Facebook Page but does not
 currently support automatic posting to X. The project will not use a paid IFTTT
@@ -140,16 +163,16 @@ On a phone, confirm the connection once in the Jetpack app:
 4. If the next new post still fails, disconnect and reconnect Facebook there,
    approve Page-posting permissions again, and test with a genuinely new post.
 
-## X: free manual procedure on mobile
+## X manual browser procedure
 
-After the WordPress post and its Facebook share have been verified:
-
-1. Open the published post in the Jetpack app or a mobile browser.
-2. Use **Share** and select X. If X is absent from the share sheet, copy the
-   canonical post URL and open X directly.
-3. Add a short, post-specific introduction rather than sharing only the title.
-4. Paste or retain the canonical URL and wait for its preview to appear.
-5. Publish from the intended X account.
+1. Open X in a browser and verify the intended account in the post
+   composer. Use **Save** to keep a draft if rehearsing before cutover.
+2. After the English edition is live, paste the approved English
+   introduction and canonical English URL into the composer.
+3. Review the content and link preview, then publish at the approved
+   release time and record the URL of the X post in the delivery record.
+   Check the profile before retrying an uncertain result.
+   [X desktop posting and drafts](https://help.x.com/en/using-x/how-to-post)
 
 A useful default composition is:
 
