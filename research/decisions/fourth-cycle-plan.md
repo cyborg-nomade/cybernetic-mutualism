@@ -2,7 +2,9 @@
 
 - **Proposed:** 2026-11-10. **Scope revised:** 2026-11-29 and 2026-12-06
   at the owner's request.
-- **Status:** Active. The owner approved [PR #22](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/22)
+- **Status:** Complete. The owner authorized formal closure on 2026-12-07.
+  See the [synthesis and decision record](fourth-cycle-synthesis.md).
+  The owner approved [PR #22](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/22)
   and authorized item 1 on 2026-11-29. The plan was merged at
   `e9331719075b4e60f7a07073f9004b2c61e15a79`.
 - **Item 1 accepted:** The owner approved the [Marx/Proudhon essay](../../posts/marx-against-the-philosophy-of-misery.md)
@@ -59,7 +61,7 @@
   [#33](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/33)
   with [#34](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/34),
   and [#35](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/35).
-  The [Roadmap](../../ROADMAP.md#fourth-research-cycle--active) records their publication confirmations.
+  The [Roadmap](../../ROADMAP.md#fourth-research-cycle--complete) records their publication confirmations.
 - **Item 10 scope revised:** On 2026-12-06 the owner withdrew the standalone
   simulator essay and retained the [research brief](economic-simulator-source-record.md)
   in [PR #36](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/36).
@@ -221,8 +223,8 @@ the newer Mutualism arguments to specific textual, comparative, and model
 questions. Empirical confidence stays tied to the evidence in the claim registry.
 
 The owner accepted all ten essays and authorized their releases. Item 10
-is the final planned item and now consists of the simulator research
-brief. The next cycle-level action is to review the research briefs and
-the prioritized closing handoff. Simulator redevelopment and R2
-registration and execution carry forward under the
-[cycle and item workflow](../../docs/WORKFLOW.md).
+closed as the simulator research brief. The
+[closing record](fourth-cycle-synthesis.md) carries the prioritized research
+handoff forward. Cycle 5 focuses on the blog and editorial work. Simulator
+redevelopment and R2 registration and execution resume in a later cycle
+under the [cycle and item workflow](../../docs/WORKFLOW.md).
