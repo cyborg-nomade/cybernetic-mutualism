@@ -6,5 +6,6 @@ export default defineConfig({
     locales: ["en", { path: "pt-br", codes: ["pt-BR"] }],
     routing: { prefixDefaultLocale: true },
   },
+  build: { inlineStylesheets: "always" },
   trailingSlash: "always",
 });

@@ -27,8 +27,10 @@ jobs:
         working-directory: site
       - run: npm run build
         working-directory: site
+      - run: npm run build:download
+        working-directory: site
       - uses: actions/upload-artifact@v7
         with:
           name: antinomia-imediata-editorial-preview
-          path: site/dist/
+          path: site/download/
           if-no-files-found: error

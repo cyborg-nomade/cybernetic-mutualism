@@ -1,6 +1,15 @@
 # Antinomia Imediata editorial preview
 
-Run the local preview with Node.js 24 and npm.
+Download `antinomia-imediata-editorial-preview` from the pull request's
+**Bilingual site preview** check. Extract the entire ZIP and open the
+top-level `index.html` in a browser. Keep the `en` and `pt-br` folders
+next to it so the language switch and all sample pages work.
+
+To build the same download locally with Node.js 24 and npm, run
+`npm ci` and `npm run build:download` from this directory, then open
+`download/index.html`.
+
+To test the hosted build locally, use these commands.
 
 ```sh
 npm ci
@@ -19,10 +28,6 @@ excerpts and sample About pages are editorial drafts. The build marks the
 sample pages `noindex`. A production deployment and the final address,
 canonical URLs, complete translations, and the other point links require
 separate work.
-
-GitHub's **Bilingual site preview** check builds the sample and attaches
-the static files to the workflow run. To view a downloaded build, serve
-the extracted folder from the root of a local HTTP server.
 
 See the [inventory and handoff note](../research/decisions/cycle-5-inventory-and-preview.md)
 for the WordPress snapshot, URL map, and cutover checks.

@@ -2,6 +2,7 @@
 import { editions, locales } from "../../editions";
 
 export function getStaticPaths() {
+  if (import.meta.env.MODE === "download") return [];
   return locales.map((locale) => ({ params: { locale } }));
 }
 
