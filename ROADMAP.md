@@ -732,7 +732,11 @@ merged on 2026-11-10, closing the third cycle through the registered G2 stop.
 All five deliverables are accepted. Coding stability and causal comparisons
 remain unreached; cycle closure supplies no new evidence or confidence increase.
 
-## Fourth Research Cycle — Active
+## Fourth Research Cycle — Complete
+
+The owner authorized formal closure on 2026-12-07. The
+[synthesis and decision record](research/decisions/fourth-cycle-synthesis.md)
+records the outcome and prioritized handoff.
 
 The owner approved the [fourth-cycle plan](research/decisions/fourth-cycle-plan.md)
 through [PR #22](https://github.com/cyborg-nomade/cybernetic-mutualism/pull/22)
@@ -815,8 +819,9 @@ including the new companion on the Symmetrical Macroeconomic Constitution.
 
 Research design is the other Cycle 4 deliverable. The essays feed project
 briefs that identify questions, rivals, candidate sources, and first tests.
-Item 10 is the last planned item. All ten essays have been accepted.
-Formal closure requires acceptance of the research briefs and a prioritized handoff.
+Item 10 was the last planned item. All ten essays were accepted.
+The [closing handoff](research/decisions/fourth-cycle-synthesis.md#research-handoff)
+preserves the seven research briefs for the cycle after the blog relaunch.
 The R2 observability brief is writing and design. Formal preregistration,
 any necessary capture code, and intake through the feasibility decision are
 separate later-cycle items, alongside model reproduction and new empirical

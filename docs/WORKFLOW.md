@@ -20,7 +20,7 @@ essays, evidence passes, and decision records into one oversized review.
 ## lifecycle
 
 1. Start a new chat for a declared research cycle and record its completion and
-   decision criteria.
+   decision criteria. Run the Mutualism project sync at cycle opening.
 2. Select the next item whose dependencies are satisfied.
 3. Update local `main` from `origin/main` before creating the item branch.
 4. Create a descriptive feature branch for that item.
@@ -37,6 +37,23 @@ essays, evidence passes, and decision records into one oversized review.
 10. Return to the cycle chat, update `main`, and select the next unblocked item.
 11. Close the chat only when the cycle's decision record applies its declared
     completion criteria or explicitly records why the cycle stopped.
+
+## cycle-opening Mutualism sync
+
+At the start of every cycle, review the ChatGPT project named **Mutualism**.
+Use the previous cycle's dated intake and topic map to find new or revised
+threads and older material that still lacks a disposition. Read the relevant
+turns and identify their originating conversation. Match them to existing
+essays, claims, and research briefs before creating new items.
+
+Record a dated intake in the cycle plan or its source record. Give each
+selected topic a destination, such as a new essay, an addition to an existing
+draft, or a research question for the queue. Record when a source or part of
+the catalog could not be accessed. Carry forward dispositions for covered or
+deferred topics so the next cycle can see what changed. Summarize the ideas
+needed for the work and keep private conversation text and links in the
+coordinating chat. Verify claims independently for publication and use the
+approved cycle scope when deciding which research can proceed.
 
 Follow-up work may remain in the same branch when it is necessary to complete
 that item's outcome. A materially separate item normally receives a new branch
