@@ -42,6 +42,11 @@ separate work.
 
 ## Cloudflare Pages preview rehearsal
 
+The [review site](https://antinomia-imediata-review.pages.dev/) is a separate
+Pages project. The launch hostname, `antinomia-imediata.pages.dev`, is reserved
+and has no deployments. Cloudflare's dashboard requires a first deployment
+before it offers a preview branch, so the review project has its own baseline.
+
 Download `antinomia-imediata-hosted-preview` from the **Bilingual site preview**
 check. For a merged revision, run the workflow from `main`. The artifact
 contains the verified `dist` directory and a `revision.json` with the full
@@ -61,6 +66,12 @@ upload the prior verified `dist` again. Confirm the branch alias serves the
 earlier content and record the deployment alongside its original revision.
 Cloudflare's [built-in rollback](https://developers.cloudflare.com/pages/configuration/rollbacks/)
 applies to production deployments.
+
+On December 7, 2026, the [original deployment](https://81305dec.antinomia-imediata-review.pages.dev/)
+and the [restored editorial deployment](https://7cbd3570.antinomia-imediata-review.pages.dev/)
+both served all nine files in the [CI artifact](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47811442723/artifacts/16055218030)
+byte for byte. The restore removed a temporary marker that was served during
+the rehearsal while the main review address continued to serve the baseline.
 
 See the [inventory and handoff note](../research/decisions/cycle-5-inventory-and-preview.md)
 for the WordPress snapshot, URL map, and cutover checks.
