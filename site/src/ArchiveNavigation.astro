@@ -1,0 +1,84 @@
+---
+import { editions, type Locale } from "./editions";
+import { previewLink } from "./preview-links";
+import inventory from "../../research/data/cycle-5/wordpress-inventory-2026-12-07.json";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const copy = editions[locale];
+const dateFormat = new Intl.DateTimeFormat(copy.lang, { month: "long", year: "numeric", timeZone: "UTC" });
+const categoryLabels = {
+  project: ["Project", "Projeto"],
+  theory: ["Theory", "Teoria"],
+  economy: ["Political economy", "Economia política"],
+  strategy: ["Political strategy", "Estratégia política"],
+};
+const tagLabels = {
+  mutualism: ["Mutualism", "Mutualismo"],
+  communication: ["Communication", "Comunicação"],
+  coordination: ["Coordination", "Coordenação"],
+  collective: ["Collective power", "Poder coletivo"],
+  development: ["Development", "Desenvolvimento"],
+  fiscal: ["Fiscal policy", "Política fiscal"],
+};
+const metadata: Record<number, { titles: [string, string]; category: keyof typeof categoryLabels; tags: (keyof typeof tagLabels)[] }> = {
+  4279: { titles: ["cybernetic mutualism: a provisional manifesto", "mutualismo cibernético: um manifesto provisório"], category: "project", tags: ["mutualism", "communication"] },
+  4281: { titles: ["after dark mutualism", "depois do mutualismo sombrio"], category: "project", tags: ["mutualism", "collective"] },
+  4284: { titles: ["antinomies are dynamical systems", "antinomias são sistemas dinâmicos"], category: "theory", tags: ["mutualism", "coordination"] },
+  4285: { titles: ["Marx against the Philosophy of Misery", "Marx contra a filosofia da miséria"], category: "theory", tags: ["mutualism", "collective"] },
+  4286: { titles: ["the base has a topology", "a base tem uma topologia"], category: "theory", tags: ["communication", "coordination"] },
+  4287: { titles: ["Uber, financialization, and premature deindustrialization", "Uber, financeirização e desindustrialização prematura"], category: "economy", tags: ["development", "coordination"] },
+  4291: { titles: ["temporal sovereignty", "soberania temporal"], category: "strategy", tags: ["collective", "coordination"] },
+  4293: { titles: ["what would a revolution look like now?", "como seria uma revolução hoje?"], category: "strategy", tags: ["collective", "coordination"] },
+  4296: { titles: ["the real limits of public spending", "os limites reais do gasto público"], category: "economy", tags: ["development", "fiscal"] },
+  4301: { titles: ["Brazil needs railroads before it needs a primary surplus", "o Brasil precisa de ferrovias antes de um superávit primário"], category: "economy", tags: ["development", "fiscal"] },
+};
+const languageIndex = locale === "en" ? 0 : 1;
+const groups = new Map<string, typeof inventory.publicWordPressPosts>();
+for (const post of [...inventory.publicWordPressPosts].reverse()) {
+  const month = post.originalPublishedAtUtc.slice(0, 7);
+  if (!groups.has(month)) groups.set(month, []);
+  groups.get(month)!.push(post);
+}
+const formatMonth = (month: string) => dateFormat.format(new Date(`${month}-01T00:00:00Z`));
+---
+
+<nav class="post-archive" aria-label={copy.posts} data-post-archive>
+  <h2>{copy.posts}</h2>
+  <div class="archive-filters">
+    <label>{copy.month}
+      <select data-archive-filter="month">
+        <option value="">{copy.all}</option>
+        {[...groups.keys()].map((month) => <option value={month}>{formatMonth(month)}</option>)}
+      </select>
+    </label>
+    <label>{copy.category}
+      <select data-archive-filter="category">
+        <option value="">{copy.all}</option>
+        {Object.entries(categoryLabels).map(([id, labels]) => <option value={id}>{labels[languageIndex]}</option>)}
+      </select>
+    </label>
+    <label>{copy.tag}
+      <select data-archive-filter="tag">
+        <option value="">{copy.all}</option>
+        {Object.entries(tagLabels).map(([id, labels]) => <option value={id}>{labels[languageIndex]}</option>)}
+      </select>
+    </label>
+  </div>
+  {[...groups].map(([month, posts]) => (
+    <details class="archive-month" data-archive-month={month} open={month === "2026-08"}>
+      <summary>{formatMonth(month)}</summary>
+      <ul>
+        {posts.map((post) => {
+          const item = metadata[post.wordpressId];
+          const sample = post.wordpressId === 4279 || post.wordpressId === 4281;
+          const href = sample ? previewLink(Astro.url.pathname, post.proposedPaths[copy.lang]) : post.wordpressUrl;
+          return <li data-archive-entry data-category={item.category} data-tags={item.tags.join(" ")}>
+            <a href={href} data-preview-link={sample || undefined}>{item.titles[languageIndex]}{!sample && <span aria-hidden="true"> ↗</span>}</a>
+          </li>;
+        })}
+      </ul>
+    </details>
+  ))}
+  <p data-archive-empty aria-live="polite" hidden>{copy.noPosts}</p>
+</nav>

@@ -41,8 +41,10 @@ The preview was checked in Chromium at 320, 390, 768, and 1,440 pixels.
 All six sample pages opened, switched to their equivalent language page,
 and fit their viewport widths. The entry page's skip link and visible
 keyboard focus worked, and both manifesto excerpts linked to their point 1
-companion. The local build contains nine static files. Confirm the full
-media inventory and final build size before choosing the production host.
+companion. The layout comparison adds text navigation, archive filters,
+and the original WordPress logo. The archive classifications remain
+provisional. Confirm the full media inventory and final build size before
+choosing the production host.
 
 At cutover, refresh the inventory and reconcile any still-scheduled posts with
 their approved release times. Export the later WordPress posts for recovery and

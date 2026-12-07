@@ -1,7 +1,10 @@
 ---
-import { posix } from "node:path";
 import { render, type CollectionEntry } from "astro:content";
 import { archiveUrl, editions } from "./editions";
+import { previewLink } from "./preview-links";
+import ArchiveNavigation from "./ArchiveNavigation.astro";
+import logo from "./assets/wordpress-phi.png?inline";
+import previewScript from "./reading-preview.js?raw";
 import "./site.css";
 
 interface Props {
@@ -13,20 +16,23 @@ const { title, excerpt, kind, locale, path, published_at, canonical_url } = entr
 const copy = editions[locale];
 const otherLocale = locale === "en" ? "pt-br" : "en";
 const other = editions[otherLocale];
-const toPage = (route: string) => import.meta.env.MODE === "download"
-  ? posix.relative(Astro.url.pathname, `${route}index.html`)
-  : route;
+const toPage = (route: string) => previewLink(Astro.url.pathname, route);
 const alternate = toPage(`/${otherLocale}/${other[kind]}/`);
 const manifestoUrl = toPage(`/${locale}/${copy.manifesto}/`);
 const date = published_at && new Intl.DateTimeFormat(copy.lang, {
   dateStyle: "long",
   timeZone: "UTC",
 }).format(new Date(published_at));
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const sections = [
+  { slug: "opening", text: copy.opening },
+  ...headings.filter((heading) => heading.depth === 2),
+  ...(kind === "manifesto" ? [{ slug: "reading-path", text: copy.pointIndex }] : []),
+];
 ---
 
 <!doctype html>
-<html lang={copy.lang}>
+<html lang={copy.lang} data-design="pamphlet" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,44 +44,84 @@ const { Content } = await render(entry);
   </head>
   <body>
     <a class="skip-link" href="#content">{copy.skip}</a>
+    <div class="preview-tools wrap">
+      <div class="design-control" role="group" aria-label={copy.design}>
+        <button type="button" data-design-choice="terminal" aria-pressed="false">{copy.terminal}</button>
+        <button type="button" data-design-choice="pamphlet" aria-pressed="true">{copy.pamphlet}</button>
+      </div>
+      <a href={toPage(`/${locale}/compare/`)} data-preview-link>{copy.compare}</a>
+      <button class="theme-button" type="button" data-theme-toggle aria-pressed="false">{copy.dark}</button>
+    </div>
+
     <header class="masthead wrap">
-      <a class="brand" href={manifestoUrl}>Antinomia Imediata</a>
+      <a class="brand" href={manifestoUrl} data-preview-link>
+        <span class="brand-mark">
+          <span class="terminal-art terminal-art-left" aria-hidden="true">{'+-----]--\n|        \n+-----]--'}</span>
+          <img width="60" height="60" src={logo} alt="" />
+          <span class="terminal-art terminal-art-right" aria-hidden="true">{'--[-----+\n        |\n--[-----+'}</span>
+        </span>
+        <span>Antinomia Imediata</span>
+      </a>
       <nav class="site-links" aria-label={copy.homeNav}>
-        <a href={manifestoUrl} aria-current={kind === "manifesto" ? "page" : undefined}>{copy.manifestoLabel}</a>
-        <a href={toPage(`/${locale}/${copy.about}/`)} aria-current={kind === "about" ? "page" : undefined}>{copy.aboutLabel}</a>
-        <a href={alternate} hreflang={other.lang} lang={other.lang}>{other.language}</a>
+        <details class="site-menu">
+          <summary>{copy.menu}</summary>
+          <div class="menu-panel">
+            <ul class="fixed-pages">
+              <li><a href={manifestoUrl} data-preview-link aria-current={kind === "manifesto" ? "page" : undefined}>{copy.manifestoLabel}</a></li>
+              <li><a href={toPage(`/${locale}/${copy.about}/`)} data-preview-link aria-current={kind === "about" ? "page" : undefined}>{copy.aboutLabel}</a></li>
+              <li><a href={`${archiveUrl}research-programs/`}>{copy.research} <span aria-hidden="true">↗</span></a></li>
+              <li><a href={`${archiveUrl}lrx/`}>LRx <span aria-hidden="true">↗</span></a></li>
+            </ul>
+            <div data-mobile-archive></div>
+          </div>
+        </details>
+        <a href={alternate} hreflang={other.lang} lang={other.lang} data-preview-link>{other.language}</a>
       </nav>
     </header>
 
-    <main id="content" class="wrap" tabindex="-1">
-      <header class="post-header">
-        <p class="preview-label">{kind === "about" ? copy.pagePreview : copy.preview}</p>
-        <h1>{title}</h1>
-        <p class="description">{excerpt}</p>
-        {date && <p class="post-date">{copy.original} <time datetime={published_at}>{date}</time></p>}
-      </header>
-      <div class:list={["reading-layout", { "with-points": kind === "manifesto" }]}>
+    <div class="reading-layout wrap">
+      <aside class="archive-sidebar" data-desktop-archive>
+        <ArchiveNavigation locale={locale} />
+      </aside>
+      <main id="content" class="reading-main" tabindex="-1">
+        <header class="post-header" id="opening">
+          <p class="preview-label">{kind === "about" ? copy.pagePreview : copy.preview}</p>
+          <h1>{title}</h1>
+          <p class="description">{excerpt}</p>
+          {date && <p class="post-date">{copy.original} <time datetime={published_at}>{date}</time></p>}
+        </header>
         <article class="prose" aria-label={title}>
           <Content />
           {canonical_url && <p class="original"><a href={canonical_url}>{copy.originalLink}</a></p>}
         </article>
         {kind === "manifesto" && (
-          <aside class="points" aria-labelledby="point-index">
-            <h2 id="point-index">{copy.pointIndex}</h2>
+          <section class="points" aria-labelledby="reading-path">
+            <h2 id="reading-path">{copy.pointIndex}</h2>
             <ol>
               {copy.points.map((point, index) => (
                 <li>
                   {point}
-                  {index === 0 && <a class="companion" href={toPage(`/${locale}/${copy.essay}/`)}>{copy.pointReading}</a>}
+                  {index === 0 && <a class="companion" href={toPage(`/${locale}/${copy.essay}/`)} data-preview-link>{copy.pointReading}</a>}
                 </li>
               ))}
             </ol>
-          </aside>
+          </section>
         )}
-      </div>
-    </main>
+      </main>
+      {sections.length > 1 && (
+        <aside class="text-nav">
+          <details data-text-nav open>
+            <summary>{copy.contents}</summary>
+            <nav aria-label={copy.contents}>
+              <ul>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ul>
+            </nav>
+          </details>
+        </aside>
+      )}
+    </div>
     <footer class="site-footer wrap">
       <a href={archiveUrl}>{copy.archive}</a>
     </footer>
+    <script is:inline set:html={previewScript}></script>
   </body>
 </html>
