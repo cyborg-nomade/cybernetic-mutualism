@@ -49,10 +49,32 @@ first confirm that the previous attempt has finished and did not publish
 anything. Then return that attempt to the queue. An old reservation cannot
 change the result of a later attempt.
 
-Workers must use the same persistent database file. The temporary file in
+Local workers must share a persistent SQLite file. The temporary file in
 the GitHub rehearsal is discarded after the run. Use the local tests to
 rehearse overlapping workers and reopening the database:
 `uv run --locked pytest tests/test_social_delivery_ledger.py`.
+
+### Shared storage for the scheduled runner
+
+Cloudflare D1 is the proposed shared store for the delivery records. It
+keeps state across GitHub-hosted jobs, fits the current SQLite schema, and
+has a free allowance well above the expected queue size. GitHub artifacts
+can retain reports, but each upload is a separate snapshot. A persistent
+file on a self-hosted runner would require keeping that runner available
+and managing its backups. [Cloudflare D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
+
+The D1 adapter uses the same SQL as the local ledger. One conditional SQL
+statement claims the next eligible entry per destination. A timeout after
+commit may leave a claim uncertain, so the adapter raises an error and
+the next worker sees the held entries. It also checks that a submitted
+batch preserved the existing entries and their approved revisions. Keep
+the first hosted rehearsal on the primary database instance with sample
+data. [Cloudflare D1 transaction behavior](https://developers.cloudflare.com/d1/sql-api/sql-statements/#transactions)
+
+The local API simulation exercises two clients, a conflicting batch, and
+a response lost after commit. A hosted rehearsal still needs an isolated
+D1 database and scoped authentication. Verify those same cases there
+before connecting the scheduled runner to shared storage.
 
 Keep the manual X procedure for public posts until API spending is approved.
 X bills API writes per request and lists a separate rate for posts with a URL.

@@ -124,3 +124,20 @@ def test_one_platform_post_cannot_confirm_two_entries_for_that_platform(tmp_path
         ledger.record_sent(second, "facebook-1")
     assert ledger.records()[1].state == "uncertain"
     assert ledger.claim_due(RELEASE_TIME) == []
+
+
+def test_future_head_holds_later_due_entries_in_reading_order(tmp_path):
+    """The atomic claim does not skip an earlier entry with a future due time."""
+    ledger = DeliveryLedger(tmp_path / "deliveries.sqlite3")
+    first, second = (
+        item
+        for item in plan_deliveries([event("first"), event("second")])
+        if item.key[1] == "threads"
+    )
+    earlier = replace(first, due_at=RELEASE_TIME + timedelta(minutes=1))
+    ledger.enqueue([earlier, second])
+    assert ledger.claim_due(RELEASE_TIME) == []
+    (claim,) = ledger.claim_due(earlier.due_at)
+    assert claim.delivery == earlier
+    with pytest.raises(ValueError, match="must include a timezone"):
+        ledger.claim_due(RELEASE_TIME.replace(tzinfo=None))
