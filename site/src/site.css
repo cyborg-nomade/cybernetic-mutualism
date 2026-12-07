@@ -147,7 +147,9 @@ h1 { margin: 0; font: 700 clamp(1.65rem, 3.05vw, 2.85rem)/1.13 var(--mono); lett
 .post-date { margin: .55rem 0 0; color: var(--muted); font: .78rem/1.4 var(--mono); }
 .prose { padding-top: 1.12rem; font-size: clamp(.91rem, 1.12vw, 1.04rem); line-height: 1.7; }
 .prose p { margin: 0 0 1.05em; text-align: justify; text-align-last: start; hyphens: manual; overflow-wrap: break-word; }
+.prose code { text-transform: none; }
 .prose h2, .points h2 { margin: 1.45em 0 .6em; font: 700 1.35rem/1.2 var(--mono); scroll-margin-top: 1rem; }
+.manifesto-anchor { scroll-margin-top: 1rem; }
 .prose .original { margin-top: 1.75rem; padding-top: .75rem; border-top: 1px solid var(--fine); font: .8rem/1.5 var(--mono); text-align: start; }
 .points { border-top: 1px solid var(--fine); margin-top: 2rem; }
 .points ol { margin: 0; padding-inline-start: 1.45rem; line-height: 1.45; }
@@ -167,7 +169,7 @@ h1 { margin: 0; font: 700 clamp(1.65rem, 3.05vw, 2.85rem)/1.13 var(--mono); lett
 .archive-month li + li, .text-nav li + li { margin-top: .35rem; }
 .archive-month a { overflow-wrap: break-word; }
 .archive-month a span { color: var(--muted); }
-.text-nav { position: sticky; top: 1rem; border-left: 1px solid var(--fine); padding-left: .8rem; }
+.text-nav { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; border-left: 1px solid var(--fine); padding-left: .8rem; }
 .text-nav nav { margin-top: .45rem; }
 .site-footer { margin-top: 3rem; padding-block: 1.2rem; border-top: 1px solid var(--fine); font: .82rem/1.4 var(--mono); }
 

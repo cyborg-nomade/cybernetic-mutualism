@@ -28,8 +28,10 @@ const date = published_at && new Intl.DateTimeFormat(copy.lang, {
 const { Content, headings } = await render(entry);
 const sections = [
   { slug: "opening", text: copy.opening },
-  ...headings.filter((heading) => heading.depth === 2),
-  ...(kind === "manifesto" ? [{ slug: "reading-path", text: copy.pointIndex }] : []),
+  ...(kind === "manifesto"
+    ? [...copy.points.map((text, index) => ({ slug: `point-${index + 1}`, text: `${index + 1}. ${text}` })),
+        { slug: "reading-path", text: copy.pointIndex }]
+    : headings.filter((heading) => heading.depth === 2)),
 ];
 ---
 
@@ -91,14 +93,14 @@ const sections = [
       </aside>
       <main id="content" class="reading-main" tabindex="-1">
         <header class="post-header" id="opening">
-          <p class="preview-label">{kind === "about" ? copy.pagePreview : copy.preview}</p>
+          <p class="preview-label">{kind === "essay" ? copy.preview : copy.pagePreview}</p>
           <h1>{displayTitle}</h1>
           <p class="description">{displayExcerpt}</p>
           {date && <p class="post-date">{copy.original} <time datetime={published_at}>{date}</time></p>}
         </header>
         <article class="prose" aria-label={displayTitle}>
           <Content />
-          {canonical_url && <p class="original"><a href={canonical_url}>{copy.originalLink}</a></p>}
+          {canonical_url && <p class="original"><a href={canonical_url}>{kind === "manifesto" ? copy.manifestoOriginalLink : copy.originalLink}</a></p>}
         </article>
         {kind === "manifesto" && (
           <section class="points" aria-labelledby="reading-path">

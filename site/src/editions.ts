@@ -33,6 +33,7 @@ export const editions = {
     pointReading: "read the point 1 companion",
     original: "originally published",
     originalLink: "read the complete original on wordpress",
+    manifestoOriginalLink: "read the august 30 manifesto on wordpress",
     points: [
       "mutualism is a theory of progress",
       "antinomies do not end",
@@ -79,6 +80,7 @@ export const editions = {
     pointReading: "leia o ensaio que acompanha o ponto 1",
     original: "publicado originalmente em",
     originalLink: "leia o texto original completo no wordpress (em inglês)",
+    manifestoOriginalLink: "leia o manifesto de 30 de agosto no wordpress (em inglês)",
     points: [
       "o mutualismo é uma teoria do progresso",
       "as antinomias não acabam",
