@@ -2,12 +2,12 @@
 
 Proposed on 2026-12-07. Cycle 5 makes the blog easier to enter, read, and
 follow in English and Brazilian Portuguese. The manifesto and its companion
-essays provide the first reading path. Target early 2027 for the relaunch
-and confirm the date once both editions and the handoff are ready. The
-August 30, 2026 manifesto opens the new blog. At launch, a fresh repost of
-the manifesto closes the WordPress blog and points readers to the new
-site. The new blog carries the manifesto and subsequent essays. WordPress
-keeps the earlier archive and the original dated manifesto.
+essays provide the first reading path. January 1, 2027 is the tentative
+relaunch date. Confirm it once both editions and the handoff are ready.
+The August 30, 2026 manifesto opens the new blog. At launch, a fresh
+repost of the manifesto closes the WordPress blog and points readers to
+the new site. The new blog carries the manifesto and subsequent essays.
+WordPress keeps the earlier archive and the original dated manifesto.
 The [Cycle 4 research handoff](fourth-cycle-synthesis.md#research-handoff)
 carries forward to the following cycle.
 
@@ -35,24 +35,27 @@ into the next intake.
 
 ## 2. Site, Hosting, and Archive
 
-**Proposed architecture.** Prototype a static Astro site on Cloudflare
-Pages. Keep reviewed Markdown in Git and read existing TOML front matter
-through the content loader. GitHub Actions builds and checks release
-artifacts, with isolated previews and an explicit production deploy.
+**Proposed architecture.** Prototype a static Astro site on the
+Cloudflare Pages Free plan. Keep reviewed Markdown in Git and read the
+existing TOML front matter through the content loader. GitHub Actions
+builds and checks release artifacts, with isolated previews and an
+explicit production deploy.
 Cloudflare Pages Direct Upload allows deployment of the artifact already
 validated in CI. Use `antinomia-imediata.pages.dev` or
 `antinomiaimediata.pages.dev` if available. Confirm the label at setup and
-check storage and file limits against the media needed by the
-manifesto-era posts and new fixed pages. A custom domain is optional and
-any registration is a separate decision.
-GitHub Pages is the fallback if Cloudflare account access, naming, or
-media limits block the prototype. Its default address includes the GitHub
-owner, so test whether a branded repository path meets the naming goal.
+check the Free plan's 20,000-file limit and 25 MiB per-file limit against
+the built site and its media. A custom domain is optional and any
+registration is a separate decision. GitHub Pages on a public repository
+is the free fallback if Cloudflare account access, naming, or media
+limits block the prototype. Check its 1 GB site limit and test whether
+its default address with the GitHub owner and repository name meets the
+naming goal.
 
 [Astro internationalization](https://docs.astro.build/en/guides/internationalization/) ·
 [Cloudflare Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/) ·
 [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) ·
 [Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) ·
+[GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) ·
 [GitHub Pages custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages)
 
 **Inventory before migration.** Use the August 30 manifesto as the
@@ -218,8 +221,8 @@ recovery and the effect on each channel if a platform is unavailable.
 3. **Release and distribution rehearsal.** Demonstrate exact-revision
    publishing, localized URLs and feeds, recovery and rollback, and
    staging or dry-run delivery for each platform. Agree on the address,
-   platforms, early-2027 launch date, archive cutoff, and scheduling
-   details.
+   platforms, archive cutoff, and scheduling details. Confirm or revise
+   the tentative January 1, 2027 launch date.
 4. **Relaunch and verify.** Open the new blog with the bilingual manifesto
    and republish the manifesto-era essays in the planned order. Verify
    their new editions, publish the final manifesto repost on WordPress
@@ -238,8 +241,8 @@ recovery and the effect on each channel if a platform is unavailable.
 
 ## Conclusions and Next Steps
 
-The manifesto defines the boundary for an early-2027 restart and the
-Mutualism intake establishes the editorial scope. Start with a review-sized
+The manifesto defines the starting point for republication. The Mutualism
+intake establishes the editorial scope. Start with a review-sized
 inventory and preview pull request. Use a bilingual sample to test the
 proposed host and content model and rehearse the transition from the
 final WordPress repost to the ordered editions on the new blog.
