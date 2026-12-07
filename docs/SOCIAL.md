@@ -1,5 +1,25 @@
 # social distribution runbook
 
+## Cycle 5 dry run
+
+Run `uv run --locked pytest tests/test_social_rehearsal.py` to rehearse the
+release trigger and archive queue with sample events. An eligible event
+comes from the production release verifier after both localized pages are
+available. Its proposed deliveries use the Portuguese URL on Facebook and
+Threads and the English URL on X. Preview deployments, translations,
+corrections, and the final WordPress repost produce no deliveries. The
+same post generates one opening-series entry per destination.
+
+The tests cover the proposed Tuesday and Thursday replay slots at local
+noon, missed runs, and uncertain responses. An uncertain delivery holds
+later entries for that destination until it is reconciled. The current
+rehearsal uses sample delivery states. Account authorization, durable
+delivery records, the scheduled runner, and live posting remain pending.
+
+Keep the manual X procedure for public posts until API spending is approved.
+X bills API writes per request and lists a separate rate for posts with a URL.
+[X API pricing](https://docs.x.com/x-api/getting-started/pricing)
+
 ## current procedure
 
 | Destination | Procedure | Cost |
