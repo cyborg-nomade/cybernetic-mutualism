@@ -1,6 +1,6 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
-import { archiveUrl, editions, siteName } from "./editions";
+import { archiveUrl, editions, locales, siteName } from "./editions";
 import { previewLink } from "./preview-links";
 import ArchiveNavigation from "./ArchiveNavigation.astro";
 import logo from "./assets/wordpress-phi.png?inline";
@@ -45,13 +45,30 @@ const sections = [
   <body>
     <a class="skip-link" href="#content">{copy.skip}</a>
     <header class="masthead wrap">
+      <div class="page-utilities">
+        <nav class="language-switch" aria-label={copy.languageNav}>
+          {locales.map((code, index) => (
+            <>
+              {index > 0 && <span class="language-divider" aria-hidden="true">|</span>}
+              {code === locale ? (
+                <span aria-current="page" lang={copy.lang} title={copy.language}>{code}</span>
+              ) : (
+                <a href={alternate} hreflang={other.lang} lang={other.lang} aria-label={other.language} data-preview-link>{code}</a>
+              )}
+            </>
+          ))}
+        </nav>
+        <button class="theme-button" type="button" data-theme-toggle aria-label={copy.dark} title={copy.dark} aria-pressed="false">
+          <span class="moon-icon" aria-hidden="true"></span>
+        </button>
+      </div>
       <a class="brand" href={manifestoUrl} data-preview-link>
         <img class="brand-mark" width="60" height="60" src={logo} alt="" />
         <span>{siteName}</span>
       </a>
       <nav class="site-links" aria-label={copy.homeNav}>
         <details class="site-menu">
-          <summary>{copy.menu}</summary>
+          <summary class="menu-button"><span class="hamburger-icon" aria-hidden="true"></span>{copy.menu}</summary>
           <div class="menu-panel">
             <ul class="fixed-pages">
               <li><a href={manifestoUrl} data-preview-link aria-current={kind === "manifesto" ? "page" : undefined}>{copy.manifestoLabel}</a></li>
@@ -62,8 +79,6 @@ const sections = [
             <div data-mobile-archive></div>
           </div>
         </details>
-        <a href={alternate} hreflang={other.lang} lang={other.lang} data-preview-link>{other.language}</a>
-        <button class="theme-button" type="button" data-theme-toggle aria-pressed="false">{copy.dark}</button>
       </nav>
     </header>
 

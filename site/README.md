@@ -19,9 +19,10 @@ npm run preview
 
 Open the address printed by Astro. The root opens the English manifesto
 excerpt in the selected terminal layout. The centered masthead uses the
-original WordPress phi image and the lowercase site name. Switch on
-**Dark mode** in the masthead. The language switch keeps the theme and
-opens the equivalent Brazilian Portuguese page.
+original WordPress phi image and the lowercase site name. The moon button
+at the top right toggles dark mode. Beside it, `en | pt-br` links to the
+other edition and keeps the selected theme. The centered hamburger button
+opens the fixed-page menu.
 
 The archive sidebar groups the inventory by original publication month.
 Prototype categories are Project, Theory, Political economy, and Political

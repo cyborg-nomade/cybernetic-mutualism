@@ -6,6 +6,7 @@ export const editions = {
   en: {
     lang: "en",
     language: "English",
+    languageNav: "Language",
     manifesto: "manifesto",
     essay: "essays/after-dark-mutualism",
     about: "about",
@@ -50,6 +51,7 @@ export const editions = {
   "pt-br": {
     lang: "pt-BR",
     language: "Português (Brasil)",
+    languageNav: "Idioma",
     manifesto: "manifesto",
     essay: "ensaios/depois-do-mutualismo-sombrio",
     about: "sobre",

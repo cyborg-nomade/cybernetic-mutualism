@@ -32,19 +32,42 @@ summary { cursor: pointer; }
 .skip-link { position: absolute; z-index: 10; inset: .6rem auto auto .6rem; padding: .6rem; background: var(--paper); }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 
-.theme-button {
-  min-height: 2rem;
-  padding: .28rem .65rem;
-  border: 1px solid var(--line);
-  background: var(--paper);
-}
-.theme-button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-
 .masthead {
   position: relative;
   padding: 1.2rem 0 1.05rem;
   border-bottom: 1px dashed var(--ink);
   text-align: center;
+}
+
+.page-utilities {
+  position: absolute;
+  inset: .45rem 0 auto auto;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font: .82rem/1.4 var(--mono);
+}
+.language-switch { display: flex; align-items: baseline; gap: .34rem; }
+.language-switch [aria-current="page"] { font-weight: 700; }
+.language-switch a { display: inline-block; padding-block: .22rem; }
+.language-divider { color: var(--muted); }
+.theme-button, .menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+.theme-button { min-width: 2rem; padding: 0; }
+.theme-button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.moon-icon {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  box-shadow: inset .32rem -.16rem currentColor;
+  transform: rotate(-16deg);
 }
 
 .brand {
@@ -62,14 +85,24 @@ summary { cursor: pointer; }
 .site-links {
   display: flex;
   justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .4rem .8rem;
   margin-top: .65rem;
   font: .82rem/1.4 var(--mono);
 }
 .site-menu { position: relative; }
-.site-menu summary { color: var(--ink); font-weight: 650; }
+.menu-button {
+  gap: .45rem;
+  padding: .22rem .65rem;
+  list-style: none;
+  font-weight: 650;
+}
+.menu-button::-webkit-details-marker { display: none; }
+.menu-button:hover, .site-menu[open] > .menu-button { border-color: var(--accent); color: var(--accent); }
+.hamburger-icon {
+  width: .9rem;
+  height: .65rem;
+  border-block: 1.5px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+}
 .menu-panel {
   position: absolute;
   z-index: 4;
@@ -146,4 +179,8 @@ h1 { margin: 0; font: 700 clamp(1.65rem, 3.05vw, 2.85rem)/1.13 var(--mono); lett
   }
   .text-nav nav a { display: inline-block; padding: .25rem 0; }
   .site-footer { padding-bottom: 3.6rem; }
+}
+
+@media (max-width: 32rem) {
+  .masthead { padding-top: 2.9rem; }
 }
