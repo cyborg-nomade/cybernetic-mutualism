@@ -8,10 +8,12 @@ belongs in the new site's release queue at its approved revision. The
 manual procedure below applies to publication explicitly authorized by
 the owner, including the final WordPress manifesto repost at cutover.
 
-WordPress executes its own schedules. Check pending entries directly
-before their scheduled release and preserve their approved revisions and
-original dates when moving them into the new site's queue. Record the
-status and destination of any public essay the owner chooses to withdraw.
+On December 7, 2026, the eleven public essays after the original manifesto
+were made private. WordPress posts 4318 and 4321 were returned to drafts,
+canceling their December 8 and 9 releases, both scheduled for noon Berlin
+time. Keep their approved revisions and sequence for the new site's queue.
+The original manifesto remains the newest public post on WordPress until
+the cutover repost.
 
 ## outcome
 
