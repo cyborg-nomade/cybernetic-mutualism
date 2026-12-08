@@ -1,0 +1,42 @@
+name: Social account verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      destination:
+        description: Account to verify
+        required: true
+        type: choice
+        options:
+          - facebook
+          - threads
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    environment: social-rehearsal
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: '0.11.28'
+          python-version: '3.13'
+      - name: Verify the Facebook Page
+        if: inputs.destination == 'facebook'
+        env:
+          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+        run: uv run --locked --no-dev python -m scripts.check_social_account facebook
+      - name: Verify the Threads profile
+        if: inputs.destination == 'threads'
+        env:
+          THREADS_USER_ID: ${{ vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: uv run --locked --no-dev python -m scripts.check_social_account threads
