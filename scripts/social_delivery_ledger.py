@@ -48,6 +48,7 @@ CLAIM_DUE = """
 UPDATE deliveries
 SET state = 'uncertain', attempt_id = ? || '-' || position
 WHERE state = 'pending' AND due_at <= ?
+AND (? = '' OR (post_id = ? AND destination = ?))
 AND NOT EXISTS (
     SELECT 1 FROM deliveries AS earlier
     WHERE earlier.destination = deliveries.destination
@@ -116,9 +117,9 @@ class DeliveryClaim:
     attempt_id: str
 
 
-def read_record(row: Mapping[str, Any]) -> DeliveryRecord:
-    """Convert a SQLite result row into a delivery and its state."""
-    delivery = Delivery(
+def read_delivery(row: Mapping[str, Any]) -> Delivery:
+    """Read the immutable delivery fields from a queue row or release receipt."""
+    return Delivery(
         key=(row["post_id"], cast(Destination, row["destination"])),
         locale=cast(Locale, row["locale"]),
         purpose=cast(Purpose, row["purpose"]),
@@ -126,8 +127,12 @@ def read_record(row: Mapping[str, Any]) -> DeliveryRecord:
         url=row["url"],
         due_at=datetime.fromisoformat(row["due_at"]),
     )
+
+
+def read_record(row: Mapping[str, Any]) -> DeliveryRecord:
+    """Convert a SQLite result row into a delivery and its state."""
     return DeliveryRecord(
-        delivery,
+        read_delivery(row),
         cast(DeliveryState, row["state"]),
         row["attempt_id"],
         row["platform_post_id"],
@@ -189,6 +194,12 @@ def read_claims(rows: Iterable[Mapping[str, Any]]) -> list[DeliveryClaim]:
     ]
 
 
+def claim_parameters(now: datetime, key: DeliveryKey | None) -> tuple[str, ...]:
+    """Bind an optional selection to the same statement that reserves the entry."""
+    post, destination = key or ("", "")
+    return (uuid4().hex, as_utc(now).isoformat(), destination, post, destination)
+
+
 def sent_parameters(claim: DeliveryClaim, platform_post_id: str) -> tuple[str, ...]:
     """Validate the platform ID and bind it to the current attempt."""
     platform_post_id = platform_post_id.strip()
@@ -235,11 +246,12 @@ class DeliveryLedger:
             db.row_factory = sqlite3.Row
             return _records(db)
 
-    def claim_due(self, now: datetime) -> list[DeliveryClaim]:
-        """Reserve one due entry per destination and commit its uncertain state."""
-        parameters = (uuid4().hex, as_utc(now).isoformat())
+    def claim_due(
+        self, now: datetime, *, key: DeliveryKey | None = None
+    ) -> list[DeliveryClaim]:
+        """Commit a reservation for a selected due entry or each due channel head."""
         with self._transaction() as db:
-            rows = db.execute(CLAIM_DUE, parameters).fetchall()
+            rows = db.execute(CLAIM_DUE, claim_parameters(now, key)).fetchall()
         return read_claims(dict(row) for row in rows)
 
     def record_sent(self, claim: DeliveryClaim, platform_post_id: str) -> None:
