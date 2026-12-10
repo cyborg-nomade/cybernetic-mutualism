@@ -22,6 +22,7 @@ def test_default_report_matches_the_sample_slot(monkeypatch, capsys):
     report = json.loads(capsys.readouterr().out)
     assert report["mode"] == "rehearsal"
     assert report["trigger_cron"] == cron
+    assert report["handoff"] is None
     assert report["as_of"] == "2027-01-05T15:15:00+00:00"
     assert {item["destination"] for item in report["due"]} == {"facebook", "x"}
     assert {item["post"] for item in report["due"]} == {"sample-archive-1"}
@@ -34,6 +35,45 @@ def test_default_report_matches_the_sample_slot(monkeypatch, capsys):
         datetime.fromisoformat(local_time) == observed_at
         for local_time in report["local_clocks"].values()
     )
+    assert report["delivery_runner"] == {
+        "facebook": {"outcome": "ready", "post_id": "sample-archive-1", "detail": ""},
+        "threads": {"outcome": "blocked", "post_id": "sample-manifesto", "detail": ""},
+    }
+
+
+def test_handoff_records_both_clocks_and_runner_delay(monkeypatch, capsys):
+    """The report separates the cron slot from the two actual start clocks."""
+    command(
+        monkeypatch,
+        "--scheduled-for",
+        "2024-01-01T12:06:00Z",
+        "--timer-started-at",
+        "2024-01-01T12:06:34.120Z",
+    )
+    report = json.loads(capsys.readouterr().out)
+    handoff = report["handoff"]
+    assert handoff["scheduled_for"] == "2024-01-01T12:06:00+00:00"
+    assert handoff["timer_started_at"] == "2024-01-01T12:06:34.120000+00:00"
+    assert (
+        handoff["runner_delay_seconds"]
+        == (
+            datetime.fromisoformat(report["observed_at"])
+            - datetime.fromisoformat(handoff["scheduled_for"])
+        ).total_seconds()
+    )
+
+
+@pytest.mark.parametrize("timer_start", [None, "2024-01-01T12:05:59Z"])
+def test_handoff_rejects_missing_or_inconsistent_clocks(
+    monkeypatch, capsys, timer_start
+):
+    """Malformed handoff data cannot be reported as a successful timing sample."""
+    flags = ["--scheduled-for", "2024-01-01T12:06:00Z"]
+    if timer_start:
+        flags.extend(["--timer-started-at", timer_start])
+    with pytest.raises(SystemExit):
+        command(monkeypatch, *flags)
+    assert "timer" in capsys.readouterr().err
 
 
 def test_manual_run_can_rehearse_a_later_poll(monkeypatch, capsys):
