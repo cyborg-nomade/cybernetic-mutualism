@@ -250,6 +250,24 @@ own clock separately from the sample release dates.
 [GitHub workflow dispatch permissions](https://docs.github.com/en/rest/actions/workflows?apiVersion=2026-03-10#create-a-workflow-dispatch-event) ·
 [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 
+On December 10, 2026, the 16:14 UTC slot reached the Worker at
+16:14:45.410 UTC. The runtime compatibility date was December 10 and
+the requested `error` redirect mode required an opt-in. The request
+failed before dispatch and GitHub showed no run for the slot. The relay
+now uses `manual` redirect handling and treats any response other than
+HTTP 200 as a failed dispatch. This keeps the token from following a
+redirect without depending on the opt-in flag.
+[Cloudflare redirect compatibility](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#reject-redirects-in-fetch)
+
+The 16:24 UTC retry succeeded. Cloudflare started at 16:24:45.414 UTC
+and logged GitHub's run ID at 16:24:47.121 UTC. The GitHub job started at
+16:24:54 UTC. The delivery decision ran at 16:25:04.327 UTC, 64.3 seconds
+after the slot. The runner reported a ready Facebook sample and a
+blocked Threads sample, checked the SQLite queue was unchanged, and
+completed successfully on the approved `main` revision. The temporary
+cron and slot were removed and their absence verified after reloading
+the Worker settings. [Verified GitHub run](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/48592396633)
+
 ## WordPress-era procedure
 
 | Destination | Procedure | Cost |
