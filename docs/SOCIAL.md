@@ -194,8 +194,8 @@ production runner to the initialized queue is part of cutover setup.
 
 The [timing Worker](../scripts/social_timing_rehearsal.mjs) records the UTC
 time in the cron event, the actual handler start, and the difference in
-milliseconds. Its `workers.dev` and preview URLs are disabled. The Worker
-uses no bindings or credentials. A local scheduled event in Cloudflare's
+milliseconds. Its `workers.dev` and preview URLs are disabled. The timer
+measurement uses no bindings or credentials. A local event in Cloudflare's
 Wrangler emulator returned `ok` and produced the expected timing record.
 In the Worker dashboard, temporarily
 add `*/2 * * * *` under **Settings → Trigger events**, then click the
@@ -217,6 +217,38 @@ creation. The temporary trigger was removed after the samples and the
 settings still showed no triggers after reload. These measurements cover
 Cloudflare timer execution. The end-to-end rehearsal must also measure
 the handoff from the timer to the delivery runner before production use.
+
+### Rehearse the handoff to GitHub Actions
+
+The timing Worker sends `workflow_dispatch` to the **Social schedule
+rehearsal** workflow on `main`. The runner reads a synthetic SQLite queue,
+reports what the Facebook and Threads delivery code would do, and
+verifies that both dry runs leave the sample records intact. It reports
+the nominal UTC schedule, the timer's actual start, and the runner's
+own clock separately from the sample release dates.
+
+1. Review and merge both ends of the handoff. Keep the Worker web routes
+   disabled and `SOCIAL_DELIVERY_ENABLED` set to `false` in `social-production`.
+2. With the owner's approval, generate a fine-grained GitHub token for
+   `cyborg-nomade/cybernetic-mutualism` only, with **Actions: Read and write**
+   and the shortest available expiry. GitHub grants this permission for
+   the whole selected repository. Save the token directly as the
+   Cloudflare Worker secret `REHEARSAL_DISPATCH_TOKEN`.
+3. Set `REHEARSAL_SLOT_UTC` to one future even UTC minute, in the form
+   `YYYY-MM-DDTHH:mm:00Z`. Allow time for propagation. Add `*/2 * * * *`, save,
+   and reload to check the settings. The Worker attempts a dispatch only
+   when both it and the cron event are within that selected two-minute
+   slot. An ambiguous response requires checking GitHub before choosing
+   another slot.
+4. Open the run ID logged by the Worker. Verify the run used `main`,
+   completed successfully, and recorded a ready Facebook sample and a
+   blocked Threads sample. Record the elapsed time from the nominal slot
+   to GitHub's runner and the dispatch response time.
+5. Remove the cron and the slot setting, save the changes, and verify
+   their removal. Revoke the temporary token after the rehearsal.
+
+[GitHub workflow dispatch permissions](https://docs.github.com/en/rest/actions/workflows?apiVersion=2026-03-10#create-a-workflow-dispatch-event) ·
+[Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 
 ## WordPress-era procedure
 
