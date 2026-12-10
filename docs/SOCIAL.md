@@ -87,8 +87,8 @@ environment `d1-rehearsal` for `main` with `D1_ACCOUNT_ID` and
 environment secret. The token needs D1 Read access for the Cloudflare
 account holding the rehearsal database. The job reports the expected
 counts and verifies that the recorded reading order and confirmation
-match. The database and sample outcomes are already in place. GitHub
-authentication and the first manual API run are pending.
+match. The [first completed hosted check](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/47900768780)
+verified all six records through the authenticated API on December 7, 2026.
 [D1 API permissions](https://developers.cloudflare.com/api/resources/d1/subresources/database/methods/query/) ·
 [GitHub environment settings](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
 
@@ -116,8 +116,62 @@ when authorizing the app. [Facebook Page publishing](https://developers.facebook
 The posting adapters verify the account before sending an approved
 Portuguese caption and launch-site URL. Facebook returns the new Page post
 ID. Threads creates a text container and returns the post ID after
-publication. The current workflow checks identities. A rehearsal with the
-real posting permissions and a scheduled production runner are pending.
+publication. The live identity checks passed for the
+[Facebook Page](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/48523749195)
+and the [Threads profile](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/48525085295).
+These GitHub runs test account reads. Verify the granted publishing scopes
+and credential expiry for cutover.
+
+### Verify and queue a release
+
+Save the exact approved source commit and the production build's
+`revision.json`. Use the artifact from that build as the digest source.
+The ordered post list is a JSON array with `post_id`, `kind`, `not_before`
+(ISO 8601 with an offset), and `urls` (`en` and `pt-br`) for each post.
+Use `announcement` for a new post, `replay` for an archive slot, and
+`none` for a release with no separate announcement. The verifier checks
+only posts whose release time has arrived. It reads both canonical public
+pages, requires matching file sizes and SHA-256 digests, and checks their
+languages, indexing directives, and alternate links. A failed page check
+stops the batch.
+
+```sh
+uv run --locked python -m scripts.verify_social_release \
+  --revision "$APPROVED_REVISION" --posts releases.json --build revision.json \
+  > verified-queue.json
+```
+
+Keep the successful `verified-queue.json` with the release record. Reuse
+that file when retrying an append so the saved due times stay stable. With
+`D1_ACCOUNT_ID`, `D1_DATABASE_ID`, and `D1_API_TOKEN` set for the selected
+queue, use `python -m scripts.manage_social_queue initialize` once, then
+`python -m scripts.manage_social_queue append verified-queue.json`. Use
+`python -m scripts.manage_social_queue list` to inspect the results. Use
+the designated production queue only after the cutover decision.
+
+### Check and run a due delivery
+
+Keep the reviewed caption file with the release record. It uses the
+verified queue rows plus a `caption` on each approved row. With the D1
+settings above, `python -m scripts.run_due_social facebook --captions captions.json`
+reports what the Facebook runner would do. Use `threads` for the other
+destination. A dry run only needs D1 Read access. A live call also needs
+D1 Write access, the platform account settings above, `--send`, and
+`SOCIAL_DELIVERY_ENABLED=true`.
+
+Use `--max-delay-minutes` to apply the approved posting window. An
+overdue result leaves the entry pending for review. The first
+[Berlin](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/48174965895)
+and [São Paulo](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/48203282542)
+rehearsals both succeeded but started more than ten hours after the
+intended slots. Check timing before selecting the production trigger.
+
+If the run reports `unconfirmed` or `blocked`, check the queue and the
+platform's post history. Use `manage_social_queue confirm DESTINATION
+POST_ID ATTEMPT_ID PLATFORM_POST_ID` once the post is confirmed. Use
+`manage_social_queue requeue DESTINATION POST_ID ATTEMPT_ID` only after
+confirming the attempt finished without a post. The timed production
+runner and a separate production queue still need cutover setup.
 
 ## WordPress-era procedure
 
@@ -169,8 +223,11 @@ On a phone, confirm the connection once in the Jetpack app:
    composer. Use **Save** to keep a draft if rehearsing before cutover.
 2. After the English edition is live, paste the approved English
    introduction and canonical English URL into the composer.
-3. Review the content and link preview, then publish at the approved
-   release time and record the URL of the X post in the delivery record.
+3. Review the content and link preview. At the approved release time,
+   run `python -m scripts.manage_social_queue reserve-x POST_ID` on the
+   shared queue. It returns an attempt ID and the English URL.
+4. Publish using that URL, then record the post's numeric ID with
+   `python -m scripts.manage_social_queue confirm x POST_ID ATTEMPT_ID PLATFORM_POST_ID`.
    Check the profile before retrying an uncertain result.
    [X desktop posting and drafts](https://help.x.com/en/using-x/how-to-post)
 

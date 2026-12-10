@@ -102,6 +102,25 @@ def test_d1_queue_survives_workers_and_preserves_channel_order(api):
         second.reconcile_not_sent(claims["x"])
 
 
+def test_d1_reserves_only_the_requested_destination_and_post(api):
+    """A targeted reservation leaves the other destinations available."""
+    ledger = D1DeliveryLedger(ACCOUNT, DATABASE, TOKEN)
+    ledger.initialize()
+    ledger.enqueue(_queue())
+    key = ("manifesto", "threads")
+    (first,) = ledger.claim_due(NOW, key=key)
+    ledger.record_sent(first, "synthetic-post")
+    assert ledger.claim_due(NOW, key=key) == []
+    assert [record.state for record in ledger.records()] == [
+        "pending",
+        "sent",
+        "pending",
+        "pending",
+        "pending",
+        "pending",
+    ]
+
+
 def test_conflicting_d1_batch_does_not_append_any_rows(api):
     """A conflicting existing revision rejects the whole batch in one statement."""
     ledger = D1DeliveryLedger(ACCOUNT, DATABASE, TOKEN)

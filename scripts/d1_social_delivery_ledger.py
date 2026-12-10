@@ -1,13 +1,14 @@
 """Store social delivery state in Cloudflare D1 through its authenticated API."""
 
 import json
+import os
 import re
 from collections.abc import Iterable
 from datetime import datetime
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from scripts.social_delivery_ledger import (
     APPEND_QUEUE,
@@ -18,7 +19,7 @@ from scripts.social_delivery_ledger import (
     SCHEMA,
     DeliveryClaim,
     DeliveryRecord,
-    as_utc,
+    claim_parameters,
     prepare_queue,
     queue_payload,
     read_claims,
@@ -26,7 +27,7 @@ from scripts.social_delivery_ledger import (
     sent_parameters,
     verify_queue,
 )
-from scripts.social_rehearsal import Delivery
+from scripts.social_rehearsal import Delivery, DeliveryKey
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -64,6 +65,15 @@ class D1DeliveryLedger:
         self._authorization = f"Bearer {api_token.strip()}"
         self._opener = build_opener(_NoRedirect())
 
+    @classmethod
+    def from_environment(cls) -> "D1DeliveryLedger":
+        """Open the queue selected by the operator's environment settings."""
+        return cls(
+            os.environ["D1_ACCOUNT_ID"],
+            os.environ["D1_DATABASE_ID"],
+            os.environ["D1_API_TOKEN"],
+        )
+
     def _query(self, sql: str, params: tuple[str, ...] = ()) -> list[dict[str, Any]]:
         request = Request(
             self._url,
@@ -96,11 +106,11 @@ class D1DeliveryLedger:
         """Read the queue and outcomes in their recorded order."""
         return [read_record(row) for row in self._query(READ_QUEUE)]
 
-    def claim_due(self, now: datetime) -> list[DeliveryClaim]:
-        """Commit each reservation before placing it in the returned batch."""
-        return read_claims(
-            self._query(CLAIM_DUE, (uuid4().hex, as_utc(now).isoformat()))
-        )
+    def claim_due(
+        self, now: datetime, *, key: DeliveryKey | None = None
+    ) -> list[DeliveryClaim]:
+        """Commit a reservation for a selected due entry or each due channel head."""
+        return read_claims(self._query(CLAIM_DUE, claim_parameters(now, key)))
 
     def record_sent(self, claim: DeliveryClaim, platform_post_id: str) -> None:
         """Persist a confirmed platform post ID against its current attempt."""
