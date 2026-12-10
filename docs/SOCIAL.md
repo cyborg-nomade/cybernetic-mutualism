@@ -149,6 +149,21 @@ queue, use `python -m scripts.manage_social_queue initialize` once, then
 `python -m scripts.manage_social_queue list` to inspect the results. Use
 the designated production queue only after the cutover decision.
 
+### Production queue and pause
+
+Cloudflare D1 `antinomia-social-production` is separate from the sample
+database. The production database was initialized with the reviewed
+`deliveries` schema on December 10, 2026. A query in the D1 console
+returned zero rows. The account used two of its ten Workers Free
+database slots. [Cloudflare D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
+
+The GitHub environment `social-production` permits runs from `main`
+only. Its database identifiers are configured and
+`SOCIAL_DELIVERY_ENABLED` is `false`. Its credential list is empty.
+Before enabling delivery at the approved cutover, authorize the account
+credentials, connect the queue to the selected trigger, and complete a
+dry run with the launch configuration.
+
 ### Check and run a due delivery
 
 Keep the reviewed caption file with the release record. It uses the
@@ -164,14 +179,44 @@ overdue result leaves the entry pending for review. The first
 [Berlin](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/48174965895)
 and [São Paulo](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/48203282542)
 rehearsals both succeeded but started more than ten hours after the
-intended slots. Check timing before selecting the production trigger.
+intended slots. A [manual missed-run rehearsal](https://github.com/cyborg-nomade/cybernetic-mutualism/actions/runs/48530700941)
+on December 10 started four seconds after dispatch and passed. Check
+timing before selecting the production trigger.
 
 If the run reports `unconfirmed` or `blocked`, check the queue and the
 platform's post history. Use `manage_social_queue confirm DESTINATION
 POST_ID ATTEMPT_ID PLATFORM_POST_ID` once the post is confirmed. Use
 `manage_social_queue requeue DESTINATION POST_ID ATTEMPT_ID` only after
-confirming the attempt finished without a post. The timed production
-runner and a separate production queue still need cutover setup.
+confirming the attempt finished without a post. Wiring the timed
+production runner to the initialized queue is part of cutover setup.
+
+### Cloudflare timer rehearsal
+
+The [timing Worker](../scripts/social_timing_rehearsal.mjs) records the UTC
+time in the cron event, the actual handler start, and the difference in
+milliseconds. Its `workers.dev` and preview URLs are disabled. The Worker
+uses no bindings or credentials. A local scheduled event in Cloudflare's
+Wrangler emulator returned `ok` and produced the expected timing record.
+In the Worker dashboard, temporarily
+add `*/2 * * * *` under **Settings → Trigger events**, then click the
+settings page's **Save** and reload to verify the trigger is present.
+Under **Observability → Events**, compare unique scheduled times with the
+corresponding handler starts. Remove the temporary trigger, save again,
+and reload to verify its removal.
+Cloudflare runs cron expressions in UTC and configuration changes can
+take up to 15 minutes to propagate.
+[Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
+
+On December 10, 2026, deployed Worker version `05c67be7` recorded eight
+consecutive hosted starts for the two-minute slots from 11:00 through
+11:14 UTC. The handler began 33.907–34.294 seconds after the nominal
+minute boundary. The event's own `scheduledTime` was 33 seconds after
+each boundary. The handler started 907–1,294 milliseconds after that
+timestamp. The first logs became visible roughly 30 minutes after Worker
+creation. The temporary trigger was removed after the samples and the
+settings still showed no triggers after reload. These measurements cover
+Cloudflare timer execution. The end-to-end rehearsal must also measure
+the handoff from the timer to the delivery runner before production use.
 
 ## WordPress-era procedure
 
