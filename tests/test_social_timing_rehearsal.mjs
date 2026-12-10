@@ -28,7 +28,7 @@ test("dispatches only the pinned dry run and logs its run ID", async (context) =
   assert.equal(request.mock.callCount(), 1);
   const [url, options] = request.mock.calls[0].arguments;
   assert.match(url, /^https:\/\/api\.github\.com\/repos\/cyborg-nomade\/cybernetic-mutualism\/actions\/workflows\/social-schedule-rehearsal\.yml\/dispatches$/);
-  assert.equal(options.redirect, "error");
+  assert.equal(options.redirect, "manual");
   assert.equal(options.headers.Authorization, `Bearer ${TOKEN}`);
   assert.deepEqual(JSON.parse(options.body), {
     ref: "main",
@@ -63,13 +63,16 @@ test("incomplete, early, stale, and different slots cannot dispatch", async (con
 test("GitHub errors and ambiguous responses escape without retry or credentials", async (context) => {
   context.mock.method(Date, "now", () => SLOT_TIME + 34_000);
   context.mock.method(console, "log", () => {});
-  const responses = [new Response(TOKEN, { status: 403 }), Response.json({}), new Error(TOKEN)];
+  const responses = [
+    new Response(null, { status: 307, headers: { Location: "https://unrelated.example" } }),
+    new Response(TOKEN, { status: 403 }), Response.json({}), new Error(TOKEN),
+  ];
   const request = context.mock.method(globalThis, "fetch", async () => {
     const response = responses.shift();
     if (response instanceof Error) throw response;
     return response;
   });
-  for (const message of [/HTTP 403/, /workflow run ID/, /could not be confirmed/]) {
+  for (const message of [/HTTP 307/, /HTTP 403/, /workflow run ID/, /could not be confirmed/]) {
     const event = cronEvent(context);
     await assert.rejects(worker.scheduled(event, settings), (error) => {
       assert.match(error.message, message);
@@ -77,5 +80,5 @@ test("GitHub errors and ambiguous responses escape without retry or credentials"
     });
     assert.equal(event.noRetry.mock.callCount(), 1);
   }
-  assert.equal(request.mock.callCount(), 3);
+  assert.equal(request.mock.callCount(), 4);
 });

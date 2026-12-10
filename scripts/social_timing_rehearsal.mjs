@@ -22,7 +22,7 @@ async function dispatch(token, slot, started) {
   try {
     response = await fetch(WORKFLOW, {
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(10_000),
       headers: {
         Accept: "application/vnd.github+json",
