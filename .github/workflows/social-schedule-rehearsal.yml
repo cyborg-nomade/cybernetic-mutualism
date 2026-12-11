@@ -1,0 +1,69 @@
+name: Social schedule rehearsal
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/social-schedule-rehearsal.yml'
+      - 'scripts/run_social_rehearsal.py'
+      - 'scripts/run_due_social.py'
+      - 'scripts/social_delivery_ledger.py'
+      - 'scripts/social_rehearsal.py'
+      - 'scripts/social_timing_rehearsal.mjs'
+      - 'tests/test_run_social_rehearsal.py'
+      - 'tests/test_social_delivery_ledger.py'
+      - 'tests/test_social_timing_rehearsal.mjs'
+  workflow_dispatch:
+    inputs:
+      as_of:
+        description: Optional sample queue time in ISO 8601 with an offset
+        type: string
+      scheduled_for:
+        description: Optional nominal UTC slot from the rehearsal timer
+        type: string
+      timer_started_at:
+        description: Optional observed UTC start of the rehearsal timer
+        type: string
+  schedule:
+    - cron: '7 12 * * 2,4'
+      timezone: Europe/Berlin
+    - cron: '11 12 * * 2,4'
+      timezone: America/Sao_Paulo
+
+permissions:
+  contents: read
+
+jobs:
+  rehearse:
+    if: github.event_name != 'workflow_dispatch' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: '0.11.28'
+          python-version: '3.13'
+      - name: Evaluate the sample delivery queue
+        env:
+          AS_OF: ${{ inputs.as_of }}
+          TRIGGER_CRON: ${{ github.event.schedule }}
+          SCHEDULED_FOR: ${{ inputs.scheduled_for }}
+          TIMER_STARTED_AT: ${{ inputs.timer_started_at }}
+        run: |
+          arguments=(--cron "$TRIGGER_CRON")
+          if [[ -n "$AS_OF" ]]; then arguments+=(--as-of "$AS_OF"); fi
+          if [[ -n "$SCHEDULED_FOR" ]]; then arguments+=(--scheduled-for "$SCHEDULED_FOR"); fi
+          if [[ -n "$TIMER_STARTED_AT" ]]; then arguments+=(--timer-started-at "$TIMER_STARTED_AT"); fi
+          uv run --locked --no-dev python -m scripts.run_social_rehearsal \
+            "${arguments[@]}" > "$RUNNER_TEMP/social-rehearsal.json"
+          cat "$RUNNER_TEMP/social-rehearsal.json"
+          {
+            echo '## Sample social queue'
+            echo '```json'
+            cat "$RUNNER_TEMP/social-rehearsal.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Validate the timer handoff against synthetic API responses
+        if: github.event_name == 'pull_request'
+        run: node --test tests/test_social_timing_rehearsal.mjs

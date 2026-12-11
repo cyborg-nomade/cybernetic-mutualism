@@ -17,7 +17,7 @@ de uma reconciliação definitiva. produzem umas às outras. limitam umas às
 outras. intensificam umas às outras. seu conflito não é um ruído sobreposto
 à sociedade. é um dos processos pelos quais a sociedade se constitui.
 
-o nome substitui um anterior, *mutualismo sombrio*. a escuridão nomeava uma
+o nome substitui o anterior, *mutualismo sombrio*. a escuridão nomeava uma
 ruptura com o humanismo otimista, com o progresso linear e com a crença de
 que bastava escolher os ideais corretos e pô-los em prática. o nome
 cibernético é mais preciso. seu objeto não é a escuridão, mas a
@@ -57,9 +57,9 @@ não há razão para pressupor uma descentralização final, um plano central
 final, uma classe final, um mercado final ou uma revolução final. ordens
 duradouras podem gerar novas assimetrias e contraforças quando certas
 posições acumulam vantagens, quando os ambientes mudam ou quando controles
-anteriores provocam respostas organizadas. trata-se de uma hipótese
-histórica. algumas ordens podem eliminar uma assimetria específica sem
-substituí-la, e choques externos podem explicar melhor a recorrência. o
+anteriores provocam respostas organizadas. é uma hipótese histórica, não
+uma lei universal. algumas ordens podem eliminar uma assimetria específica
+sem substituí-la, e choques externos podem explicar melhor a recorrência. o
 desaparecimento de uma contradição pode mudar o campo em que outras se
 desenvolvem.
 
@@ -107,9 +107,9 @@ artefatos culturais reorganizam a percepção. visões de mundo alteram
 instituições. tecnologias de comunicação surgem de arranjos produtivos e
 científicos anteriores. choques podem entrar por qualquer ponto.
 
-o circuito não reduz tudo a retroalimentação. a hipótese é que a maioria dos
-fenômenos humanos duradouros acaba entrando nesse circuito e que seus
-efeitos só podem ser compreendidos em relação a ele.
+isso não quer dizer que tudo seja retroalimentação. a hipótese é que a
+maioria dos fenômenos humanos duradouros acaba entrando nesse circuito
+e que seus efeitos só podem ser compreendidos em relação a ele.
 
 ## 5. os substratos definem espaços e as fases traçam trajetórias
 
@@ -186,9 +186,9 @@ contestável.
 marx oferece a análise mais forte do capital como processo social impessoal,
 da exploração, da formação de classes e de como ordens históricas produzem
 as condições da própria transformação. o mutualismo cibernético aceita a
-luta de classes como um motor central da história. em cada caso, cabe
-investigar se as relações de produção são a camada explicativa mais profunda
-de que dispomos.
+luta de classes como um motor central da história, sem pressupor que as
+relações de produção sejam, em todos os casos, a camada explicativa mais
+profunda de que dispomos.
 
 a topologia da comunicação condiciona quais relações produtivas podem ser
 coordenadas, observadas, impostas e imaginadas. a base, portanto, se amplia
@@ -237,7 +237,7 @@ variáveis ou previsões da teoria para justificar sua adoção.
 o modelo prescinde de escolhas individuais ou coletivas sem causa. os
 agentes agem por meio de modelos limitados, impulsos herdados, incentivos
 materiais, instituições e sinais. aquilo que a consciência experimenta como
-decisão faz parte do mecanismo causal.
+decisão faz parte do mecanismo causal, sem escapar a ele.
 
 modelar, criticar e agir politicamente pode ter efeitos justamente porque um
 modelo, ao entrar na sociedade, se torna outra causa dentro do circuito. uma
@@ -262,7 +262,7 @@ por isso, a organização política deve ser analisada em termos de
 sensoriamento, memória, tempo de resposta, variedade requerida, correção de
 erros e captura. planos fracassam quando seus controladores não conseguem
 representar os ambientes em que atuam. mercados fracassam quando seus sinais
-recompensam práticas cujos custos se recusam a registrar. a democracia
+premiam a imposição de custos que se recusam a registrar. a democracia
 fracassa quando os canais de formação da opinião podem ser monopolizados. a
 burocracia fracassa quando as métricas tomam o lugar das finalidades que
 deveriam indicar.
@@ -281,16 +281,16 @@ puderem ser operacionalizados.
 o programa de pesquisa deve:
 
 - representar sistemas de comunicação como grafos dirigidos, ponderados e
-com múltiplas camadas.
+  com múltiplas camadas.
 - definir centralização, descentralização, controle, entropia e adaptação em
-escalas explícitas.
+  escalas explícitas.
 - distinguir o substrato de comunicação das instituições que o utilizam.
 - modelar atrasos, saturação, gradientes de recursos e acoplamento entre
-domínios.
+  domínios.
 - comparar modelos dinâmicos contínuos com microfundamentos baseados em
-agentes.
+  agentes.
 - reconstruir transições históricas com dados disponíveis independentemente
-da teoria.
+  da teoria.
 - publicar resultados negativos e explicações causais concorrentes.
 
 a tese da prioridade da topologia da comunicação perderia força se mudanças

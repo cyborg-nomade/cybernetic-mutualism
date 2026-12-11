@@ -828,7 +828,7 @@ separate later-cycle items, alongside model reproduction and new empirical
 comparisons. Owner approval of an essay PR authorizes publication of its
 reviewed text under the [publishing runbook](docs/PUBLISHING.md).
 
-## Fifth Cycle — Proposed
+## Fifth Cycle — In Progress
 
 The [Cycle 5 plan](research/decisions/fifth-cycle-plan.md) begins with a
 sync of the Mutualism project chats and focuses on the Antinomia Imediata
@@ -838,6 +838,8 @@ the new site. Essays published after the original manifesto are republished
 in the new blog's reading order and withdrawn from WordPress at launch. The
 relaunch also covers the fixed pages, social distribution, the full
 manifesto reading path, and newly synced essays. The original manifesto
-and earlier posts stay on WordPress.
+and earlier posts stay on WordPress. After the approved inventory and
+design, the next item verifies hosting and rehearses the social triggers.
+Editorial batches resume after those checks.
 The [Cycle 4 handoff](research/decisions/fourth-cycle-synthesis.md#research-handoff)
 preserves research execution for the following cycle.

@@ -23,6 +23,7 @@ export const editions = {
     tag: "tag",
     all: "all",
     noPosts: "no posts match these filters.",
+    queued: "the remaining essays will be available at relaunch.",
     dark: "dark mode",
     research: "research programs",
     contents: "in this text",
@@ -32,7 +33,7 @@ export const editions = {
     pointIndex: "the thirteen points",
     pointReading: "read the point 1 companion",
     original: "originally published",
-    originalLink: "read the complete original on wordpress",
+    manifestoOriginalDate: "originally published",
     manifestoOriginalLink: "read the august 30 manifesto on wordpress",
     points: [
       "mutualism is a theory of progress",
@@ -70,6 +71,7 @@ export const editions = {
     tag: "etiqueta",
     all: "todos",
     noPosts: "nenhum texto corresponde aos filtros.",
+    queued: "os demais ensaios estarão disponíveis no relançamento.",
     dark: "modo escuro",
     research: "programas de pesquisa",
     contents: "neste texto",
@@ -79,7 +81,7 @@ export const editions = {
     pointIndex: "os treze pontos",
     pointReading: "leia o ensaio que acompanha o ponto 1",
     original: "publicado originalmente em",
-    originalLink: "leia o texto original completo no wordpress (em inglês)",
+    manifestoOriginalDate: "original em inglês publicado em",
     manifestoOriginalLink: "leia o manifesto de 30 de agosto no wordpress (em inglês)",
     points: [
       "o mutualismo é uma teoria do progresso",
