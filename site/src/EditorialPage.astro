@@ -1,6 +1,7 @@
 ---
-import { render, type CollectionEntry } from "astro:content";
+import { getCollection, getEntry, render, type CollectionEntry } from "astro:content";
 import { archiveUrl, editions, locales, siteName } from "./editions";
+import { pointEssays } from "./essay-order";
 import { previewLink } from "./preview-links";
 import ArchiveNavigation from "./ArchiveNavigation.astro";
 import logo from "./assets/wordpress-phi.png?inline";
@@ -12,14 +13,17 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, excerpt, kind, locale, path, published_at, canonical_url } = entry.data;
+const { title, excerpt, kind, key, locale, path, published_at, canonical_url } = entry.data;
 const copy = editions[locale];
-const displayTitle = title.toLocaleLowerCase(copy.lang);
-const displayExcerpt = excerpt.toLocaleLowerCase(copy.lang);
 const otherLocale = locale === "en" ? "pt-br" : "en";
 const other = editions[otherLocale];
 const toPage = (route: string) => previewLink(Astro.url.pathname, route);
-const alternate = toPage(`/${otherLocale}/${other[kind]}/`);
+const otherEntry = await getEntry("preview", `${otherLocale}/${key}`);
+if (!otherEntry) throw new Error(`Missing ${otherLocale} edition for ${key}`);
+const alternate = toPage(`/${otherLocale}/${otherEntry.data.path}/`);
+const archive = await getCollection("preview", (item) => item.data.locale === locale && item.data.kind !== "about");
+const byKey = new Map(archive.map((item) => [item.data.key, item.data]));
+const companion = byKey.get("after-dark-mutualism");
 const manifestoUrl = toPage(`/${locale}/${copy.manifesto}/`);
 const date = published_at && new Intl.DateTimeFormat(copy.lang, {
   dateStyle: "long",
@@ -41,8 +45,8 @@ const sections = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content={displayExcerpt} />
-    <title>{displayTitle} · {siteName}</title>
+    <meta name="description" content={excerpt} />
+    <title>{title} · {siteName}</title>
     <link rel="alternate" hreflang={copy.lang} href={toPage(`/${locale}/${path}/`)} />
     <link rel="alternate" hreflang={other.lang} href={alternate} />
   </head>
@@ -89,16 +93,16 @@ const sections = [
 
     <div class="reading-layout wrap">
       <aside class="archive-sidebar" data-desktop-archive>
-        <ArchiveNavigation locale={locale} />
+        <ArchiveNavigation locale={locale} entries={archive} />
       </aside>
       <main id="content" class="reading-main" tabindex="-1">
         <header class="post-header" id="opening">
-          <p class="preview-label">{kind === "essay" ? copy.preview : copy.pagePreview}</p>
-          <h1>{displayTitle}</h1>
-          <p class="description">{displayExcerpt}</p>
-          {date && <p class="post-date">{kind === "manifesto" ? copy.manifestoOriginalDate : copy.original} <time datetime={published_at}>{date}</time></p>}
+          <p class="preview-label">{copy.pagePreview}</p>
+          <h1>{title}</h1>
+          <p class="description">{excerpt}</p>
+          {date && <p class="post-date">{copy.original} <time datetime={published_at}>{date}</time></p>}
         </header>
-        <article class:list={["prose", { "manifesto-prose": kind === "manifesto" }]} aria-label={displayTitle}>
+        <article class="prose" aria-label={title}>
           <Content />
           {kind === "manifesto" && canonical_url && <p class="original"><a href={canonical_url}>{copy.manifestoOriginalLink}</a></p>}
         </article>
@@ -106,13 +110,18 @@ const sections = [
           <section class="points" aria-labelledby="reading-path">
             <h2 id="reading-path">{copy.pointIndex}</h2>
             <ol>
-              {copy.points.map((point, index) => (
-                <li>
-                  {point}
-                  {index === 0 && <a class="companion" href={toPage(`/${locale}/${copy.essay}/`)} data-preview-link>{copy.pointReading}</a>}
-                </li>
-              ))}
+              {pointEssays.map((essay, index) => {
+                const primary = byKey.get(essay);
+                if (!primary) throw new Error(`Missing manifesto essay for point ${index + 1}`);
+                return (
+                  <li>
+                    {copy.points[index]}
+                    <a class="companion" data-point-essay={index + 1} href={toPage(`/${locale}/${primary.path}/`)} data-preview-link>{primary.title}</a>
+                  </li>
+                );
+              })}
             </ol>
+            {companion && <p><a href={toPage(`/${locale}/${companion.path}/`)} data-preview-link>{copy.companion} · {companion.title}</a></p>}
           </section>
         )}
       </main>
