@@ -17,8 +17,8 @@ npm run build
 npm run preview
 ```
 
-Open the address printed by Astro. The root opens the English manifesto
-excerpt in the selected terminal layout. The centered masthead uses the
+Open the address printed by Astro. The root opens the complete English
+manifesto in the selected terminal layout. The centered masthead uses the
 original WordPress phi image and the lowercase site name. The moon button
 at the top right toggles dark mode. Beside it, `en | pt-br` links to the
 other edition and keeps the selected theme. The centered hamburger button
@@ -33,12 +33,13 @@ are listed while their republication is pending. On a narrow screen, the
 top menu contains the archive and the floating In this text control opens
 the outline.
 
-The preview loads the English manifesto and companion excerpts directly
-from the repository's TOML-fronted Markdown. The Brazilian Portuguese
-excerpts and sample About pages are editorial drafts. The build marks the
-sample pages `noindex`. A production deployment and the final address,
-canonical URLs, complete translations, and the other point links require
-separate work.
+The preview loads the complete English manifesto directly from the
+repository's TOML-fronted Markdown. The Brazilian Portuguese manifesto
+is a complete editorial draft. Both editions provide the same stable
+point anchors, `#point-1` through `#point-13`. The companion samples and
+About pages remain excerpts or drafts. The build marks the sample pages
+`noindex`. Production deployment, the final address and canonical URLs,
+and the full set of companion links require separate work.
 
 ## Cloudflare Pages preview rehearsal
 

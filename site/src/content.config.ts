@@ -7,7 +7,6 @@ const samples = {
   manifesto: {
     en: {
       file: "../../MANIFESTO.md",
-      end: "\n## 2. antinomies do not end",
       subtitle: "## a provisional manifesto\n",
     },
     "pt-br": { file: "../content/manifesto.pt-BR.md" },
@@ -24,6 +23,8 @@ const samples = {
     "pt-br": { file: "../content/about.pt-BR.md" },
   },
 } as const;
+
+const firstCycleRecord = "research/decisions/first-cycle-synthesis.md";
 
 const preview = defineCollection({
   schema: z.object({
@@ -56,6 +57,18 @@ const preview = defineCollection({
             const end = body.indexOf(sample.end);
             if (end < 0) throw new Error(`Excerpt boundary not found in ${sample.file}`);
             body = body.slice(0, end);
+          }
+          if (kind === "manifesto") {
+            const pointHeadings = [...body.matchAll(/^## (\d+)\. /gm)];
+            if (pointHeadings.length !== editions[locale].points.length ||
+                pointHeadings.some((heading, index) => Number(heading[1]) !== index + 1)) {
+              throw new Error(`The manifesto points in ${sample.file} must be numbered in order.`);
+            }
+            body = body
+              .replace(/^## (\d+)\. /gm, (_prefix, point) => (
+                `<div id="point-${point}" class="manifesto-anchor"></div>\n\n## ${point}. `
+              ))
+              .replace(`](${firstCycleRecord})`, `](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/${firstCycleRecord})`);
           }
 
           const id = `${locale}/${kind}`;

@@ -173,9 +173,9 @@ social dominance is recurrent but cannot derive moral authority from recurrence
 alone. institutions can at most make power constrained, reversible, legible,
 and contestable.
 
-## 8. marx is necessary and insufficient
+## 8. Marx is necessary and insufficient
 
-marx supplies the strongest account of capital as an impersonal social process,
+Marx supplies the strongest account of capital as an impersonal social process,
 of exploitation and class formation, and of historical orders producing the
 conditions of their own transformation. cybernetic mutualism accepts class
 struggle as a central motor of history while refusing to treat the relations of
@@ -189,12 +189,12 @@ the marxian inheritance must also be stripped of any guaranteed terminus.
 capitalism does not automatically deliver communism, and socialism does not end
 class formation. anti-capitalist institutions can intensify accumulation;
 capitalist mechanisms can be deployed by revolutionary states; new elites arise
-inside systems created to abolish them. china's simultaneous political
+inside systems created to abolish them. China's simultaneous political
 centralisation, decentralised experimentation, and accelerated capital
 accumulation is not an embarrassment to be explained away. it is a primary test
 case.
 
-lenin and mao matter because their strategies helped produce and sustain the
+Lenin and Mao matter because their strategies helped produce and sustain the
 largest revolutionary processes of the modern period. they are neither saints
 nor detachable manuals. their successes, errors, information failures, and
 institutional afterlives are evidence. dengist reform and brezhnevian stagnation
