@@ -5,7 +5,7 @@ on:
     paths:
       - 'site/**'
       - 'MANIFESTO.md'
-      - 'posts/after-dark-mutualism.md'
+      - 'posts/**'
       - 'research/data/cycle-5/wordpress-inventory-2026-12-07.json'
       - '.github/workflows/site-preview.yml'
   workflow_dispatch:

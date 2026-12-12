@@ -24,22 +24,25 @@ at the top right toggles dark mode. Beside it, `en | pt-br` links to the
 other edition and keeps the selected theme. The centered hamburger button
 opens the fixed-page menu.
 
-The archive sidebar groups the inventory by original publication month.
-Prototype categories are Project, Theory, Political economy, and Political
-strategy. Tags demonstrate filtering across those categories. The
-classifications and the Portuguese archive labels are for review. The
-manifesto and point 1 companion open inside the preview. The other essays
-are listed while their republication is pending. On a narrow screen, the
-top menu contains the archive and the floating In this text control opens
-the outline.
+The archive sidebar groups republished material by recorded original
+publication month. Essays without a recorded publication date appear
+under Awaiting release. The classifications and Portuguese archive labels
+are for review. On a narrow screen, the menu contains the archive and the
+floating In this text control opens the outline.
 
-The preview loads the complete English manifesto directly from the
-repository's TOML-fronted Markdown. The Brazilian Portuguese manifesto
-is a complete editorial draft. Both editions provide the same stable
-point anchors, `#point-1` through `#point-13`. The companion samples and
-About pages remain excerpts or drafts. The build marks the sample pages
-`noindex`. Production deployment, the final address and canonical URLs,
-and the full set of companion links require separate work.
+The preview loads the complete manifesto and 26 essays in both languages.
+The manifesto links to the thirteen primary expansions in
+[the essay order](src/essay-order.json) and to *After Dark Mutualism*
+as companion reading. The editorial order continues with the remaining archive
+in its recorded order and then the three intake essays. English essay sources
+are in [posts](../posts/) and the Brazilian Portuguese counterparts are in
+[the translation directory](content/essays/). Both manifestos retain the shared
+`#point-1` through `#point-13` anchors. Cross-references between included
+texts open in the current edition. Original publication dates come from the
+archive inventory. The preview leaves release dates unset.
+
+The preview is for editorial review. The About pages are samples and the
+content pages carry `noindex`. Use the separate release procedure at cutover.
 
 ## Cloudflare Pages preview rehearsal
 
@@ -52,8 +55,8 @@ Download `antinomia-imediata-hosted-preview` from the **Bilingual site preview**
 check. For a merged revision, run the workflow from `main`. The artifact
 contains the verified `dist` directory and a `revision.json` with the full
 source commit and SHA-256 digest of each file. Pull request runs record
-GitHub's test merge commit. The check verifies the six
-editorial pages, their internal links, and the dashboard upload limits.
+GitHub's test merge commit. The checks verify the language switches, manifesto
+point links, local link targets, and dashboard upload limits.
 
 In a [Direct Upload project](https://developers.cloudflare.com/pages/get-started/direct-upload/),
 create a preview deployment on the `editorial` branch and upload the extracted

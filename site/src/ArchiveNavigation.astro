@@ -1,10 +1,14 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import { editions, type Locale } from "./editions";
 import { previewLink } from "./preview-links";
-import inventory from "../../research/data/cycle-5/wordpress-inventory-2026-12-07.json";
+import { essayOrder, pointEssays } from "./essay-order";
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
+interface Props {
+  locale: Locale;
+  entries: CollectionEntry<"preview">[];
+}
+const { locale, entries } = Astro.props;
 const copy = editions[locale];
 const dateFormat = new Intl.DateTimeFormat(copy.lang, { month: "long", year: "numeric", timeZone: "UTC" });
 const categoryLabels = {
@@ -21,32 +25,40 @@ const tagLabels = {
   development: ["Development", "Desenvolvimento"],
   fiscal: ["Fiscal policy", "Política fiscal"],
 };
-const metadata: Record<number, { titles: [string, string]; category: keyof typeof categoryLabels; tags: (keyof typeof tagLabels)[] }> = {
-  4279: { titles: ["cybernetic mutualism: a provisional manifesto", "mutualismo cibernético: um manifesto provisório"], category: "project", tags: ["mutualism", "communication"] },
-  4281: { titles: ["after dark mutualism", "depois do mutualismo sombrio"], category: "project", tags: ["mutualism", "collective"] },
-  4284: { titles: ["antinomies are dynamical systems", "antinomias são sistemas dinâmicos"], category: "theory", tags: ["mutualism", "coordination"] },
-  4285: { titles: ["Marx against the Philosophy of Misery", "Marx contra a filosofia da miséria"], category: "theory", tags: ["mutualism", "collective"] },
-  4286: { titles: ["the base has a topology", "a base tem uma topologia"], category: "theory", tags: ["communication", "coordination"] },
-  4287: { titles: ["Uber, financialization, and premature deindustrialization", "Uber, financeirização e desindustrialização prematura"], category: "economy", tags: ["development", "coordination"] },
-  4291: { titles: ["temporal sovereignty", "soberania temporal"], category: "strategy", tags: ["collective", "coordination"] },
-  4293: { titles: ["what would a revolution look like now?", "como seria uma revolução hoje?"], category: "strategy", tags: ["collective", "coordination"] },
-  4296: { titles: ["the real limits of public spending", "os limites reais do gasto público"], category: "economy", tags: ["development", "fiscal"] },
-  4301: { titles: ["Brazil needs railroads before it needs a primary surplus", "o Brasil precisa de ferrovias antes de um superávit primário"], category: "economy", tags: ["development", "fiscal"] },
+type Classification = { category: keyof typeof categoryLabels; tags: (keyof typeof tagLabels)[] };
+const classifications: Record<string, Classification> = {
+  manifesto: { category: "project", tags: ["mutualism", "communication"] },
+  "after-dark-mutualism": { category: "project", tags: ["mutualism", "collective"] },
+  "marx-against-the-philosophy-of-misery": { category: "theory", tags: ["mutualism", "collective"] },
+  "uber-financialization-and-premature-deindustrialization": { category: "economy", tags: ["development", "coordination"] },
+  "temporal-sovereignty": { category: "strategy", tags: ["collective", "coordination"] },
+  "what-would-a-revolution-look-like-now": { category: "strategy", tags: ["collective", "coordination"] },
+  "the-real-limits-of-public-spending": { category: "economy", tags: ["development", "fiscal"] },
+  "what-would-trigger-a-fiscal-adjustment-in-brazil": { category: "economy", tags: ["development", "fiscal"] },
+  "the-symmetrical-macroeconomic-constitution-for-brazil": { category: "economy", tags: ["development", "fiscal"] },
+  "industrial-policy-that-can-learn-from-failure": { category: "economy", tags: ["development", "coordination"] },
+  "can-europe-replace-the-infrastructure-it-uses-up": { category: "economy", tags: ["development", "fiscal"] },
+  "what-a-victory-can-build": { category: "strategy", tags: ["collective", "development"] },
 };
 const languageIndex = locale === "en" ? 0 : 1;
-const groups = new Map<string, typeof inventory.publicWordPressPosts>();
-for (const post of [...inventory.publicWordPressPosts].reverse()) {
-  const month = post.originalPublishedAtUtc.slice(0, 7);
+const chronological = entries.filter((entry) => entry.data.published_at)
+  .sort((a, b) => b.data.published_at!.localeCompare(a.data.published_at!));
+const undated = entries.filter((entry) => !entry.data.published_at)
+  .sort((a, b) => essayOrder.indexOf(a.data.key) - essayOrder.indexOf(b.data.key));
+const groups = new Map<string, typeof entries>();
+for (const entry of [...chronological, ...undated]) {
+  const month = entry.data.published_at?.slice(0, 7) ?? "undated";
   if (!groups.has(month)) groups.set(month, []);
-  groups.get(month)!.push(post);
+  groups.get(month)!.push(entry);
 }
 const lowerCase = (label: string) => label.toLocaleLowerCase(copy.lang);
-const formatMonth = (month: string) => lowerCase(dateFormat.format(new Date(`${month}-01T00:00:00Z`)));
+const formatMonth = (month: string) => month === "undated"
+  ? copy.undated : lowerCase(dateFormat.format(new Date(`${month}-01T00:00:00Z`)));
+
 ---
 
 <nav class="post-archive" aria-label={copy.posts} data-post-archive>
   <h2>{copy.posts}</h2>
-  <p class="archive-status">{copy.queued}</p>
   <div class="archive-filters">
     <label>{copy.month}
       <select data-archive-filter="month">
@@ -72,12 +84,17 @@ const formatMonth = (month: string) => lowerCase(dateFormat.format(new Date(`${m
       <summary>{formatMonth(month)}</summary>
       <ul>
         {posts.map((post) => {
-          const item = metadata[post.wordpressId];
-          const sample = post.wordpressId === 4279 || post.wordpressId === 4281;
-          const label = lowerCase(item.titles[languageIndex]);
-          return <li data-archive-entry data-category={item.category} data-tags={item.tags.join(" ")}>
-            {sample ? <a href={previewLink(Astro.url.pathname, post.proposedPaths[copy.lang])} data-preview-link>{label}</a> : label}
-          </li>;
+          const { key, title, path } = post.data;
+          const item = classifications[key] ?? (
+            pointEssays.includes(key)
+              ? { category: "theory", tags: ["mutualism", "coordination"] }
+              : { category: "theory", tags: ["mutualism", "collective"] }
+          );
+          return (
+            <li data-archive-entry data-category={item.category} data-tags={item.tags.join(" ")}>
+              <a href={previewLink(Astro.url.pathname, `/${locale}/${path}/`)} data-preview-link>{lowerCase(title)}</a>
+            </li>
+          );
         })}
       </ul>
     </details>

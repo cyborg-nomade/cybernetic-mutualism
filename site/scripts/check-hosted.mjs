@@ -16,20 +16,6 @@ assert.ok(files.length <= 1_000, "The preview exceeds the Pages dashboard upload
 
 const manifest = Object.create(null);
 const origin = "https://preview.example";
-const routes = new Map([
-  ["en/manifesto/index.html", "en"],
-  ["en/about/index.html", "en"],
-  ["en/essays/after-dark-mutualism/index.html", "en"],
-  ["pt-br/manifesto/index.html", "pt-BR"],
-  ["pt-br/sobre/index.html", "pt-BR"],
-  ["pt-br/ensaios/depois-do-mutualismo-sombrio/index.html", "pt-BR"],
-]);
-
-for (const [file, language] of routes) {
-  const html = await readFile(new URL(file, dist), "utf8");
-  assert.ok(html.includes(`<html lang="${language}"`), `${file} has the wrong language.`);
-  assert.match(html, /<meta name="robots" content="noindex, nofollow"/, `${file} is indexable.`);
-}
 const entryPage = await readFile(new URL("index.html", dist), "utf8");
 assert.match(entryPage, /url=\/en\/manifesto\//i, "The root should open the English manifesto.");
 
@@ -40,8 +26,14 @@ for (const file of files) {
   manifest[file] = { bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") };
 
   if (!file.endsWith(".html")) continue;
+  const html = bytes.toString("utf8");
+  if (file.split("/").length > 2) {
+    const language = file.startsWith("pt-br/") ? "pt-BR" : "en";
+    assert.ok(html.includes(`<html lang="${language}"`), `${file} has the wrong language.`);
+    assert.match(html, /<meta name="robots" content="noindex, nofollow"/, `${file} is indexable.`);
+  }
   const page = new URL(file.replace(/index\.html$/, ""), origin);
-  for (const [, reference] of bytes.toString().matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+  for (const [, reference] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const target = new URL(reference, page);
     if (target.origin !== origin) continue;
     const path = target.pathname.slice(1);
