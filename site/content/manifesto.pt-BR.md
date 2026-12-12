@@ -5,15 +5,15 @@ published_at = "2026-08-30"
 canonical_url = "https://antinomiaimediata.wordpress.com/2026/08/30/cybernetic-mutualism-provisional-manifesto/"
 +++
 
-isto não é um catecismo nem uma previsão enviada do fim da história. é a
+isto não é um catecismo, tampouco uma previsão enviada do fim da história. é a
 declaração de um programa de pesquisa.
 
-o mutualismo cibernético parte de uma intuição antiga que o próprio
+o mutualismo cibernético parte de uma intuição antiga, que o próprio
 mutualismo nunca chegou a desenvolver por inteiro: a sociedade se move por
 relações cujos termos opostos não podem ser eliminados sem destruir a
 própria relação. liberdade e autoridade, competição e cooperação, força
 individual e coletiva, centralização e descentralização não estão à espera
-de uma reconciliação definitiva. produzem umas às outras. limitam umas às
+de uma reconciliação definitiva. elas produzem umas às outras. limitam umas às
 outras. intensificam umas às outras. seu conflito não é um ruído sobreposto
 à sociedade. é um dos processos pelos quais a sociedade se constitui.
 
@@ -33,7 +33,7 @@ propostas importam, mas por baixo delas há uma preocupação mais geral com o
 progresso: uma sequência de transformações movida pela força coletiva e pela
 contradição.
 
-esse progresso não é uma linha reta nem uma ascensão moral. a história se
+esse progresso não é uma linha reta, tampouco uma ascensão moral. a história se
 move em ondas, espirais, capturas, liberações e transições de fase. uma
 inovação descentralizadora pode dar origem a um novo poder central. um
 aparato central pode criar a infraestrutura da qual mais tarde irrompe a
@@ -57,7 +57,7 @@ não há razão para pressupor uma descentralização final, um plano central
 final, uma classe final, um mercado final ou uma revolução final. ordens
 duradouras podem gerar novas assimetrias e contraforças quando certas
 posições acumulam vantagens, quando os ambientes mudam ou quando controles
-anteriores provocam respostas organizadas. é uma hipótese histórica, não
+anteriores provocam respostas organizadas. esta é uma hipótese histórica, não
 uma lei universal. algumas ordens podem eliminar uma assimetria específica
 sem substituí-la, e choques externos podem explicar melhor a recorrência. o
 desaparecimento de uma contradição pode mudar o campo em que outras se
@@ -74,7 +74,7 @@ desenvolvem.
 sociedades humanas só existem onde a comunicação pode se reproduzir. fala,
 escrita, arquivos, estradas, imprensa, radiodifusão, computação, protocolos
 e plataformas não são canais passivos por onde passa uma sociedade que se
-formou à parte deles. condicionam quem pode se dirigir a quem, a que
+formou à parte deles. eles condicionam quem pode se dirigir a quem, a que
 distância, com que durabilidade, latência, fidelidade, custo e capacidade de
 resposta.
 
@@ -86,7 +86,7 @@ essa é uma tese materialista. um substrato de comunicação define um espaço
 de conexões sociais viáveis antes que uma instituição específica passe a
 ocupá-lo. ele torna algumas formas baratas, outras caras e outras
 impossíveis, sem determinar mecanicamente um único resultado. a topologia é
-uma entre várias causas na história. a proposta é tratá-la como uma
+uma entre várias causas na história. nossa proposta é tratá-la como uma
 restrição causalmente anterior e testar essa hipótese diante de explicações
 baseadas na produção, na ecologia, na demografia, na guerra e no acaso.
 
@@ -107,7 +107,7 @@ artefatos culturais reorganizam a percepção. visões de mundo alteram
 instituições. tecnologias de comunicação surgem de arranjos produtivos e
 científicos anteriores. choques podem entrar por qualquer ponto.
 
-isso não quer dizer que tudo seja retroalimentação. a hipótese é que a
+isso não quer dizer que tudo seja retroalimentação. nossa hipótese é que a
 maioria dos fenômenos humanos duradouros acaba entrando nesse circuito
 e que seus efeitos só podem ser compreendidos em relação a ele.
 
@@ -131,7 +131,7 @@ uma sequência provisória de tipos ideais seria:
 
 a sequência admite variações e reversões. substratos se sobrepõem. formas
 mais antigas sobrevivem dentro das mais novas. regiões diferentes ocupam
-fases distintas ao mesmo tempo. a tese útil tem alcance mais estreito: cada
+fases distintas ao mesmo tempo. a tese mais útil tem alcance mais estreito: cada
 substrato altera as estruturas de grafo disponíveis, e essas mudanças
 exercem pressão seletiva sobre instituições construídas para o espaço
 anterior.
@@ -156,12 +156,12 @@ só, diz pouco sobre essas relações.
 o padrão histórico esperado é recorrente. inovações descentralizadoras abrem
 um espaço de topologias possíveis. nós bem-sucedidos acumulam conexões.
 padrões e nós centrais capturam os novos fluxos. o sistema capturado passa a
-impor entraves, e cresce a pressão por um novo substrato ou arranjo. é uma
-hipótese sobre dinâmicas acopladas que precisa responder às evidências.
+impor entraves, e cresce a pressão por um novo substrato ou arranjo. esta é, claro, uma
+hipótese sobre dinâmicas acopladas, que precisa responder às evidências disponíveis.
 
 ## 7. o conflito pode ser produtivo sem ser bom
 
-excitação mútua e harmonia são coisas distintas. os rivais alteram o
+excitação mútua e harmonia são coisas distintas. rivais alteram o
 comportamento e as capacidades uns dos outros. a competição pode estimular
 invenção, disciplina e adaptação. também pode produzir corridas
 armamentistas, monopólio, exaustão e colapso.
@@ -181,9 +181,9 @@ recorrência, por si só, não lhe confere autoridade moral. o máximo que as
 instituições podem fazer é tornar o poder limitado, reversível, legível e
 contestável.
 
-## 8. marx é necessário e insuficiente
+## 8. Marx é necessário e insuficiente
 
-marx oferece a análise mais forte do capital como processo social impessoal,
+Marx oferece a análise mais forte do capital como processo social impessoal,
 da exploração, da formação de classes e de como ordens históricas produzem
 as condições da própria transformação. o mutualismo cibernético aceita a
 luta de classes como um motor central da história, sem pressupor que as
@@ -200,11 +200,11 @@ chegada. o capitalismo não produz automaticamente o comunismo, e o
 socialismo não encerra a formação de classes. instituições anticapitalistas
 podem intensificar a acumulação. estados revolucionários podem empregar
 mecanismos capitalistas. novas elites surgem dentro de sistemas criados para
-aboli-las. seria cômodo tratar como anomalia a coexistência, na china, de
+aboli-las. seria cômodo tratar como anomalia a coexistência, na China, de
 centralização política, experimentação descentralizada e acumulação
-acelerada de capital. ela é um caso de teste central para a teoria.
+acelerada de capital. ela é um caso de teste central para nossa teoria.
 
-lenin e mao importam porque suas estratégias ajudaram a produzir e sustentar
+Lenin e Mao importam porque suas estratégias ajudaram a produzir e sustentar
 os maiores processos revolucionários da era moderna. eles não são santos.
 tampouco oferecem manuais que se possam separar das condições em que agiram.
 seus sucessos, erros, falhas de informação e legados institucionais são
@@ -219,14 +219,14 @@ direções históricas. a tendência de longo prazo proposta aqui é a de
 sistemas de comunicação com maior alcance, persistência, velocidade,
 diferenciação e complexidade.
 
-a complexidade não equivale a progresso moral. um sistema mais complexo pode
+complexidade não equivale a progresso moral. um sistema mais complexo pode
 ser mais opressivo, frágil ou dispendioso. a complexidade tampouco tem
 garantia de crescer para sempre. perdas de energia, limites ecológicos,
 guerras e declínio catabólico podem destruir a base material da coordenação.
 a direção é uma tendência estatística que opera por seleção e restrições,
 sem garantia providencial.
 
-a concepção de luhmann da sociedade como comunicação que se reproduz ajuda a
+a concepção de Luhmann da sociedade como comunicação que se reproduz ajuda a
 tirar o sujeito humano do centro dessa história. a cliodinâmica, a teoria da
 evolução, a análise dos sistemas-mundo, a economia institucional e a ciência
 da complexidade oferecem modelos próximos. cada um precisa alterar as
@@ -234,12 +234,11 @@ variáveis ou previsões da teoria para justificar sua adoção.
 
 ## 10. o livre-arbítrio é dispensável
 
-o modelo prescinde de escolhas individuais ou coletivas sem causa. os
-agentes agem por meio de modelos limitados, impulsos herdados, incentivos
+nosso modelo prescinde de escolhas individuais ou coletivas sem causa. agentes agem por meio de modelos limitados, impulsos herdados, incentivos
 materiais, instituições e sinais. aquilo que a consciência experimenta como
 decisão faz parte do mecanismo causal, sem escapar a ele.
 
-modelar, criticar e agir politicamente pode ter efeitos justamente porque um
+modelar, criticar e agir politicamente conseguem ter efeitos justamente porque um
 modelo, ao entrar na sociedade, se torna outra causa dentro do circuito. uma
 descrição pode alterar expectativas, que podem alterar comportamentos e, por
 essa via, o próprio sistema descrito. os efeitos de segunda ordem fazem
@@ -251,7 +250,7 @@ exata mesmo em um sistema determinado. a ambição adequada é a explicação
 condicional. dadas estas restrições e estes parâmetros, quais regimes se
 tornam mais prováveis?
 
-## 11. a política é um problema de controle sem controlador
+## 11. a política é um problema de controle sem um controlador
 
 a sociedade não pode ser dirigida como uma máquina simples a partir de uma
 posição externa. estados, partidos, mercados, ciências e meios de
@@ -269,10 +268,10 @@ deveriam indicar.
 
 a questão prática é saber qual combinação de experimentação distribuída,
 infraestrutura compartilhada, restrições que possam ser impostas e auditoria
-recursiva permanece viável sob condições específicas. a escolha entre plano
+recursiva permanece viável sob condições específicas. uma escolha entre plano
 central e livre mercado, por si só, não responde a essa questão.
 
-## 12. a teoria precisa correr o risco de estar errada
+## 12. uma teoria precisa correr o risco de estar errada
 
 o mutualismo cibernético pretende ser uma teoria geral e um conjunto de
 ferramentas de diagnóstico. essa ambição só faz sentido se seus conceitos

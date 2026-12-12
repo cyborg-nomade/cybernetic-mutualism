@@ -98,7 +98,7 @@ const sections = [
           <p class="description">{displayExcerpt}</p>
           {date && <p class="post-date">{kind === "manifesto" ? copy.manifestoOriginalDate : copy.original} <time datetime={published_at}>{date}</time></p>}
         </header>
-        <article class="prose" aria-label={displayTitle}>
+        <article class:list={["prose", { "manifesto-prose": kind === "manifesto" }]} aria-label={displayTitle}>
           <Content />
           {kind === "manifesto" && canonical_url && <p class="original"><a href={canonical_url}>{copy.manifestoOriginalLink}</a></p>}
         </article>
