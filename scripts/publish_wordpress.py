@@ -253,7 +253,8 @@ def upsert_post(
         # a non-public status to publish. Ordinary edits must not create a
         # second Facebook post.
         request_payload["publicize"] = (
-            payload["status"] in {"publish", "future"}
+            payload.get("publicize", True)
+            and payload["status"] in {"publish", "future"}
             and existing.get("status") != "publish"
         )
         result = api_request("POST", f"{posts_url}/{post_id}", token, request_payload)
@@ -294,6 +295,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="validate and print the payload without contacting WordPress",
     )
+    parser.add_argument(
+        "--no-publicize",
+        action="store_true",
+        help="suppress Jetpack Social for this post",
+    )
     return parser
 
 
@@ -304,6 +310,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         document = load_document(args.path)
         payload = build_payload(document, args.status, publish_at=args.publish_at)
+        if args.no_publicize:
+            payload["publicize"] = False
 
         if args.dry_run:
             print(

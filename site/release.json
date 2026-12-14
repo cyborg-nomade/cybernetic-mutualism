@@ -1,0 +1,14 @@
+{
+  "origin": "https://antinomia-imediata.pages.dev",
+  "entries": [
+    {
+      "key": "manifesto",
+      "date": "2027-01-01",
+      "revision": "79c011662dcc4255c284b54047ce1fbecf750264",
+      "blobs": {
+        "en": "1dd121838b44ebc39863d5695e0b983408272207",
+        "pt-br": "539e405c3d3cd409b34cc281f4c9d19c67ad8b57"
+      }
+    }
+  ]
+}

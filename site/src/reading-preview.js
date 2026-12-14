@@ -55,7 +55,7 @@
         hasMatches ||= !post.hidden;
       }
       group.hidden = !hasMatches;
-      group.open = hasMatches && (Boolean(month || category || tag) || group.dataset.archiveMonth === '2026-08');
+      group.open = hasMatches && (Boolean(month || category || tag) || group.hasAttribute('data-default-open'));
       hasResults ||= hasMatches;
     }
     empty.hidden = hasResults;
