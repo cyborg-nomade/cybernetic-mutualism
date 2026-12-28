@@ -9,6 +9,33 @@
         "en": "1dd121838b44ebc39863d5695e0b983408272207",
         "pt-br": "539e405c3d3cd409b34cc281f4c9d19c67ad8b57"
       }
+    },
+    {
+      "key": "what-progress-leaves-behind",
+      "date": "2027-01-02",
+      "revision": "50b454ce04619b7ac50acaffa84b549332f032e6",
+      "blobs": {
+        "en": "a17ebd303b6c8a04856cb169dd7b2122001a172e",
+        "pt-br": "b78248e621d7ae0470cf901cdf95a93fe6ccd59b"
+      }
+    },
+    {
+      "key": "antinomies-are-dynamical-systems",
+      "date": "2027-01-03",
+      "revision": "8d69a57fa2a74fac1f9bad2c4e3e79dd5266e1e1",
+      "blobs": {
+        "en": "3c6e8dbba3f402d5b6f3f8623d1272db6600d926",
+        "pt-br": "4f587e18cd9c17367427a999c5c09be777bd96ad"
+      }
+    },
+    {
+      "key": "the-base-has-a-topology",
+      "date": "2027-01-04",
+      "revision": "9668bce100da1fab511e9c07c381d82a602fe6ad",
+      "blobs": {
+        "en": "be5ef79762575fe7401e15b20552d2ebdf468725",
+        "pt-br": "6486d686e8144940772c7ccf27bd770ce925c273"
+      }
     }
   ]
 }

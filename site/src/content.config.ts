@@ -39,9 +39,11 @@ const preview = defineCollection({
       const editorialKeys = essayOrder.filter((key) => (
         existsSync(new URL(`site/content/essays/${key}.pt-BR.md`, root))
       ));
-      const legacySample = !isRelease && editorialKeys.length === 0;
+      const sampleKey = "after-dark-mutualism";
+      const sampleFile = "site/content/after-dark-mutualism.pt-BR.md";
+      const includeSample = !isRelease && !editorialKeys.includes(sampleKey) && existsSync(new URL(sampleFile, root));
       const essays = isRelease ? release.slice(1).map((entry) => entry.key)
-        : legacySample ? ["after-dark-mutualism"] : editorialKeys;
+        : includeSample ? [...editorialKeys, sampleKey] : editorialKeys;
 
       const entries = await Promise.all(locales.flatMap((locale) => {
         const copy = editions[locale];
@@ -53,7 +55,7 @@ const preview = defineCollection({
             key,
             source: `posts/${key}.md`,
             file: locale === "en" ? `posts/${key}.md`
-              : legacySample ? "site/content/after-dark-mutualism.pt-BR.md"
+              : includeSample && key === sampleKey ? sampleFile
               : `site/content/essays/${key}.pt-BR.md`,
           })),
         ] as const;
@@ -67,7 +69,8 @@ const preview = defineCollection({
 
           const frontMatter = parse(match[1]);
           let body = match[2].trimStart().replace(/^# .+\n+/, "");
-          if (legacySample && kind === "essay" && locale === "en") {
+          const legacySample = includeSample && key === sampleKey;
+          if (legacySample && locale === "en") {
             body = body.split("\n## what the darkness was trying to name")[0];
           }
           if (kind === "manifesto") {

@@ -14,11 +14,31 @@ permissions:
   contents: read
 
 jobs:
-  package:
+  dates:
     if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    outputs:
+      dates: ${{ steps.plan.outputs.dates }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Read the approved publication dates
+        id: plan
+        run: |
+          dates="$(jq -ce '[.entries[].date] | unique | select(length > 0)' site/release.json)"
+          printf 'dates=%s\n' "$dates" >> "$GITHUB_OUTPUT"
+
+  package:
+    needs: dates
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        date: ${{ fromJSON(needs.dates.outputs.dates) }}
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
+      ANTINOMIA_RELEASE_DATE: ${{ matrix.date }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -33,15 +53,17 @@ jobs:
         working-directory: site
       - run: npm run build:release
         working-directory: site
-      - name: Package the verified site and closing repost
+      - name: Package the site for this date
         run: |
           package="$RUNNER_TEMP/antinomia-release"
           mkdir "$package"
-          node site/scripts/prepare-wordpress-handoff.mjs > "$package/wordpress-closing-manifesto.md"
+          if [ "$ANTINOMIA_RELEASE_DATE" = "$(jq -r '.entries[0].date' site/release.json)" ]; then
+            node site/scripts/prepare-wordpress-handoff.mjs > "$package/wordpress-closing-manifesto.md"
+          fi
           mv site/release "$package/site"
           mv site/release-record.json "$package"
       - uses: actions/upload-artifact@v7
         with:
-          name: antinomia-release-candidate
+          name: antinomia-release-${{ matrix.date }}
           path: ${{ runner.temp }}/antinomia-release/
           if-no-files-found: error
