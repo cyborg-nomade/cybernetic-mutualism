@@ -73,18 +73,13 @@ Set `ANTINOMIA_RELEASE_DATE` to an approved date to build a later release.
    and `/en/feed.xml` and `/pt-br/feed.xml` on the production hostname. Record
    the deployment URL and actual publication time. Use the
    [Cloudflare Direct Upload procedure](https://developers.cloudflare.com/pages/get-started/direct-upload/).
-3. After the new URLs work, use the generated `wordpress-closing-manifesto.md`
-   to publish the final WordPress entry. It has a dedicated slug and points
-   to both new editions. Dry-run it first and confirm that the slug is
-   `cybernetic-mutualism-manifesto-relaunch` and `publicize` is false.
-   After authorization, run the second command with the WordPress credential
-   for the legacy site. Check that the original August 30 URL is still public
-   and that the closing repost is the latest public WordPress entry.
-
-   ```bash
-   uv run --locked python scripts/publish_wordpress.py wordpress-closing-manifesto.md --status publish --no-publicize --dry-run
-   uv run --locked python scripts/publish_wordpress.py wordpress-closing-manifesto.md --status publish --no-publicize
-   ```
+3. Run **Close legacy WordPress** from `main` to validate the closing repost.
+   After both new manifesto URLs work, run it again with **Publish** enabled.
+   The workflow checks the Berlin cutover date and the live bytes of both
+   manifesto pages. It uses the existing WordPress secret to publish the
+   dedicated closing slug with Jetpack Social disabled. Check that the
+   August 30 original is still public and that the repost is the latest
+   public WordPress entry.
 
 4. Keep social delivery paused until the production accounts and trigger are
    authorized and the live manifesto URLs have been verified. Use the
