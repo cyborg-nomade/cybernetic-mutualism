@@ -7,17 +7,17 @@ excerpt = "who can reach whom, who can change the route, and what happens before
 
 # the base has a topology
 
-at eight in the morning one repair shop needs a fixture that another shop has
-sitting idle. by ten the first shop has to give up its machine slot. both shops
+at eight in the morning, one repair shop needs a fixture that another shop has
+sitting idle. by ten, the first shop has to give up its machine slot. both shops
 have terminals on the same network. the request goes into a dispatcher’s queue,
-which will be checked at eleven. at eleven the system can tell you precisely
+which will only be checked at eleven. at eleven, the system can tell you precisely
 when coordination failed. this is an excellent feature for whoever has to write
-the report.
+the report. but it's not much use for anyone else.
 
 in the [1859 preface to *A Contribution to the Critique of Political Economy*](https://www.marxists.org/archive/marx/works/1859/critique-pol-economy/preface.htm),
-Marx calls the ensemble of relations of production society’s economic
-foundation. take that seriously enough to ask how people keep those relations
-going. a work order has to reach a shop, a debt has to be recorded somewhere,
+Marx calls the ensemble of relations of production "society’s economic
+foundation". take that seriously enough to ask how people keep those relations
+going: a work order has to reach a shop, a debt has to be recorded somewhere,
 and a group that wants to refuse an order has to learn whether others will
 refuse it too. each of these acts costs somebody time and work. make the return
 trip expensive enough and a perfectly good right to consult your counterparts
@@ -84,13 +84,13 @@ workers has an explanation in how the work and its ownership are organized.
 that sequence gives anyone who claims priority for communication something
 harder to beat than a theory in which orders travel by magic.
 
-to distinguish the accounts, look for the first consequential change. if
+to distinguish the accounts, let's look for the first consequential change. if
 direct routing comes first and independently recorded replies precede completed
-loans, compare those loans with similar opportunities still using dispatch.
-check that both sets of desks already had lending authority and that fixtures,
+loans, we should compare those loans with similar opportunities still using dispatch,
+as well as check that both sets of desks already had lending authority and that fixtures,
 staff, and machine slots were available on comparable terms. if a change in
 who assigns machine time comes first and the new work-order routes follow it,
-look for the decision and its implementation before crediting the network with
+we should look for the decision and its implementation before crediting the network with
 creating the new division of labor. a shared shock, such as a sudden shortage,
 might prompt both changes. the sequence matters, and the reason each step
 happened matters too.
@@ -110,7 +110,7 @@ was addressed. tracing which parishes received the instruction and changed
 their practice would take other records.
 
 earlier print circulation might have mattered to the choice to commission the
-visitation in the first place. the [project’s print and Reformation evidence pass](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/research/cases/print-reformation-evidence-pass.md#saxony-authorization-text-and-territorial-selection)
+visitation in the first place. this [project’s print and Reformation evidence pass](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/research/cases/print-reformation-evidence-pass.md#saxony-authorization-text-and-territorial-selection)
 finds a specific sequence of institutional selection. it has yet to establish
 comparable routes or exposure across the cases. the narrow sequence is already
 interesting. someone had to turn scattered experience into instructions that
@@ -119,38 +119,34 @@ could reach another parish, and someone had to make the instructions count.
 ## a reply has to leave its own trace
 
 an archive can preserve the sign that a door was open and very little about
-who walked through it. the Apache Software Foundation’s own
-[governance primer](https://www.apache.org/foundation/governance/) describes
-centrally managed infrastructure and delegates project management to project
+who walked through it. the Apache Software Foundation’s own [governance primer](https://www.apache.org/foundation/governance/)
+describes centrally managed infrastructure and delegates project management to project
 committees. a mailing list, the power to change how it works, and a committee’s
 power to decide a release are three different parts of the arrangement.
 
-the [project’s audit](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/research/cases/asf-autonomy-coordination-audit.md#g2-identifiability-fails-at-every-horizon)
-verified access to the required public archives for four projects and the
-board over 36 months. it then asked whether there was enough evidence to
+this [project’s audit](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/research/cases/asf-autonomy-coordination-audit.md#g2-identifiability-fails-at-every-horizon) verified access to the required public archives for four projects
+and the board over 36 months. it then asked whether there was enough evidence to
 classify the timing and conduct on both ends of the registered opportunities.
 at the primary 90-day horizon, zero of 34 families could be classified in the
 direction from local choices to changes in foundation–project commitments.
 one of 41 could be classified in the direction from foundation actions to
 changes in local options. the counts were the same at 60 and 180 days. a
-family can have several intended receivers.
-one documented response can leave the rest of the family unclassifiable.
-the comparison stopped at that gate, with coding agreement and the causal
-accounts still to be tested.
+family can have several intended receivers, and one documented response can leave
+the rest of the family unclassifiable. the comparison stopped at that gate,
+with coding agreement and the causal accounts still to be tested.
 
-a public message can document that a sender asked for something. did the
-intended committee take it up? when, and in what capacity? the next
-[research brief](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/research/decisions/communication-topology-observability-brief.md)
+a public message can document that a sender asked for something, but did the
+intended committee take it up? when, and in what capacity? the next [research brief](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/research/decisions/communication-topology-observability-brief.md)
 proposes picking a future intake window, recording the full intended receiver
 set from sender records, and looking for independently dated receiving acts.
 silence in the public record stays unknown unless there is affirmative evidence
 of nonresponse. the pilot’s job is to see whether enough of those acts can be
 documented to make a causal comparison worth designing.
 
-the base has a topology in this sense. people reproduce a social relation
+the base has a topology in this sense: people reproduce a social relation
 through routes they can use, on clocks they have to live by. property and
 political authority can build those routes and decide who is entitled to
 redraw them. a route can then help keep the order that installed it in place,
 or give people time to do something together that the order never budgeted
-for. if i want to know which happened, give me the dispatch rule, the reply,
+for. if i wanted to know which happened, i'd look for the dispatch rule, the reply,
 and the work record. the wiring diagram can go on the wall.
