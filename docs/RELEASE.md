@@ -46,37 +46,40 @@ both blobs and the clearance commit subject. Assign a release date when
 preparing that upload. The approved revision must be in the history of the
 commit being built.
 
-Run **Prepare blog release** from `main` after merging the launch PR. The
-run packages the verified site directory, the WordPress closing repost as a
-draft, and the release record with SHA-256 digests. The same build runs locally
-with Node.js 24 and `npm run build:release` in the site directory. The regular
-editorial preview is a separate build.
+Run **Prepare blog release** from `main` after merging a release PR. The run
+produces one cumulative artifact per publication date. Each artifact contains
+the verified site and the release record with SHA-256 digests. The opening
+artifact also contains the WordPress closing repost. A local
+`npm run build:release` in the site directory uses the opening date by default.
+Set `ANTINOMIA_RELEASE_DATE` to an approved date to build a later release.
+
+| Date (Berlin) | New entry |
+|---|---|
+| January 1, 2027 | Bilingual manifesto |
+| January 2, 2027 | What progress leaves behind |
+| January 3, 2027 | Antinomies are dynamical systems |
+| January 4, 2027 | The base has a topology |
 
 ## January 1 cutover
 
 1. Select the successful **Prepare blog release** run for the approved
-   manifest and keep its release record. Confirm the Berlin date and the
-   agreed cutover time before uploading. The January 1 candidate selects
-   the manifesto only. The About, Research Programs, and LRx menu items lead
-   to their legacy pages until their replacements are reviewed.
+   manifest and keep its release record. Confirm the Berlin date and cutover
+   time before uploading. Choose the January 1 artifact for the manifesto.
+   The About, Research Programs, and LRx menu items lead to their legacy pages
+   until their replacements are reviewed.
 2. Upload the artifact's `site` directory to the reserved
    `antinomia-imediata` Cloudflare Pages project as its production deployment.
    Verify the root, `/en/manifesto/`, `/pt-br/manifesto/`, their language links,
    and `/en/feed.xml` and `/pt-br/feed.xml` on the production hostname. Record
    the deployment URL and actual publication time. Use the
    [Cloudflare Direct Upload procedure](https://developers.cloudflare.com/pages/get-started/direct-upload/).
-3. After the new URLs work, use the generated `wordpress-closing-manifesto.md`
-   to publish the final WordPress entry. It has a dedicated slug and points
-   to both new editions. Dry-run it first and confirm that the slug is
-   `cybernetic-mutualism-manifesto-relaunch` and `publicize` is false.
-   After authorization, run the second command with the WordPress credential
-   for the legacy site. Check that the original August 30 URL is still public
-   and that the closing repost is the latest public WordPress entry.
-
-   ```bash
-   uv run --locked python scripts/publish_wordpress.py wordpress-closing-manifesto.md --status publish --no-publicize --dry-run
-   uv run --locked python scripts/publish_wordpress.py wordpress-closing-manifesto.md --status publish --no-publicize
-   ```
+3. Run **Close legacy WordPress** from `main` to validate the closing repost.
+   After both new manifesto URLs work, run it again with **Publish** enabled.
+   The workflow checks the Berlin cutover date and the live bytes of both
+   manifesto pages. It uses the existing WordPress secret to publish the
+   dedicated closing slug with Jetpack Social disabled. Check that the
+   August 30 original is still public and that the repost is the latest
+   public WordPress entry.
 
 4. Keep social delivery paused until the production accounts and trigger are
    authorized and the live manifesto URLs have been verified. Use the
@@ -87,3 +90,9 @@ If a production check fails, hold the closing repost and social delivery.
 Upload the corrected artifact or restore the previously verified production
 deployment where one exists. Keep the failed deployment and its build record
 for diagnosis.
+
+For each later release, select that day's artifact and verify its
+`release-record.json` before uploading its `site` directory. Check both new
+essay URLs, their language links, both feeds, and the previously released
+entries. Prepare the next upload when the next bilingual pair is cleared
+and recorded in a release PR.

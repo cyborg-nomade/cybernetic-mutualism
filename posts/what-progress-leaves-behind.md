@@ -21,7 +21,7 @@ instructions that members can inspect and change. the distinction matters
 the next time a pump fails. the bargain settles who gets this repair.
 the service can change who is capable of doing repairs and who has a say
 in how they are allocated. this is the claim behind
-[the first point of the manifesto](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/MANIFESTO.md#1-mutualism-is-a-theory-of-progress).
+[the first point of the manifesto](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/MANIFESTO.md#1-mutualism-is-a-theory-of-progress):
 people acting together can produce a capacity that lasts beyond the
 occasion that brought them together. their conflict over that capacity
 can change the terms on which they meet the next occasion.
@@ -29,7 +29,7 @@ can change the terms on which they meet the next occasion.
 ## what the wage bill leaves out
 
 Proudhon asks the reader to imagine the crew that raised the Luxor
-obelisk. could one man have done the job with the same total number of
+obelisk. could one person have done the job with the same total number of
 working days? in his example, the men working together can move a weight
 that one man cannot move by putting in longer hours. an employer who
 counts the wages paid to each can still claim the benefit of the
@@ -39,7 +39,7 @@ arrangement that made the work possible. that is the point of the example in
 in the opening letter of *The Philosophy of Progress*, Proudhon takes
 movement and transformation as his starting point and sets them against
 the idea of an immutable order. material and moral improvement can be
-products of movement. the idea of progress covers more than these gains.
+products of movement, but the idea of progress covers more than these gains.
 the distinction appears in the
 [1853 edition, pp. 23–24](https://books.google.com/books/about/Philosophie_du_progr%C3%A8s.html?hl=fr&id=WoEPAAAAQAAJ)
 and in [the English translation](https://theanarchistlibrary.org/library/pierre-joseph-proudhon-the-philosophy-of-progress).
@@ -95,8 +95,7 @@ with comparable equipment and paid time only gain the new capacity after
 they take up and adapt one another's methods, the sequence gives the
 collective arrangement an explanatory job.
 
-the example is hypothetical. what it gives the first point is a question
-one could answer. by the next round, who can repair a pump, who can change
-the rule for assigning it, and who can afford to say no? the history of
-the service includes all three answers, even if its annual report has
-room for only one.
+the example is hypothetical, but what it yields is a question one could answer.
+by the next round, who can repair a pump, who can change the rule for assigning it,
+and who can afford to say no? the history of the service includes all three answers,
+even if its annual report has room for only one.

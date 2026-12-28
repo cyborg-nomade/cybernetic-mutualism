@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import plan from "../release.json";
+import { selectRelease } from "../scripts/release-selection.mjs";
 import { type Locale } from "./editions";
 
 export const isRelease = import.meta.env.MODE === "release";
@@ -35,7 +36,7 @@ export function releaseEntries(order: string[]): ReleaseEntry[] {
     }
     priorDate = entry.date;
   }
-  return plan.entries;
+  return selectRelease().entries;
 }
 
 export function readApproved(entry: ReleaseEntry, locale: Locale, path: string): string {

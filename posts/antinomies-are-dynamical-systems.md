@@ -39,8 +39,7 @@ different claims that later evidence can support, revise, or reject.
 
 ## what is inherited, and what is reconstructed
 
-in the 1846 [*System of Economic Contradictions; or, The Philosophy of
-Misery*](https://www.gutenberg.org/cache/epub/444/pg444-images.html),
+in the 1846 [*System of Economic Contradictions; or, The Philosophy of Misery*](https://www.gutenberg.org/cache/epub/444/pg444-images.html),
 Pierre-Joseph Proudhon distinguishes antinomy from logical contradiction. an
 antinomy contains “two terms, necessary to each other, but always opposed.” his
 examples concern economic categories whose useful and destructive effects
@@ -52,8 +51,7 @@ not supply a modern dynamical model. Proudhon also describes higher ideas,
 reconciliations, and serial economic periods in ways that do not map neatly
 onto the vocabulary used here.
 
-the later [*Philosophy of
-Progress*](https://theanarchistlibrary.org/library/pierre-joseph-proudhon-the-philosophy-of-progress)
+the later [*Philosophy of Progress*](https://theanarchistlibrary.org/library/pierre-joseph-proudhon-the-philosophy-of-progress)
 strengthens the anti-absolutist side of the inheritance. progress there means
 movement, transformation, and susceptibility to revision rather than a fixed
 final order. Proudhon opposes taking property, communism, centralization,
@@ -67,8 +65,7 @@ cybernetics would replace interpretation with annexation. the narrower claim is
 that a cybernetic reconstruction can test what follows when opposed capacities
 are represented as mutually affecting variables.
 
-Marx's [*The Poverty of
-Philosophy*](https://www.marxists.org/archive/marx/works/1847/poverty-philosophy/)
+Marx's [*The Poverty of Philosophy*](https://www.marxists.org/archive/marx/works/1847/poverty-philosophy/)
 remains a warning inside this reconstruction. Marx charges Proudhon with
 turning historically produced relations into abstract categories and then
 mistaking their conceptual sequence for historical movement. a simulation can
@@ -79,8 +76,7 @@ eventually be compared with observations and rival explanations.
 
 ## from opposed terms to a response rule
 
-the [minimal two-variable
-model](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/models/antinomy/README.md)
+the [minimal two-variable model](https://github.com/cyborg-nomade/cybernetic-mutualism/blob/main/models/antinomy/README.md)
 represents one stipulated relation between local autonomy capacity, `A`, and
 collective coordination capacity, `C`. both range from zero to one. autonomy
 means the ability of local units to initiate, vary, or refuse action;

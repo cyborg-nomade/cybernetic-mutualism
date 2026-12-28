@@ -1,0 +1,68 @@
+name: Close legacy WordPress
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/wordpress-handoff.yml'
+      - 'site/scripts/prepare-wordpress-handoff.mjs'
+      - 'site/scripts/verify-live-launch.mjs'
+      - 'scripts/publish_wordpress.py'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the closing repost after verifying the live manifesto
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  handoff:
+    if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
+    concurrency: legacy-wordpress-handoff-${{ github.ref }}
+    runs-on: ubuntu-latest
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          version: "0.11.28"
+          python-version: "3.13"
+          enable-cache: true
+      - run: npm ci
+        working-directory: site
+      - name: Validate the closing repost
+        run: |
+          node site/scripts/prepare-wordpress-handoff.mjs > "$RUNNER_TEMP/wordpress-closing-manifesto.md"
+          uv run --locked python scripts/publish_wordpress.py "$RUNNER_TEMP/wordpress-closing-manifesto.md" --status publish --no-publicize --dry-run > "$RUNNER_TEMP/wordpress-dry-run.json"
+          jq -e '.payload | .slug == "cybernetic-mutualism-manifesto-relaunch" and .publicize == false' "$RUNNER_TEMP/wordpress-dry-run.json"
+      - name: Verify the approved manifesto is live
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        run: |
+          opening_date="$(jq -r '.entries[0].date' site/release.json)"
+          today="$(TZ=Europe/Berlin date +%F)"
+          if [[ "$today" < "$opening_date" ]]; then
+            echo "The Berlin cutover date has not arrived."
+            exit 1
+          fi
+          npm --prefix site run build:release
+          node site/scripts/verify-live-launch.mjs
+      - name: Publish and verify the closing repost
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        env:
+          WORDPRESS_ACCESS_TOKEN: ${{ secrets.WORDPRESS_ACCESS_TOKEN }}
+        run: |
+          uv run --locked python scripts/publish_wordpress.py "$RUNNER_TEMP/wordpress-closing-manifesto.md" --status publish --no-publicize > "$RUNNER_TEMP/wordpress-handoff-result.json"
+          url="$(jq -er 'select(.status == "publish" and .slug == "cybernetic-mutualism-manifesto-relaunch") | .link | select(startswith("https://antinomiaimediata.wordpress.com/"))' "$RUNNER_TEMP/wordpress-handoff-result.json")"
+          curl --fail --silent --show-error --max-time 30 --retry 3 "$url" > /dev/null
+          printf 'Verified closing WordPress post: %s\n' "$url"

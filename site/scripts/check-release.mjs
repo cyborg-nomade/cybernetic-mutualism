@@ -4,7 +4,9 @@ import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import plan from "../release.json" with { type: "json" };
+import { selectRelease } from "./release-selection.mjs";
+
+const plan = selectRelease();
 
 const output = new URL("../release/", import.meta.url);
 const root = fileURLToPath(output);
