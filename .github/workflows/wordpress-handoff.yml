@@ -7,6 +7,14 @@ on:
       - 'site/scripts/prepare-wordpress-handoff.mjs'
       - 'site/scripts/verify-live-launch.mjs'
       - 'scripts/publish_wordpress.py'
+  workflow_call:
+    inputs:
+      release_date:
+        type: string
+        required: true
+    secrets:
+      WORDPRESS_ACCESS_TOKEN:
+        required: true
   workflow_dispatch:
     inputs:
       publish:
@@ -24,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
+      ANTINOMIA_RELEASE_DATE: ${{ inputs.release_date }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -47,7 +56,7 @@ jobs:
           uv run --locked python scripts/publish_wordpress.py "$RUNNER_TEMP/wordpress-closing-manifesto.md" --status publish --no-publicize --dry-run > "$RUNNER_TEMP/wordpress-dry-run.json"
           jq -e '.payload | .slug == "cybernetic-mutualism-manifesto-relaunch" and .publicize == false' "$RUNNER_TEMP/wordpress-dry-run.json"
       - name: Verify the approved manifesto is live
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: inputs.release_date != '' || (github.event_name == 'workflow_dispatch' && inputs.publish)
         run: |
           opening_date="$(jq -r '.entries[0].date' site/release.json)"
           today="$(TZ=Europe/Berlin date +%F)"
@@ -55,14 +64,24 @@ jobs:
             echo "The Berlin cutover date has not arrived."
             exit 1
           fi
+          if [[ -z "$ANTINOMIA_RELEASE_DATE" ]]; then
+            export ANTINOMIA_RELEASE_DATE="$opening_date"
+          elif [[ "$ANTINOMIA_RELEASE_DATE" > "$today" ]]; then
+            echo "The selected release date has not arrived."
+            exit 1
+          fi
           npm --prefix site run build:release
           node site/scripts/verify-live-launch.mjs
       - name: Publish and verify the closing repost
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: inputs.release_date != '' || (github.event_name == 'workflow_dispatch' && inputs.publish)
         env:
           WORDPRESS_ACCESS_TOKEN: ${{ secrets.WORDPRESS_ACCESS_TOKEN }}
         run: |
-          uv run --locked python scripts/publish_wordpress.py "$RUNNER_TEMP/wordpress-closing-manifesto.md" --status publish --no-publicize > "$RUNNER_TEMP/wordpress-handoff-result.json"
+          uv run --locked python scripts/publish_wordpress.py "$RUNNER_TEMP/wordpress-closing-manifesto.md" --status publish --no-publicize --skip-existing-public > "$RUNNER_TEMP/wordpress-handoff-result.json"
           url="$(jq -er 'select(.status == "publish" and .slug == "cybernetic-mutualism-manifesto-relaunch") | .link | select(startswith("https://antinomiaimediata.wordpress.com/"))' "$RUNNER_TEMP/wordpress-handoff-result.json")"
-          curl --fail --silent --show-error --max-time 30 --retry 3 "$url" > /dev/null
+          page="$RUNNER_TEMP/wordpress-handoff-live.html"
+          curl --fail --silent --show-error --max-time 30 --retry 3 "$url" > "$page"
+          origin="$(jq -er '.origin' site/release.json)"
+          grep -F "${origin}/en/manifesto/" "$page" > /dev/null
+          grep -F "${origin}/pt-br/manifesto/" "$page" > /dev/null
           printf 'Verified closing WordPress post: %s\n' "$url"
