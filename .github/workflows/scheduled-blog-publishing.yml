@@ -114,3 +114,12 @@ jobs:
       release_date: ${{ needs.plan.outputs.date }}
     secrets:
       WORDPRESS_ACCESS_TOKEN: ${{ secrets.WORDPRESS_ACCESS_TOKEN }}
+
+  social:
+    needs: [plan, deploy]
+    if: >-
+      ${{ always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.date != ''
+      && (needs.deploy.result == 'success' || needs.deploy.result == 'skipped') }}
+    uses: ./.github/workflows/social-production.yml
+    with:
+      release_date: ${{ needs.plan.outputs.date }}

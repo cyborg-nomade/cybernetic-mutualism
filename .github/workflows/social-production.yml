@@ -1,0 +1,105 @@
+name: Publish verified social announcements
+
+on:
+  workflow_call:
+    inputs:
+      release_date:
+        description: Latest approved website release that is due
+        required: true
+        type: string
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  announcements:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: social-production
+    timeout-minutes: 10
+    env:
+      D1_ACCOUNT_ID: ${{ vars.D1_ACCOUNT_ID }}
+      D1_DATABASE_ID: ${{ vars.D1_DATABASE_ID }}
+      SOCIAL_DELIVERY_ENABLED: ${{ vars.SOCIAL_DELIVERY_ENABLED }}
+      ANTINOMIA_RELEASE_DATE: ${{ inputs.release_date }}
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Choose delivery or read-only access checks
+        id: mode
+        run: |
+          if [[ -z "$ANTINOMIA_RELEASE_DATE" ]]; then
+            echo "check=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$SOCIAL_DELIVERY_ENABLED" == true ]]; then
+            echo "send=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Social publishing is paused."
+          fi
+      - uses: actions/checkout@v7
+        if: steps.mode.outputs.check == 'true' || steps.mode.outputs.send == 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        if: steps.mode.outputs.check == 'true' || steps.mode.outputs.send == 'true'
+        with:
+          version: '0.11.28'
+          python-version: '3.13'
+      - name: Read the production D1 queue
+        if: steps.mode.outputs.check == 'true'
+        env:
+          D1_API_TOKEN: ${{ secrets.D1_API_TOKEN }}
+        run: uv run --locked --no-dev python -m scripts.manage_social_queue list
+      - name: Verify the production Facebook identity
+        if: always() && !cancelled() && steps.mode.outputs.check == 'true'
+        env:
+          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+        run: uv run --locked --no-dev python -m scripts.check_social_account facebook
+      - name: Verify the production Threads identity
+        if: always() && !cancelled() && steps.mode.outputs.check == 'true'
+        env:
+          THREADS_USER_ID: ${{ vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: uv run --locked --no-dev python -m scripts.check_social_account threads
+      - uses: actions/setup-node@v7
+        if: steps.mode.outputs.send == 'true'
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Build the approved release
+        if: steps.mode.outputs.send == 'true'
+        working-directory: site
+        run: |
+          npm ci
+          npm run build:release
+      - name: Verify public pages and append the approved queue
+        if: steps.mode.outputs.send == 'true'
+        id: queue
+        env:
+          D1_API_TOKEN: ${{ secrets.D1_API_TOKEN }}
+        run: |
+          receipt="$RUNNER_TEMP/social-release.json"
+          uv run --locked --no-dev python -m scripts.prepare_social_announcements \
+            --build site/release-record.json --captions site/social-announcements.json \
+            --revision "$GITHUB_SHA" > "$receipt"
+          uv run --locked --no-dev python -m scripts.manage_social_queue append "$receipt"
+      - name: Deliver the next due Facebook post
+        if: steps.queue.conclusion == 'success'
+        env:
+          D1_API_TOKEN: ${{ secrets.D1_API_TOKEN }}
+          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+        run: |
+          uv run --locked --no-dev python -m scripts.check_social_account facebook
+          uv run --locked --no-dev python -m scripts.run_due_social facebook --captions "$RUNNER_TEMP/social-release.json" --send
+      - name: Deliver the next due Threads post
+        if: always() && !cancelled() && steps.queue.conclusion == 'success'
+        env:
+          D1_API_TOKEN: ${{ secrets.D1_API_TOKEN }}
+          THREADS_USER_ID: ${{ vars.THREADS_USER_ID }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: |
+          uv run --locked --no-dev python -m scripts.check_social_account threads
+          uv run --locked --no-dev python -m scripts.run_due_social threads --captions "$RUNNER_TEMP/social-release.json" --send

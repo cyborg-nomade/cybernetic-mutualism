@@ -158,11 +158,31 @@ returned zero rows. The account used two of its ten Workers Free
 database slots. [Cloudflare D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/)
 
 The GitHub environment `social-production` permits runs from `main`
-only. Its database identifiers are configured and
-`SOCIAL_DELIVERY_ENABLED` is `false`. Its credential list is empty.
-Before enabling delivery at the approved cutover, authorize the account
-credentials, connect the queue to the selected trigger, and complete a
-dry run with the launch configuration.
+only. Its database identifiers are configured. Add an account-scoped
+Cloudflare D1 Write token as the environment secret `D1_API_TOKEN`. Set
+`FACEBOOK_PAGE_ID` and `THREADS_USER_ID` as environment variables and
+`FACEBOOK_PAGE_TOKEN` and `THREADS_ACCESS_TOKEN` as environment secrets.
+Verify the Meta publishing scopes in the provider and run **Publish verified
+social announcements** from `main` to check the queue and both identities
+without writing any posts. Set `SOCIAL_DELIVERY_ENABLED=true` when the
+credentials and automatic cutover are authorized.
+
+### Scheduled announcements
+
+After the scheduled website workflow deploys or finds the due release live,
+it calls **Publish verified social announcements**, including during later
+retry windows. The production runner checks both public editions against the
+build's URLs and digests before appending the captioned entries to D1. The
+opening date is January 1, 2027, at noon Berlin time, with the first website
+check at 12:07. Announcements run only after the respective site release is
+verified. The D1 record keeps its source revision and due time on retries.
+
+The [reviewed caption list](../site/social-announcements.json) starts with
+the manifesto and the three opening essays. Add a caption when approving a
+later dated release that should receive an announcement. Facebook and Threads
+send independently using the Portuguese edition. X keeps its English URL
+in the manual queue. Archive replay still uses the separate verified import
+procedure and requires dated replay entries.
 
 ### Check and run a due delivery
 
