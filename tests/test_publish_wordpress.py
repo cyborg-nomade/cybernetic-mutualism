@@ -192,6 +192,16 @@ text
         )
 
     @patch("scripts.publish_wordpress.api_request")
+    def test_retried_handoff_leaves_public_post_untouched(self, request) -> None:
+        """A retry after WordPress published the closing repost only reads it."""
+        post = {"ID": 42, "status": "publish", "slug": "a-title"}
+        request.return_value = post
+        action, result = upsert_post("123", "token", post, skip_existing_public=True)
+        self.assertEqual((action, result), ("already published", post))
+        self.assertEqual(request.call_count, 1)
+        self.assertEqual(request.call_args.args[0], "GET")
+
+    @patch("scripts.publish_wordpress.api_request")
     def test_editing_published_post_suppresses_duplicate_sharing(self, request) -> None:
         """Editing a public post should not request a duplicate social share."""
         payload = {

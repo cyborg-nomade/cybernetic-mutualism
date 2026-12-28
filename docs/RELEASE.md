@@ -31,19 +31,18 @@ versions you reviewed. Editing either file puts the pair back into review.
 The next pair is the first with an absent or stale clearance. The queue opens
 with the thirteen manifesto expansions, then follows the recorded archive and
 intake order. A clearance authorizes the reviewed texts for a later release.
-Publication and release dates are managed at cutover.
+Add the cleared revision to a release PR with its publication date.
 
 ## Package the release
 
 The [release manifest](../site/release.json) lists the bilingual entries for
-the next upload. Each entry supplies the approved Git commit, both blob IDs,
+scheduled publication. Each entry supplies the approved Git commit, both blob IDs,
 and its publication date. Builds read that revision from Git, even when a
 later edit exists in the checkout. The release requires an initial manifesto
 and then a gap-free prefix of the [essay order](../site/src/essay-order.json).
 Keep earlier released entries in the manifest. Import cleared essay pairs
 from their clearance commits into the corresponding release PR, preserving
-both blobs and the clearance commit subject. Assign a release date when
-preparing that upload. The approved revision must be in the history of the
+both blobs and the clearance commit subject. Assign a Berlin publication date in the release PR. The approved revision must be in the history of the
 commit being built.
 
 Run **Prepare blog release** from `main` after merging a release PR. The run
@@ -60,39 +59,49 @@ Set `ANTINOMIA_RELEASE_DATE` to an approved date to build a later release.
 | January 3, 2027 | Antinomies are dynamical systems |
 | January 4, 2027 | The base has a topology |
 
-## January 1 cutover
+## Automatic publication
 
-1. Select the successful **Prepare blog release** run for the approved
-   manifest and keep its release record. Confirm the Berlin date and cutover
-   time before uploading. Choose the January 1 artifact for the manifesto.
-   The About, Research Programs, and LRx menu items lead to their legacy pages
-   until their replacements are reviewed.
-2. Upload the artifact's `site` directory to the reserved
-   `antinomia-imediata` Cloudflare Pages project as its production deployment.
-   Verify the root, `/en/manifesto/`, `/pt-br/manifesto/`, their language links,
-   and `/en/feed.xml` and `/pt-br/feed.xml` on the production hostname. Record
-   the deployment URL and actual publication time. Use the
-   [Cloudflare Direct Upload procedure](https://developers.cloudflare.com/pages/get-started/direct-upload/).
-3. Run **Close legacy WordPress** from `main` to validate the closing repost.
-   After both new manifesto URLs work, run it again with **Publish** enabled.
-   The workflow checks the Berlin cutover date and the live bytes of both
-   manifesto pages. It uses the existing WordPress secret to publish the
-   dedicated closing slug with Jetpack Social disabled. Check that the
-   August 30 original is still public and that the repost is the latest
-   public WordPress entry.
+**Publish scheduled blog releases** checks the release manifest on `main`
+at 12:07 Berlin time, then hourly through 23:07. GitHub Actions can start a
+run later than its scheduled minute. Each run selects the latest date due and
+builds the cumulative release from the approved blobs. A newly merged entry
+with a future date waits for that date. A missed run catches up on the next
+successful check. Local clearance becomes eligible only after its dated
+entry merges to `main`.
 
-4. Keep social delivery paused until the production accounts and trigger are
-   authorized and the live manifesto URLs have been verified. Use the
-   verified deployment to prepare the manifesto announcements under the
-   [social cutover procedure](SOCIAL.md#production-queue-and-pause).
+A release goes to the production branch of the Direct Upload Pages project
+`antinomia-imediata`. The workflow compares the public release record before
+uploading. After an upload, it verifies the record and all built assets on
+the production hostname. The About, Research Programs, and LRx menu items
+lead to the legacy pages until their replacements are reviewed.
 
-If a production check fails, hold the closing repost and social delivery.
-Upload the corrected artifact or restore the previously verified production
-deployment where one exists. Keep the failed deployment and its build record
-for diagnosis.
+The first verified release triggers **Close legacy WordPress**. The handoff
+verifies the live bytes of both manifesto pages before publishing the
+dedicated closing slug with Jetpack Social disabled. A later run can finish
+the handoff if WordPress failed after the site went live. Retrying preserves
+an already-public closing repost. Keep social delivery paused until it is
+authorized under the [social cutover procedure](SOCIAL.md#production-queue-and-pause).
 
-For each later release, select that day's artifact and verify its
-`release-record.json` before uploading its `site` directory. Check both new
-essay URLs, their language links, both feeds, and the previously released
-entries. Prepare the next upload when the next bilingual pair is cleared
-and recorded in a release PR.
+### One-time access setup
+
+The `blog-production` GitHub environment allows deployments from `main`.
+Store the Cloudflare account ID as environment variable `CLOUDFLARE_ACCOUNT_ID`
+and a Cloudflare Pages Edit token for that account as environment secret
+`CLOUDFLARE_API_TOKEN`. Use the GitHub workflow's **Check Cloudflare project
+access without deploying or posting** option to verify the credential and
+production project. The WordPress handoff uses the existing
+`WORDPRESS_ACCESS_TOKEN` repository secret.
+
+### Recovery
+
+A failed run retries on the next scheduled check. To retry sooner, run
+**Publish scheduled blog releases** from `main` with **Check Cloudflare
+project access without deploying or posting** unchecked. The workflow still
+honors the Berlin release cutoff.
+
+To hold automatic publication during a rollback, disable **Publish scheduled
+blog releases** first. Restore a verified Cloudflare deployment or use
+the dated artifact from **Prepare blog release** with the
+[Cloudflare Direct Upload procedure](https://developers.cloudflare.com/pages/get-started/direct-upload/).
+Re-enable the workflow when the release manifest points to the intended
+approved editions.

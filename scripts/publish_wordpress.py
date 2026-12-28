@@ -232,6 +232,7 @@ def upsert_post(
     payload: dict[str, Any],
     *,
     keep_schedule: bool = False,
+    skip_existing_public: bool = False,
 ) -> tuple[str, dict[str, Any]]:
     """Create or update a post, using its slug as the stable identity."""
     posts_url = f"{API_ROOT}/{urllib.parse.quote(site_id, safe='')}/posts"
@@ -240,6 +241,12 @@ def upsert_post(
     request_payload = payload.copy()
     if existing:
         post_id = existing["ID"]
+        if (
+            skip_existing_public
+            and payload["status"] == "publish"
+            and existing.get("status") == "publish"
+        ):
+            return "already published", existing
         if payload["status"] == "future" and existing.get("status") == "publish":
             raise ValueError("cannot schedule a post that is already public")
         if (
@@ -300,6 +307,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="suppress Jetpack Social for this post",
     )
+    parser.add_argument(
+        "--skip-existing-public",
+        action="store_true",
+        help="leave an already-public post at the requested slug untouched",
+    )
     return parser
 
 
@@ -335,7 +347,11 @@ def main(argv: list[str] | None = None) -> int:
             )
 
         action, result = upsert_post(
-            args.site_id, token, payload, keep_schedule=args.keep_schedule
+            args.site_id,
+            token,
+            payload,
+            keep_schedule=args.keep_schedule,
+            skip_existing_public=args.skip_existing_public,
         )
         if args.publish_at is not None and (
             result.get("status") != "future"
