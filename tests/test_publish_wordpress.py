@@ -282,6 +282,17 @@ text
         update_payload = request.call_args_list[1].args[3]
         self.assertTrue(update_payload["publicize"])
 
+    @patch("scripts.publish_wordpress.api_request")
+    def test_publishing_handoff_draft_keeps_social_disabled(self, request) -> None:
+        """A closing repost must honor explicit suppression during an update."""
+        existing = {"ID": 42, "status": "draft", "slug": "a-title"}
+        request.side_effect = [existing, existing | {"status": "publish"}]
+        payload = {"slug": "a-title", "status": "publish", "publicize": False}
+
+        upsert_post("123", "token", payload)
+
+        self.assertFalse(request.call_args_list[1].args[3]["publicize"])
+
 
 if __name__ == "__main__":
     unittest.main()

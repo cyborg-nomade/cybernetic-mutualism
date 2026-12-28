@@ -1,4 +1,6 @@
 .astro/
 dist/
 download/
+release/
+/release-record.json
 node_modules/

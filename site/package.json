@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:download": "astro build --mode download --outDir download && node scripts/check-download.mjs",
+    "build:release": "astro build --mode release --outDir release && node scripts/check-release.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
