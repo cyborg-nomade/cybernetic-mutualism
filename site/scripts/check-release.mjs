@@ -24,6 +24,7 @@ const redirects = new Map([
 const sealedEntries = new Map(plan.entries.map((entry) => [entry.key, entry]));
 const localized = { en: new Map(), "pt-br": new Map() };
 const assets = {};
+const urls = Object.fromEntries(plan.entries.map(({ key }) => [key, {}]));
 
 for (const file of files) {
   const bytes = await readFile(new URL(file, output));
@@ -47,6 +48,7 @@ for (const file of files) {
   assert.ok(html.includes(`datetime="${entry.date}"`), `Release date missing in ${file}`);
   localized[locale].set(key, html);
   const page = new URL(file.replace(/index\.html$/, ""), `${plan.origin}/`);
+  urls[key][locale] = page.href;
   assert.ok(html.includes(`rel="canonical" href="${page.href}"`), `Canonical URL missing in ${file}`);
   for (const [, href] of html.matchAll(/\shref="([^"]+)"/g)) {
     const url = new URL(href, page);
@@ -71,5 +73,5 @@ for (const [locale, pages] of Object.entries(localized)) {
   }
 }
 const build = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
-await writeFile(new URL("../release-record.json", import.meta.url), JSON.stringify({ build, ...plan, assets }, null, 2) + "\n");
+await writeFile(new URL("../release-record.json", import.meta.url), JSON.stringify({ build, ...plan, assets, urls }, null, 2) + "\n");
 console.log(`Verified ${plan.entries.length} bilingual release entries and ${files.length} assets.`);
