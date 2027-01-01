@@ -18,6 +18,8 @@ The initial statement of the project is the
 - `MANIFESTO.md` — the current canonical statement of the theory.
 - `ROADMAP.md` — the research program, case portfolio, simulation agenda, and
   publication sequence.
+- `VOICE.md` — voice spec for blog-bound prose written as Uriel (canonical
+  copy in Drive `docs/texts`); `VOICE-diffs.md` — revision-minutes log.
 - `research/glossary.md` — provisional inherited, technical, and
   project-specific definitions for the research program.
 - `research/claims.md` — falsification and revision ledger for the manifesto's
