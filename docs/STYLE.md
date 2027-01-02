@@ -9,6 +9,16 @@ capitalization and whatever structures best fit their purpose.
 Source-faithful quotations, code, identifiers, bibliographic titles, and proper
 names retain their required forms.
 
+> **Voice vs. style.** This file governs formatting and blog-bound
+> conventions — including capitalization, spelling, tables, and lists.
+> Voice — architecture, stance, diction, anti-patterns, seed-first
+> workflow — is governed by `../VOICE.md`. Read both before drafting
+> prose in Uriel's voice. If they appear to conflict, VOICE.md wins on
+> voice, this file wins on formatting, and Uriel's seeded sentences win
+> over both; seeded sentences that violate lowercase are kept verbatim
+> only if Uriel seeded them that way, otherwise lowercased at seed
+> intake with his OK.
+
 ## Persona and tone
 
 The blog voice is cynical, ironic, and comfortable with sarcasm. Irony should
